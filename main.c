@@ -37,6 +37,17 @@ typedef struct
 	uint32_t* interrupt_ptr;
 } PrivateTimer_t;
 
+typedef union {
+    uint32_t value;
+    struct {
+        uint8_t timer_enable : 1; // enables timer to decrease normally
+        uint8_t auto_reload : 1; // 0b0 for one shot mode, 0b1 for auto-reload once counter reach 0 
+        uint8_t irq_enable : 1; // if 0b1 interrupt id 29 is set as pending when event flag set
+        uint8_t unk_sbzp : 5; 
+        uint8_t prescaler : 8; // prescaler for modifying clock 
+    } parameters;
+} PrivateTimerControl_t;
+
 // initialize timer
 void private_timer_initialize(PrivateTimer_t* private_timer_ptr, uint32_t* base_address)
 {
@@ -45,6 +56,13 @@ void private_timer_initialize(PrivateTimer_t* private_timer_ptr, uint32_t* base_
     private_timer_ptr->value_ptr        = base_address + (0x04/sizeof(uint32_t));
     private_timer_ptr->control_ptr      = base_address + (0x08/sizeof(uint32_t));
     private_timer_ptr->interrupt_ptr    = base_address + (0x0C/sizeof(uint32_t));
+}
+
+//
+void private_timer_configure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value)
+{
+    *(private_timer_ptr->load_ptr) = load_value;
+    *(private_timer_ptr->control_ptr) = timer_control.value;
 }
 
 //Main Function
@@ -60,8 +78,6 @@ int main(void) {
     unsigned int taskInterval[taskCount];
     TaskFunction taskFunctions[taskCount] = {&toggle,&toggle,&toggle,&invert};
 
-    /* Initialisation */
-
     //Initialise task values
     for (taskID = 0; taskID < taskCount; taskID++) {
         taskLastTime[taskID] = *private_timer.value_ptr;      //All tasks start now
@@ -69,6 +85,12 @@ int main(void) {
     }
     clear(0);
     // Configure the ARM Private Timer
+    PrivateTimerControl_t timer_control = 
+    {   
+        .parameters.timer_enable = 0b1, 
+        .parameters.auto_reload = 0b1 
+    };
+    //private_timer_configure(&private_timer, timer_control, 0xFFFFFFFF);
     *private_timer.load_ptr      = 0xFFFFFFFF; 
     *private_timer.control_ptr   = (0 << 8) | (0 << 2) | (1 << 1) | (1 << 0);
 
