@@ -27,23 +27,31 @@ void clear(int id){ //id not used, but needed to match function pointer data typ
     *LEDR_ptr = 0;  ///Clear all LEDs.
 }
 
+typedef struct
+{
+	// ARM A9 Private Timer Registers
+	uint32_t* base_address_ptr;
+	uint32_t* load_ptr;
+	uint32_t* value_ptr;
+	uint32_t* control_ptr;
+	uint32_t* interrupt_ptr;
+} PrivateTimer_t;
+
+// initialize timer
+void private_timer_initialize(PrivateTimer_t* private_timer_ptr, uint32_t* base_address)
+{
+    private_timer_ptr->base_address_ptr = base_address;
+    private_timer_ptr->load_ptr         = base_address + (0x00/sizeof(uint32_t));
+    private_timer_ptr->value_ptr        = base_address + (0x04/sizeof(uint32_t));
+    private_timer_ptr->control_ptr      = base_address + (0x08/sizeof(uint32_t));
+    private_timer_ptr->interrupt_ptr    = base_address + (0x0C/sizeof(uint32_t));
+}
+
 //Main Function
 int main(void) {
-    /* Pointers to peripherals - #defines in DE1SoC_Addresses.h*/
-    // ARM A9 Private Timer base address
-    volatile unsigned int *private_timer_base = LSC_BASE_PRIV_TIM;
-    // ARM A9 Private Timer Load
-    volatile unsigned int *private_timer_load
-           = private_timer_base + (0x00/sizeof(unsigned int));
-    // ARM A9 Private Timer Value
-    volatile unsigned int *private_timer_value
-           = private_timer_base + (0x04/sizeof(unsigned int));
-    // ARM A9 Private Timer Control
-    volatile unsigned int *private_timer_control
-           = private_timer_base + (0x08/sizeof(unsigned int));
-    // ARM A9 Private Timer Interrupt
-    volatile unsigned int *private_timer_interrupt
-           = private_timer_base + (0x0C/sizeof(unsigned int));
+
+    PrivateTimer_t private_timer;
+    private_timer_initialize(&private_timer, LSC_BASE_PRIV_TIM);
         
     /* Local Variables */
     const unsigned int taskCount = 4;
@@ -56,19 +64,19 @@ int main(void) {
 
     //Initialise task values
     for (taskID = 0; taskID < taskCount; taskID++) {
-        taskLastTime[taskID] = *private_timer_value;      //All tasks start now
+        taskLastTime[taskID] = *private_timer.value_ptr;      //All tasks start now
         taskInterval[taskID] = 100000000 * (1 << taskID); //Make up some intervals
     }
     clear(0);
     // Configure the ARM Private Timer
-    *private_timer_load      = 0xFFFFFFFF; 
-    *private_timer_control   = (0 << 8) | (0 << 2) | (1 << 1) | (1 << 0);
+    *private_timer.load_ptr      = 0xFFFFFFFF; 
+    *private_timer.control_ptr   = (0 << 8) | (0 << 2) | (1 << 1) | (1 << 0);
 
     /* Main Run Loop */
 
     while(1) {
         // Read the current time
-        unsigned int currentTimerValue = *private_timer_value;
+        unsigned int currentTimerValue = *private_timer.value_ptr;
         // Check if it is time to run each task
         for (taskID = 0; taskID < taskCount; taskID++) {
             if ((taskLastTime[taskID] - currentTimerValue) >= taskInterval[taskID]) {
@@ -81,9 +89,9 @@ int main(void) {
             }
         }
         // Make sure we clear the private timer interrupt flag if it is set
-        if (*private_timer_interrupt & 0x1) {
+        if (*private_timer.interrupt_ptr & 0x1) {
             // If the timer interrupt flag is set, clear the flag
-            *private_timer_interrupt = 0x1;
+            *private_timer.interrupt_ptr = 0x1;
         }
         // Finally, reset the watchdog timer.
         ResetWDT();
