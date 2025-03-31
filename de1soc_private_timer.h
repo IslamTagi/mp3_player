@@ -1,0 +1,56 @@
+/* 
+ * Private Timer Driver
+ * ------------------------------
+ * Description: 
+ * Driver for the Private Timer in the DE1-SoC
+ * Computer
+ *
+ * Author: Islam Mohamed
+ *
+ * Change Log:
+ *
+ * Date       | Changes
+ * -----------+----------------------------------
+ * 31.03.2025 | Creation of driver
+ *
+ */
+
+#ifndef DE1SOC_PRIVATE_TIMER_H_
+#define DE1SOC_PRIVATE_TIMER_H_
+
+#include <stdint.h>
+
+#define TIMER_BASE_LOAD_OFFSET      0x00/sizeof(uint32_t)
+#define TIMER_BASE_VALUE_OFFSET     0x04/sizeof(uint32_t)
+#define TIMER_BASE_CONTROL_OFFSET   0x08/sizeof(uint32_t)
+#define TIMER_BASE_INTERRUPT_OFFSET 0x0C/sizeof(uint32_t)
+
+typedef struct
+{
+	// ARM A9 Private Timer Registers
+	volatile uint32_t* base_address_ptr;
+	volatile uint32_t* load_ptr;
+	volatile uint32_t* value_ptr;
+	volatile uint32_t* control_ptr;
+	volatile uint32_t* interrupt_ptr;
+} PrivateTimer_t;
+
+typedef union {
+    // ARM A9 Private Timer Control Register
+    uint32_t value;
+    struct {
+        uint8_t timer_enable : 1; // enables timer to decrease normally
+        uint8_t auto_reload : 1; // 0b0 for one shot mode, 0b1 for auto-reload once counter reach 0 
+        uint8_t irq_enable : 1; // if 0b1 interrupt id 29 is set as pending when event flag set
+        uint8_t unk_sbzp : 5; 
+        uint8_t prescaler : 8; // prescaler for modifying clock 
+    } parameters;
+} PrivateTimerControl_t;
+ 
+// initialize timer
+void private_timer_initialize(PrivateTimer_t* private_timer_ptr, uint32_t* base_address);
+
+// configure private timer load parameters
+void private_timer_configure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value);
+
+#endif /*DE1SOC_PRIVATE_TIMER_H_*/
