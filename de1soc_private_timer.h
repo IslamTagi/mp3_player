@@ -48,9 +48,9 @@ typedef union {
 } PrivateTimerControl_t;
  
 // initialize timer
-void private_timer_initialize(PrivateTimer_t* private_timer_ptr, uint32_t* base_address);
+void privateTimerInitialize(PrivateTimer_t* private_timer_ptr, uint32_t* base_address);
 
 // configure private timer load parameters
-void private_timer_configure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value);
+void privateTimerConfigure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value);
 
 #endif /*DE1SOC_PRIVATE_TIMER_H_*/

@@ -33,13 +33,13 @@ void clear(int id){ //id not used, but needed to match function pointer data typ
 int main(void) {
 
     PrivateTimer_t private_timer;
-    private_timer_initialize(&private_timer, LSC_BASE_PRIV_TIM);
+    privateTimerInitialize(&private_timer, LSC_BASE_PRIV_TIM);
     PrivateTimerControl_t timer_control =
     {
         .parameters.timer_enable = 0b1,
         .parameters.auto_reload = 0b1
     };
-    private_timer_configure(&private_timer, timer_control, 0xFFFFFFFF);
+    privateTimerConfigure(&private_timer, timer_control, 0xFFFFFFFF);
         
     /* Local Variables */
     const unsigned int taskCount = 4;

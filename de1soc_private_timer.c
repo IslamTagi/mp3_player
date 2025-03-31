@@ -17,7 +17,7 @@
 
 #include "de1soc_private_timer.h"
  
-void private_timer_initialize(PrivateTimer_t* private_timer_ptr, uint32_t* base_address)
+void privateTimerInitialize(PrivateTimer_t* private_timer_ptr, uint32_t* base_address)
 {
     private_timer_ptr->base_address_ptr = base_address;
     private_timer_ptr->load_ptr         = base_address + TIMER_BASE_LOAD_OFFSET;
@@ -26,7 +26,7 @@ void private_timer_initialize(PrivateTimer_t* private_timer_ptr, uint32_t* base_
     private_timer_ptr->interrupt_ptr    = base_address + TIMER_BASE_INTERRUPT_OFFSET;
 }
 
-void private_timer_configure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value)
+void privateTimerConfigure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value)
 {
     *(private_timer_ptr->load_ptr) = load_value;
     *(private_timer_ptr->control_ptr) = timer_control.value;
