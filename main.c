@@ -38,6 +38,7 @@ typedef struct
 } PrivateTimer_t;
 
 typedef union {
+    // ARM A9 Private Timer Control Register
     uint32_t value;
     struct {
         uint8_t timer_enable : 1; // enables timer to decrease normally
@@ -48,17 +49,22 @@ typedef union {
     } parameters;
 } PrivateTimerControl_t;
 
+#define TIMER_BASE_LOAD_OFFSET      0x00 
+#define TIMER_BASE_VALUE_OFFSET     0x04
+#define TIMER_BASE_CONTROL_OFFSET   0x08
+#define TIMER_BASE_INTERRUPT_OFFSET 0x0C
+
 // initialize timer
 void private_timer_initialize(PrivateTimer_t* private_timer_ptr, uint32_t* base_address)
 {
     private_timer_ptr->base_address_ptr = base_address;
-    private_timer_ptr->load_ptr         = base_address + (0x00/sizeof(uint32_t));
-    private_timer_ptr->value_ptr        = base_address + (0x04/sizeof(uint32_t));
-    private_timer_ptr->control_ptr      = base_address + (0x08/sizeof(uint32_t));
-    private_timer_ptr->interrupt_ptr    = base_address + (0x0C/sizeof(uint32_t));
+    private_timer_ptr->load_ptr         = base_address + (TIMER_BASE_LOAD_OFFSET        /sizeof(uint32_t));
+    private_timer_ptr->value_ptr        = base_address + (TIMER_BASE_VALUE_OFFSET       /sizeof(uint32_t));
+    private_timer_ptr->control_ptr      = base_address + (TIMER_BASE_CONTROL_OFFSET     /sizeof(uint32_t));
+    private_timer_ptr->interrupt_ptr    = base_address + (TIMER_BASE_INTERRUPT_OFFSET   /sizeof(uint32_t));
 }
 
-//
+// configure private timer load parameters
 void private_timer_configure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value)
 {
     *(private_timer_ptr->load_ptr) = load_value;
@@ -70,6 +76,13 @@ int main(void) {
 
     PrivateTimer_t private_timer;
     private_timer_initialize(&private_timer, LSC_BASE_PRIV_TIM);
+    PrivateTimerControl_t timer_control =
+    {
+        .parameters.timer_enable = 0b1,
+        .parameters.auto_reload = 0b1
+    };
+    private_timer_configure(&private_timer, timer_control, 0xFFFFFFFF);
+
         
     /* Local Variables */
     const unsigned int taskCount = 4;
@@ -84,13 +97,6 @@ int main(void) {
         taskInterval[taskID] = 100000000 * (1 << taskID); //Make up some intervals
     }
     clear(0);
-    // Configure the ARM Private Timer
-    PrivateTimerControl_t timer_control = 
-    {   
-        .parameters.timer_enable = 0b1, 
-        .parameters.auto_reload = 0b1 
-    };
-    private_timer_configure(&private_timer, timer_control, 0xFFFFFFFF);
 
     /* Main Run Loop */
 
