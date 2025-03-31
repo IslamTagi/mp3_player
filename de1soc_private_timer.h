@@ -35,7 +35,8 @@ typedef struct
 	volatile uint32_t* interrupt_ptr;
 } PrivateTimer_t;
 
-typedef union {
+typedef union 
+{
     // ARM A9 Private Timer Control Register
     uint32_t value;
     struct {
@@ -47,10 +48,13 @@ typedef union {
     } parameters;
 } PrivateTimerControl_t;
  
-// initialize timer
-void privateTimerInitialize(PrivateTimer_t* private_timer_ptr, uint32_t* base_address);
+// initialise timer
+void privateTimerInitialise(PrivateTimer_t* private_timer_ptr, uint32_t* base_address);
 
 // configure private timer load parameters
 void privateTimerConfigure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value);
+
+// clean up private timer when no longer in use
+void privateTimerCleanUp(PrivateTimer_t* private_timer_ptr);
 
 #endif /*DE1SOC_PRIVATE_TIMER_H_*/

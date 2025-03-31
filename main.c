@@ -33,7 +33,7 @@ void clear(int id){ //id not used, but needed to match function pointer data typ
 int main(void) {
 
     PrivateTimer_t private_timer;
-    privateTimerInitialize(&private_timer, LSC_BASE_PRIV_TIM);
+    privateTimerInitialise(&private_timer, LSC_BASE_PRIV_TIM);
     PrivateTimerControl_t timer_control =
     {
         .parameters.timer_enable = 0b1,
