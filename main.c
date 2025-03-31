@@ -30,11 +30,11 @@ void clear(int id){ //id not used, but needed to match function pointer data typ
 typedef struct
 {
 	// ARM A9 Private Timer Registers
-	uint32_t* base_address_ptr;
-	uint32_t* load_ptr;
-	uint32_t* value_ptr;
-	uint32_t* control_ptr;
-	uint32_t* interrupt_ptr;
+	volatile uint32_t* base_address_ptr;
+	volatile uint32_t* load_ptr;
+	volatile uint32_t* value_ptr;
+	volatile uint32_t* control_ptr;
+	volatile uint32_t* interrupt_ptr;
 } PrivateTimer_t;
 
 typedef union {
@@ -90,9 +90,7 @@ int main(void) {
         .parameters.timer_enable = 0b1, 
         .parameters.auto_reload = 0b1 
     };
-    //private_timer_configure(&private_timer, timer_control, 0xFFFFFFFF);
-    *private_timer.load_ptr      = 0xFFFFFFFF; 
-    *private_timer.control_ptr   = (0 << 8) | (0 << 2) | (1 << 1) | (1 << 0);
+    private_timer_configure(&private_timer, timer_control, 0xFFFFFFFF);
 
     /* Main Run Loop */
 
