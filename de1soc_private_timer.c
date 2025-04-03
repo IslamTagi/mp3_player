@@ -29,7 +29,7 @@ void privateTimerInitialise(PrivateTimer_t* private_timer_ptr, uint32_t* base_ad
 void privateTimerConfigure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value)
 {
     *(private_timer_ptr->load_ptr) = load_value;
-    *(private_timer_ptr->control_ptr) = timer_control.value;
+    *(private_timer_ptr->control_ptr) = timer_control.control_value;
 }
 
 void privateTimerCleanUp(PrivateTimer_t* private_timer_ptr)
