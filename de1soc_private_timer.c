@@ -98,3 +98,27 @@ HpsErr_t privateTimerContextInitialise(void* base_address, PrivateTimerControl_t
 
     return error_state;
 }
+
+HpsErr_t privateTimerSetLoad(PrivateTimerContext_t* timer_context, uint32_t load_value)
+{   
+    HpsErr_t error_state = DriverContextValidate(timer_context);
+
+    if(ERR_SUCCESS == error_state)
+    {
+        *timer_context->private_timer.load_ptr = load_value;
+    }
+
+    return error_state;
+}
+
+HpsErr_t privateTimerGetValue(PrivateTimerContext_t* timer_context, uint32_t* timer_value)
+{   
+    HpsErr_t error_state = DriverContextValidate(timer_context);
+
+    if(ERR_SUCCESS == error_state)
+    {
+        *timer_value = (uint32_t)(*timer_context->private_timer.value_ptr);
+    }
+
+    return error_state;
+}

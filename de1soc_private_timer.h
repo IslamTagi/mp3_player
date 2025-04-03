@@ -75,6 +75,8 @@ void privateTimerCleanUp(PrivateTimer_t* private_timer_ptr);
 HpsErr_t privateTimerContextInitialise(void* base_address, PrivateTimerControl_t control_register,
                                         uint32_t load_value, PrivateTimerContext_t** context_ptr);
 
+HpsErr_t privateTimerSetLoad(PrivateTimerContext_t* timer_context, uint32_t load_value);
 
+HpsErr_t privateTimerGetValue(PrivateTimerContext_t* timer_context, uint32_t* timer_value);
 
 #endif /*DE1SOC_PRIVATE_TIMER_H_*/

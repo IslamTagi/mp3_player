@@ -38,6 +38,7 @@ int main(void) {
         .parameters.auto_reload = 0b1
     };
     PrivateTimerContext_t* private_timer_context_ptr;
+    uint32_t current_time_value = 0;
     privateTimerContextInitialise(LSC_BASE_PRIV_TIM, timer_control, 0xFFFFFFFF, &private_timer_context_ptr);
         
     /* Local Variables */
@@ -49,7 +50,8 @@ int main(void) {
 
     //Initialise task values
     for (taskID = 0; taskID < taskCount; taskID++) {
-        taskLastTime[taskID] = *private_timer_context_ptr->private_timer.value_ptr;
+        privateTimerGetValue(private_timer_context_ptr, &current_time_value);
+        taskLastTime[taskID] = current_time_value;
         taskInterval[taskID] = 100000000 * (1 << taskID); //Make up some intervals
     }
     clear(0);
@@ -58,7 +60,8 @@ int main(void) {
 
     while(1) {
         // Read the current time
-        unsigned int currentTimerValue = *private_timer_context_ptr->private_timer.value_ptr;
+        privateTimerGetValue(private_timer_context_ptr, &current_time_value);
+        unsigned int currentTimerValue = current_time_value;
         // Check if it is time to run each task
         for (taskID = 0; taskID < taskCount; taskID++) {
             if ((taskLastTime[taskID] - currentTimerValue) >= taskInterval[taskID]) {
