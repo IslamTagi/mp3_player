@@ -20,6 +20,7 @@
  
 void privateTimerInitialise(PrivateTimer_t* private_timer_ptr, uint32_t* base_address)
 {
+    //TODO (IT): Check if base address already full
     private_timer_ptr->base_address_ptr = base_address;
     private_timer_ptr->load_ptr         = base_address + TIMER_BASE_LOAD_OFFSET;
     private_timer_ptr->value_ptr        = base_address + TIMER_BASE_VALUE_OFFSET;
@@ -31,6 +32,7 @@ void privateTimerConfigure(PrivateTimer_t* private_timer_ptr, PrivateTimerContro
 {
     *(private_timer_ptr->load_ptr) = load_value;
     *(private_timer_ptr->control_ptr) = timer_control.control_value;
+    *(private_timer_ptr->control_parameters_ptr) = timer_control;
 }
 
 void privateTimerCleanUp(PrivateTimer_t* private_timer_ptr)
@@ -50,18 +52,20 @@ void privateTimerCleanUp(PrivateTimer_t* private_timer_ptr)
 
 /* -----------------------------*/
 
-// static void _privateTimerContextCleanup( PrivateTimerContext_t* timer_context ) 
-// {
-//     if(NULL != timer_context->base_address)
-//     {
-//         privateTimerCleanUp(timer_context->private_timer);
-//     }
-// }
+static void _privateTimerContextCleanup( PrivateTimerContext_t* timer_context_ptr ) 
+{
+    if(NULL != timer_context_ptr->base_address)
+    {
+        privateTimerCleanUp(&timer_context_ptr->private_timer);
+    }
+}
 
-HpsErr_t privateTimerContextInitialise(void* base_address, PrivateTimerControl_t control_register, PrivateTimerContext_t** timer_context_ptr)
+HpsErr_t privateTimerContextInitialise(uint32_t* base_address, PrivateTimerControl_t control_register, 
+                                        uint32_t load_value, PrivateTimerContext_t** ptr_timer_context_ptr)
 {
     _Bool success = true;
     HpsErr_t error_state = ERR_SUCCESS;
+
     if(NULL == base_address && true == success)
     {
         error_state = ERR_NULLPTR;
@@ -75,9 +79,22 @@ HpsErr_t privateTimerContextInitialise(void* base_address, PrivateTimerControl_t
         success = false;
     }
     
-    // if(true == success)
-    // {
-    //     HpsErr_t status = DriverContextAllocateWithCleanup(timer_context_ptr, &_privateTimerContextCleanup);
-    // }
-    
+    if(true == success)
+    {
+        error_state = DriverContextAllocateWithCleanup(ptr_timer_context_ptr, &_privateTimerContextCleanup);
+        success = (false == ERR_IS_ERROR(error_state)); // fail if error state is error
+    }
+
+    if(true == success)
+    {
+        PrivateTimerContext_t* timer_context_ptr = *ptr_timer_context_ptr;
+        timer_context_ptr->base_address = base_address;
+        privateTimerInitialise(&timer_context_ptr->private_timer, timer_context_ptr->base_address);
+        privateTimerConfigure(&timer_context_ptr->private_timer, control_register, load_value);
+        
+        //TODO (IT): check errors before confirming initialisation
+        DriverContextSetInit(timer_context_ptr);
+    }
+
+    return error_state;
 }

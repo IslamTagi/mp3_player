@@ -71,7 +71,8 @@ void privateTimerConfigure(PrivateTimer_t* private_timer_ptr, PrivateTimerContro
 void privateTimerCleanUp(PrivateTimer_t* private_timer_ptr);
 
 /* -----------------------------*/
-HpsErr_t privateTimerContextInitialise(void* base_address, PrivateTimerControl_t control_register, PrivateTimerContext_t** context_ptr);
+HpsErr_t privateTimerContextInitialise(uint32_t* base_address, PrivateTimerControl_t control_register, 
+                                        uint32_t load_value, PrivateTimerContext_t** context_ptr);
 
 
 
