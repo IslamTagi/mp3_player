@@ -40,6 +40,8 @@ int main(void) {
         .parameters.auto_reload = 0b1
     };
     privateTimerConfigure(&private_timer, timer_control, 0xFFFFFFFF);
+    PrivateTimerContext_t* private_timer_context_ptr;
+    privateTimerContextInitialise(LSC_BASE_PRIV_TIM, timer_control, &private_timer_context_ptr);
         
     /* Local Variables */
     const unsigned int taskCount = 4;

@@ -19,21 +19,13 @@
 #define DE1SOC_PRIVATE_TIMER_H_
 
 #include <stdint.h>
+#include "Util/driver_timer.h"
+#include "Util/error.h"
 
 #define TIMER_BASE_LOAD_OFFSET      0x00/sizeof(uint32_t)
 #define TIMER_BASE_VALUE_OFFSET     0x04/sizeof(uint32_t)
 #define TIMER_BASE_CONTROL_OFFSET   0x08/sizeof(uint32_t)
 #define TIMER_BASE_INTERRUPT_OFFSET 0x0C/sizeof(uint32_t)
-
-typedef struct
-{
-	// ARM A9 Private Timer Registers
-	volatile uint32_t* base_address_ptr;
-	volatile uint32_t* load_ptr;
-	volatile uint32_t* value_ptr;
-	volatile uint32_t* control_ptr;
-	volatile uint32_t* interrupt_ptr;
-} PrivateTimer_t;
 
 typedef union 
 {
@@ -49,6 +41,25 @@ typedef union
     } parameters;
 } PrivateTimerControl_t;
 
+typedef struct
+{
+	// ARM A9 Private Timer Registers
+	volatile uint32_t* base_address_ptr;
+	volatile uint32_t* load_ptr;
+	volatile uint32_t* value_ptr;
+	volatile uint32_t* control_ptr;
+	volatile uint32_t* interrupt_ptr;
+    PrivateTimerControl_t* control_parameters_ptr;
+} PrivateTimer_t;
+
+typedef struct
+{
+    DrvCtx_t header;
+    volatile uint32_t* base_address;
+    // TimerCtx_t timer_context;
+    PrivateTimer_t private_timer;
+} PrivateTimerContext_t;
+
  
 // initialise timer
 void privateTimerInitialise(PrivateTimer_t* private_timer_ptr, uint32_t* base_address);
@@ -58,5 +69,10 @@ void privateTimerConfigure(PrivateTimer_t* private_timer_ptr, PrivateTimerContro
 
 // clean up private timer when no longer in use
 void privateTimerCleanUp(PrivateTimer_t* private_timer_ptr);
+
+/* -----------------------------*/
+HpsErr_t privateTimerContextInitialise(void* base_address, PrivateTimerControl_t control_register, PrivateTimerContext_t** context_ptr);
+
+
 
 #endif /*DE1SOC_PRIVATE_TIMER_H_*/

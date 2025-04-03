@@ -16,6 +16,7 @@
  */
 
 #include "de1soc_private_timer.h"
+#include "Util/bit_helpers.h"
  
 void privateTimerInitialise(PrivateTimer_t* private_timer_ptr, uint32_t* base_address)
 {
@@ -45,4 +46,38 @@ void privateTimerCleanUp(PrivateTimer_t* private_timer_ptr)
         .parameters.irq_enable  = 0b0
     };
     privateTimerConfigure(private_timer_ptr, timer_control, 0xFFFFFFFF);
+}
+
+/* -----------------------------*/
+
+// static void _privateTimerContextCleanup( PrivateTimerContext_t* timer_context ) 
+// {
+//     if(NULL != timer_context->base_address)
+//     {
+//         privateTimerCleanUp(timer_context->private_timer);
+//     }
+// }
+
+HpsErr_t privateTimerContextInitialise(void* base_address, PrivateTimerControl_t control_register, PrivateTimerContext_t** timer_context_ptr)
+{
+    _Bool success = true;
+    HpsErr_t error_state = ERR_SUCCESS;
+    if(NULL == base_address && true == success)
+    {
+        error_state = ERR_NULLPTR;
+        success = false;
+    }
+     
+    if(false == pointerIsAligned(base_address, sizeof(unsigned int))
+        && true == success)
+    {
+        error_state = ERR_ALIGNMENT;
+        success = false;
+    }
+    
+    // if(true == success)
+    // {
+    //     HpsErr_t status = DriverContextAllocateWithCleanup(timer_context_ptr, &_privateTimerContextCleanup);
+    // }
+    
 }
