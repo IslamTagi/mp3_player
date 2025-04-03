@@ -31,8 +31,8 @@ void privateTimerInitialise(PrivateTimer_t* private_timer_ptr, volatile uint32_t
 void privateTimerConfigure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value)
 {
     *(private_timer_ptr->load_ptr) = load_value;
-    *(private_timer_ptr->control_ptr) = timer_control.control_value;
-    *(private_timer_ptr->control_parameters_ptr) = timer_control;
+    *(private_timer_ptr->control_ptr) = timer_control.register_value;
+    private_timer_ptr->control = timer_control;
 }
 
 void privateTimerCleanUp(PrivateTimer_t* private_timer_ptr)

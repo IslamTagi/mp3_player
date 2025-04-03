@@ -32,14 +32,11 @@ void clear(int id){ //id not used, but needed to match function pointer data typ
 //Main Function
 int main(void) {
 
-    PrivateTimer_t private_timer;
-    privateTimerInitialise(&private_timer, LSC_BASE_PRIV_TIM);
     PrivateTimerControl_t timer_control =
     {
         .parameters.timer_enable = 0b1,
         .parameters.auto_reload = 0b1
     };
-    privateTimerConfigure(&private_timer, timer_control, 0xFFFFFFFF);
     PrivateTimerContext_t* private_timer_context_ptr;
     privateTimerContextInitialise(LSC_BASE_PRIV_TIM, timer_control, 0xFFFFFFFF, &private_timer_context_ptr);
         
@@ -52,7 +49,7 @@ int main(void) {
 
     //Initialise task values
     for (taskID = 0; taskID < taskCount; taskID++) {
-        taskLastTime[taskID] = *private_timer.value_ptr;      //All tasks start now
+        taskLastTime[taskID] = *private_timer_context_ptr->private_timer.value_ptr;
         taskInterval[taskID] = 100000000 * (1 << taskID); //Make up some intervals
     }
     clear(0);
@@ -61,7 +58,7 @@ int main(void) {
 
     while(1) {
         // Read the current time
-        unsigned int currentTimerValue = *private_timer.value_ptr;
+        unsigned int currentTimerValue = *private_timer_context_ptr->private_timer.value_ptr;
         // Check if it is time to run each task
         for (taskID = 0; taskID < taskCount; taskID++) {
             if ((taskLastTime[taskID] - currentTimerValue) >= taskInterval[taskID]) {
@@ -74,9 +71,9 @@ int main(void) {
             }
         }
         // Make sure we clear the private timer interrupt flag if it is set
-        if (*private_timer.interrupt_ptr & 0x1) {
+        if (*private_timer_context_ptr->private_timer.interrupt_ptr & 0x1) {
             // If the timer interrupt flag is set, clear the flag
-            *private_timer.interrupt_ptr = 0x1;
+            *private_timer_context_ptr->private_timer.interrupt_ptr = 0x1;
         }
         // Finally, reset the watchdog timer.
         ResetWDT();

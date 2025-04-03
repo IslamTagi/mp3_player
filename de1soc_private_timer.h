@@ -30,7 +30,7 @@
 typedef union 
 {
     // ARM A9 Private Timer Control Register
-    uint32_t control_value;
+    uint32_t register_value;
     struct {
         uint8_t timer_enable : 1; // enables timer to decrease normally
         uint8_t auto_reload : 1; // 0b0 for one shot mode, 0b1 for auto-reload once counter reach 0 
@@ -49,7 +49,8 @@ typedef struct
 	volatile uint32_t* value_ptr;
 	volatile uint32_t* control_ptr;
 	volatile uint32_t* interrupt_ptr;
-    PrivateTimerControl_t* control_parameters_ptr;
+	// Parameters of control register
+	PrivateTimerControl_t control;
 } PrivateTimer_t;
 
 typedef struct
