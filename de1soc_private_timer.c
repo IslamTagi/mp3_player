@@ -18,7 +18,7 @@
 #include "de1soc_private_timer.h"
 #include "Util/bit_helpers.h"
  
-void privateTimerInitialise(PrivateTimer_t* private_timer_ptr, uint32_t* base_address)
+void privateTimerInitialise(PrivateTimer_t* private_timer_ptr, volatile uint32_t* base_address)
 {
     //TODO (IT): Check if base address already full
     private_timer_ptr->base_address_ptr = base_address;
@@ -60,7 +60,7 @@ static void _privateTimerContextCleanup( PrivateTimerContext_t* timer_context_pt
     }
 }
 
-HpsErr_t privateTimerContextInitialise(uint32_t* base_address, PrivateTimerControl_t control_register, 
+HpsErr_t privateTimerContextInitialise(void* base_address, PrivateTimerControl_t control_register,
                                         uint32_t load_value, PrivateTimerContext_t** ptr_timer_context_ptr)
 {
     _Bool success = true;
@@ -88,7 +88,7 @@ HpsErr_t privateTimerContextInitialise(uint32_t* base_address, PrivateTimerContr
     if(true == success)
     {
         PrivateTimerContext_t* timer_context_ptr = *ptr_timer_context_ptr;
-        timer_context_ptr->base_address = base_address;
+        timer_context_ptr->base_address = (volatile uint32_t*)base_address;
         privateTimerInitialise(&timer_context_ptr->private_timer, timer_context_ptr->base_address);
         privateTimerConfigure(&timer_context_ptr->private_timer, control_register, load_value);
         
