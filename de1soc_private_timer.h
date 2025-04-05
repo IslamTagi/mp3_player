@@ -72,13 +72,15 @@ HpsErr_t PrivateTimerContext_initialise(void* base_address,
                                         PrivateTimerContext_t** ptr_private_timer_context_ptr);
 
 // timer driver functions
-HpsErr_t PrivateTimer_enable(PrivateTimerContext_t* private_timer_context_ptr, uint32_t fraction);
-HpsErr_t PrivateTimer_disable(PrivateTimerContext_t* private_timer_context_ptr);
-HpsErr_t PrivateTimer_getLoad(PrivateTimerContext_t* private_timer_context_ptr, uint32_t* load_value);
-HpsErr_t PrivateTimer_getTime(PrivateTimerContext_t* private_timer_context_ptr, uint32_t* time);
-HpsErr_t PrivateTimer_getRate(PrivateTimerContext_t* private_timer_context_ptr, uint32_t prescalar, uint32_t* rate);
+HpsErr_t PrivateTimerContext_enable(PrivateTimerContext_t* private_timer_context_ptr, uint32_t fraction);
+HpsErr_t PrivateTimerContext_disable(PrivateTimerContext_t* private_timer_context_ptr);
+HpsErr_t PrivateTimerContext_getLoad(PrivateTimerContext_t* private_timer_context_ptr, uint32_t* load_value);
+HpsErr_t PrivateTimerContext_getTime(PrivateTimerContext_t* private_timer_context_ptr, uint32_t* time);
+HpsErr_t PrivateTimerContext_getRate(PrivateTimerContext_t* private_timer_context_ptr, uint32_t prescalar, uint32_t* rate);
 HpsErr_t PrivateTimerContext_getMode(PrivateTimerContext_t* private_timer_context_ptr, TimerMode* mode);
-HpsErr_t PrivateTimer_checkOverflow(PrivateTimerContext_t* private_timer_context_ptr, bool auto_clear);
+HpsErr_t PrivateTimerContext_configure(PrivateTimerContext_t* private_timer_context_ptr, TimerMode mode, 
+                                    uint32_t prescalar, uint32_t load_value);
+HpsErr_t PrivateTimerContext_checkOverflow(PrivateTimerContext_t* private_timer_context_ptr, bool auto_clear);
 
 
 #endif /*DE1SOC_PRIVATE_TIMER_H_*/
