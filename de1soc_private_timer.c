@@ -60,7 +60,7 @@ static void _PrivateTimer_contextCleanup( PrivateTimerContext_t* private_timer_c
     }
 }
 
-HpsErr_t PrivateTimer_contextInitialise(void* base_address, 
+HpsErr_t PrivateTimerContext_initialise(void* base_address, 
                                         PrivateTimerControl_t control_register, uint32_t load_value,
                                         PrivateTimerContext_t** ptr_private_timer_context_ptr)
 {
@@ -95,6 +95,8 @@ HpsErr_t PrivateTimer_contextInitialise(void* base_address,
         private_timer_context_ptr->timer_context.enable         = (TimerEnableFunc_t)&PrivateTimer_enable;
         private_timer_context_ptr->timer_context.disable        = (TimerDisableFunc_t)&PrivateTimer_disable;
         private_timer_context_ptr->timer_context.getLoad        = (TimerGetTimeFunc_t)&PrivateTimer_getLoad;
+        private_timer_context_ptr->timer_context.getTime        = (TimerGetTimeFunc_t)&PrivateTimer_getTime;
+        private_timer_context_ptr->timer_context.getRate        = (TimerGetRateFunc_t)&PrivateTimer_getRate;
         private_timer_context_ptr->timer_context.checkOverflow  = (TimerOverflowedFunc_t)&PrivateTimer_checkOverflow;
 
         /* TimerDisableFunc_t    disable;
@@ -127,18 +129,6 @@ HpsErr_t PrivateTimer_setLoad(PrivateTimerContext_t* private_timer_context_ptr, 
     return error_state;
 }
 
-HpsErr_t PrivateTimer_getValue(PrivateTimerContext_t* private_timer_context_ptr, uint32_t* timer_value)
-{   
-    HpsErr_t error_state = DriverContextValidate(private_timer_context_ptr);
-
-    if(ERR_SUCCESS == error_state)
-    {
-        *timer_value = (uint32_t)(*private_timer_context_ptr->private_timer.value_ptr);
-    }
-
-    return error_state;
-}
-
 // timer driver functions
 HpsErr_t PrivateTimer_enable(PrivateTimerContext_t* private_timer_context_ptr, uint32_t fraction)
 {
@@ -157,8 +147,8 @@ HpsErr_t PrivateTimer_disable(PrivateTimerContext_t* private_timer_context_ptr)
     HpsErr_t error_state = DriverContextValidate(private_timer_context_ptr);
     if(ERR_SUCCESS == error_state)
     {
-        private_timer_context_ptr->private_timer.register_value = *private_timer_context_ptr->private_timer.control_ptr;
-        *private_timer_context_ptr->private_timer.control.parameters.timer_enable = false;
+        private_timer_context_ptr->private_timer.control.register_value = *private_timer_context_ptr->private_timer.control_ptr;
+        private_timer_context_ptr->private_timer.control.parameters.timer_enable = false;
         *private_timer_context_ptr->private_timer.control_ptr = private_timer_context_ptr->private_timer.control.register_value;
     }
     
@@ -189,6 +179,38 @@ HpsErr_t PrivateTimer_getLoad(PrivateTimerContext_t* private_timer_context_ptr, 
     return error_state;
 }
 
+HpsErr_t PrivateTimer_getTime(PrivateTimerContext_t* private_timer_context_ptr, uint32_t* time)
+{
+    HpsErr_t error_state = DriverContextValidate(private_timer_context_ptr);
+
+    if(ERR_SUCCESS == error_state)
+    {
+        *time = (uint32_t)(*private_timer_context_ptr->private_timer.value_ptr);
+    }
+
+    return error_state;
+}
+
+HpsErr_t PrivateTimer_getRate(PrivateTimerContext_t* private_timer_context_ptr, uint32_t prescalar, uint32_t* rate)
+{
+    HpsErr_t error_state = DriverContextValidate(private_timer_context_ptr);
+
+    if(ERR_SUCCESS == error_state)
+    {
+        if(UINT32_MAX != prescalar)
+        {
+            // append prescalar if not UINT32_MAX
+            prescalar = (uint32_t*)private_timer_context_ptr->private_timer.control.parameters.prescaler;
+        }
+
+        // calculation from data sheet
+        uint32_t period = ((prescaler + 1) * (*private_timer_context_ptr->private_timer.load_ptr + 1)) / PERIPHCLK;
+        
+        *rate = 1/period;
+    }
+
+    return error_state;
+}
 HpsErr_t PrivateTimer_checkOverflow(PrivateTimerContext_t* private_timer_context_ptr, bool auto_clear)
 {
     HpsErr_t error_state = DriverContextValidate(private_timer_context_ptr);

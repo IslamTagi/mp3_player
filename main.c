@@ -29,7 +29,6 @@ void clear(int id){ //id not used, but needed to match function pointer data typ
     *LEDR_ptr = 0;  ///Clear all LEDs.
 }
 
-
 //Main Function
 int main(void) {
 
@@ -40,8 +39,8 @@ int main(void) {
     };
     PrivateTimerContext_t* private_timer_context_ptr;
     uint32_t current_time_value = 0;
-    PrivateTimer_contextInitialise(LSC_BASE_PRIV_TIM, timer_control, 0xFFFFFFFF, &private_timer_context_ptr);
-        
+    PrivateTimerContext_initialise(LSC_BASE_PRIV_TIM, timer_control, UINT32_MAX, &private_timer_context_ptr);
+    
     /* Local Variables */
     const unsigned int taskCount = 4;
     unsigned int taskID = 0;
@@ -51,7 +50,7 @@ int main(void) {
 
     //Initialise task values
     for (taskID = 0; taskID < taskCount; taskID++) {
-        PrivateTimer_getValue(private_timer_context_ptr, &current_time_value);
+        Timer_getTime(&private_timer_context_ptr->timer_context, &current_time_value);
         taskLastTime[taskID] = current_time_value;
         taskInterval[taskID] = 100000000 * (1 << taskID); //Make up some intervals
     }
@@ -61,7 +60,7 @@ int main(void) {
 
     while(1) {
         // Read the current time
-        PrivateTimer_getValue(private_timer_context_ptr, &current_time_value);
+        Timer_getTime(&private_timer_context_ptr->timer_context, &current_time_value);
         unsigned int currentTimerValue = current_time_value;
         // Check if it is time to run each task
         for (taskID = 0; taskID < taskCount; taskID++) {

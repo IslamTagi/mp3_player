@@ -29,17 +29,18 @@
 #define TIMER_BASE_INTERRUPT_OFFSET 0x0C/sizeof(uint32_t)
 
 #define TIMER_BASE_INTERRUPT_MASK   0x1
+#define PERIPHCLK                   300u
 
 typedef union 
 {
     // ARM A9 Private Timer Control Register
     uint32_t register_value;
     struct {
-        uint8_t timer_enable : 1; // enables timer to decrease normally
-        uint8_t auto_reload : 1; // 0b0 for one shot mode, 0b1 for auto-reload once counter reach 0 
-        uint8_t irq_enable : 1; // if 0b1 interrupt id 29 is set as pending when event flag set
-        uint8_t unk_sbzp : 5; 
-        uint8_t prescaler : 8; // prescaler for modifying clock 
+        uint8_t timer_enable    : 1;  // enables timer to decrease normally
+        uint8_t auto_reload     : 1;  // 0b0 for one shot mode, 0b1 for auto-reload once counter reach 0
+        uint8_t irq_enable      : 1;  // if 0b1 interrupt id 29 is set as pending when event flag set
+        uint8_t unk_sbzp        : 5;
+        uint8_t prescaler       : 8;  // prescaler for modifying clock
         /* rest of memory unused*/
     } parameters;
 } PrivateTimerControl_t;
@@ -65,18 +66,18 @@ typedef struct
 } PrivateTimerContext_t;
 
 /* -----------------------------*/
-HpsErr_t PrivateTimer_contextInitialise(void* base_address, 
+HpsErr_t PrivateTimerContext_initialise(void* base_address, 
                                         PrivateTimerControl_t control_register, uint32_t load_value,
                                         PrivateTimerContext_t** ptr_private_timer_context_ptr);
 
 HpsErr_t PrivateTimer_setLoad(PrivateTimerContext_t* private_timer_context_ptr, uint32_t load_value);
 
-HpsErr_t PrivateTimer_getValue(PrivateTimerContext_t* private_timer_context_ptr, uint32_t* timer_value);
-
 // timer driver functions
 HpsErr_t PrivateTimer_enable(PrivateTimerContext_t* private_timer_context_ptr, uint32_t fraction);
 HpsErr_t PrivateTimer_disable(PrivateTimerContext_t* private_timer_context_ptr);
 HpsErr_t PrivateTimer_getLoad(PrivateTimerContext_t* private_timer_context_ptr, uint32_t* load_value);
+HpsErr_t PrivateTimer_getTime(PrivateTimerContext_t* private_timer_context_ptr, uint32_t* time);
+HpsErr_t PrivateTimer_getRate(PrivateTimerContext_t* private_timer_context_ptr, uint32_t prescalar, uint32_t* rate);
 HpsErr_t PrivateTimer_checkOverflow(PrivateTimerContext_t* private_timer_context_ptr, bool auto_clear);
 
 
