@@ -40,8 +40,7 @@ int main(void) {
     };
     PrivateTimerContext_t* private_timer_context_ptr;
     uint32_t current_time_value = 0;
-    TimerCtx_t* timer_context_ptr;
-    PrivateTimer_contextInitialise(LSC_BASE_PRIV_TIM, timer_control, 0xFFFFFFFF, timer_context_ptr, &private_timer_context_ptr);
+    PrivateTimer_contextInitialise(LSC_BASE_PRIV_TIM, timer_control, 0xFFFFFFFF, &private_timer_context_ptr);
         
     /* Local Variables */
     const unsigned int taskCount = 4;

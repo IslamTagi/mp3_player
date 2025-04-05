@@ -62,9 +62,9 @@ static void _PrivateTimer_contextCleanup( PrivateTimerContext_t* private_timer_c
 
 HpsErr_t PrivateTimer_contextInitialise(void* base_address, 
                                         PrivateTimerControl_t control_register, uint32_t load_value,
-                                        TimerCtx_t* timer_context_ptr, PrivateTimerContext_t** ptr_private_timer_context_ptr)
+                                        PrivateTimerContext_t** ptr_private_timer_context_ptr)
 {
-    _Bool success = true;
+    bool success = true;
     HpsErr_t error_state = ERR_SUCCESS;
 
     if(NULL == base_address && true == success)
@@ -90,6 +90,21 @@ HpsErr_t PrivateTimer_contextInitialise(void* base_address,
     {
         PrivateTimerContext_t* private_timer_context_ptr = *ptr_private_timer_context_ptr;
         private_timer_context_ptr->base_address = (volatile uint32_t*)base_address;
+        private_timer_context_ptr->timer_context.ctx = private_timer_context_ptr;
+
+        //private_timer_context_ptr->timer_context.disable        = (TimerGetTimeFunc_t)&PrivateTimer_disable;
+        private_timer_context_ptr->timer_context.enable         = (TimerEnableFunc_t)&PrivateTimer_enable;
+        private_timer_context_ptr->timer_context.getLoad        = (TimerGetTimeFunc_t)&PrivateTimer_getLoad;
+        private_timer_context_ptr->timer_context.checkOverflow  = (TimerOverflowedFunc_t)&PrivateTimer_checkOverflow;
+
+        /* TimerDisableFunc_t    disable;
+        TimerGetTimeFunc_t    getLoad;
+        TimerGetTimeFunc_t    getTime;
+        TimerGetRateFunc_t    getRate;
+        TimerGetModeFunc_t    getMode;
+        TimerOverflowedFunc_t checkOverflow;    
+        TimerConfigureFunc_t  configure;  */
+
         _PrivateTimer_initialise(&private_timer_context_ptr->private_timer, private_timer_context_ptr->base_address);
         _PrivateTimer_configure(&private_timer_context_ptr->private_timer, control_register, load_value);
         
@@ -100,26 +115,94 @@ HpsErr_t PrivateTimer_contextInitialise(void* base_address,
     return error_state;
 }
 
-HpsErr_t PrivateTimer_setLoad(PrivateTimerContext_t* private_timer_context, uint32_t load_value)
+HpsErr_t PrivateTimer_setLoad(PrivateTimerContext_t* private_timer_context_ptr, uint32_t load_value)
 {   
-    HpsErr_t error_state = DriverContextValidate(private_timer_context);
+    HpsErr_t error_state = DriverContextValidate(private_timer_context_ptr);
 
     if(ERR_SUCCESS == error_state)
     {
-        *private_timer_context->private_timer.load_ptr = load_value;
+        *private_timer_context_ptr->private_timer.load_ptr = load_value;
     }
 
     return error_state;
 }
 
-HpsErr_t PrivateTimer_getValue(PrivateTimerContext_t* private_timer_context, uint32_t* timer_value)
+HpsErr_t PrivateTimer_getValue(PrivateTimerContext_t* private_timer_context_ptr, uint32_t* timer_value)
 {   
-    HpsErr_t error_state = DriverContextValidate(private_timer_context);
+    HpsErr_t error_state = DriverContextValidate(private_timer_context_ptr);
 
     if(ERR_SUCCESS == error_state)
     {
-        *timer_value = (uint32_t)(*private_timer_context->private_timer.value_ptr);
+        *timer_value = (uint32_t)(*private_timer_context_ptr->private_timer.value_ptr);
     }
 
+    return error_state;
+}
+
+// timer driver functions
+HpsErr_t PrivateTimer_disable(PrivateTimerContext_t* private_timer_context_ptr, uint32_t fraction)
+{
+
+}
+
+HpsErr_t PrivateTimer_enable(PrivateTimerContext_t* private_timer_context_ptr, uint32_t fraction)
+{
+
+    HpsErr_t error_state = DriverContextValidate(private_timer_context_ptr);
+    if(ERR_SUCCESS == error_state && 0 != fraction)
+    {
+        *private_timer_context_ptr->private_timer.load_ptr = (*private_timer_context_ptr->private_timer.value_ptr)/fraction;
+    }
+    
+    return error_state;
+}
+
+HpsErr_t PrivateTimer_getLoad(PrivateTimerContext_t* private_timer_context_ptr, uint32_t* load_value)
+{
+
+    bool success = true;
+    HpsErr_t error_state = ERR_SUCCESS;
+
+    if(NULL == load_value)
+    {
+        error_state = ERR_NULLPTR;
+        success = false;
+    }
+
+    if(true == success)
+    {
+        error_state = DriverContextValidate(private_timer_context_ptr);
+        if(ERR_SUCCESS == error_state)
+        {
+            load_value = (uint32_t*)private_timer_context_ptr->private_timer.load_ptr;
+        }
+    }
+    
+    return error_state;
+}
+
+HpsErr_t PrivateTimer_checkOverflow(PrivateTimerContext_t* private_timer_context_ptr, bool auto_clear)
+{
+    HpsErr_t error_state = DriverContextValidate(private_timer_context_ptr);
+
+    if(ERR_SUCCESS == error_state)
+    {
+        bool flag_set = (true == (*private_timer_context_ptr->private_timer.interrupt_ptr & TIMER_BASE_INTERRUPT_MASK));
+        if(true == flag_set)
+        {
+        	error_state = ERR_TRUE;
+        }
+        else
+        {
+        	error_state = ERR_FALSE;
+        }
+
+        if(true == auto_clear)
+        {
+            // clear interrupt flag
+            *private_timer_context_ptr->private_timer.interrupt_ptr = 0x1; // cleared by writing 1 to interrupt register 
+        }
+    }
+    
     return error_state;
 }

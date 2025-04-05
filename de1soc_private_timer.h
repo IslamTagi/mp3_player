@@ -19,6 +19,7 @@
 #define DE1SOC_PRIVATE_TIMER_H_
 
 #include <stdint.h>
+#include <stdbool.h>
 #include "Util/driver_timer.h"
 #include "Util/error.h"
 
@@ -26,6 +27,8 @@
 #define TIMER_BASE_VALUE_OFFSET     0x04/sizeof(uint32_t)
 #define TIMER_BASE_CONTROL_OFFSET   0x08/sizeof(uint32_t)
 #define TIMER_BASE_INTERRUPT_OFFSET 0x0C/sizeof(uint32_t)
+
+#define TIMER_BASE_INTERRUPT_MASK   0x1
 
 typedef union 
 {
@@ -57,17 +60,23 @@ typedef struct
 {
     DrvCtx_t header;
     volatile uint32_t* base_address;
-    TimerCtx_t* timer_context;
+    TimerCtx_t timer_context;
     PrivateTimer_t private_timer;
 } PrivateTimerContext_t;
 
 /* -----------------------------*/
 HpsErr_t PrivateTimer_contextInitialise(void* base_address, 
                                         PrivateTimerControl_t control_register, uint32_t load_value,
-                                        TimerCtx_t* timer_context_ptr, PrivateTimerContext_t** ptr_private_timer_context_ptr);
+                                        PrivateTimerContext_t** ptr_private_timer_context_ptr);
 
-HpsErr_t PrivateTimer_setLoad(PrivateTimerContext_t* private_timer_context, uint32_t load_value);
+HpsErr_t PrivateTimer_setLoad(PrivateTimerContext_t* private_timer_context_ptr, uint32_t load_value);
 
-HpsErr_t PrivateTimer_getValue(PrivateTimerContext_t* private_timer_context, uint32_t* timer_value);
+HpsErr_t PrivateTimer_getValue(PrivateTimerContext_t* private_timer_context_ptr, uint32_t* timer_value);
+
+// timer driver functions
+HpsErr_t PrivateTimer_enable(PrivateTimerContext_t* private_timer_context_ptr, uint32_t fraction);
+HpsErr_t PrivateTimer_getLoad(PrivateTimerContext_t* private_timer_context_ptr, uint32_t* load_value);
+HpsErr_t PrivateTimer_checkOverflow(PrivateTimerContext_t* private_timer_context_ptr, bool auto_clear);
+
 
 #endif /*DE1SOC_PRIVATE_TIMER_H_*/
