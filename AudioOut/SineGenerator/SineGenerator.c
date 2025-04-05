@@ -19,15 +19,15 @@
 
 #include "SineGenerator.h"
 
-sine_tone initialise_tone(double frequency, double amplitude, bool left, bool right, unsigned int sampleRate) {
+sine_tone custom_tone(double frequency, double amplitude, _Bool left, _Bool right, unsigned int sampleRate) {
 
 	sine_tone tone = {
-			.frequency = frequency,
-			.amplitude = amplitude*8388608.0,
+			.waveform.frequency = frequency,
+			.waveform.amplitude = amplitude*8388608.0,
 			.right = right,
 			.left = left};
 
-	tone.inc = tone.frequency * M_2PI / (double)sampleRate;
+	tone.inc = tone.waveform.frequency * M_2PI / (double)sampleRate;
 	tone.phase = 0;
 
 	return tone;
@@ -35,12 +35,12 @@ sine_tone initialise_tone(double frequency, double amplitude, bool left, bool ri
 
 sine_tone standard_tone(double frequency, double amplitude){
 	sine_tone tone = {
-				.frequency = frequency,
-				.amplitude = amplitude*8388608.0,
+				.waveform.frequency = frequency,
+				.waveform.amplitude = amplitude*8388608.0,
 				.right = true,
 				.left = true};
 
-		tone.inc = tone.frequency * M_2PI / 48000.0;
+		tone.inc = tone.waveform.frequency * M_2PI / 48000.0;
 		tone.phase = 0;
 
 		return tone;
@@ -54,6 +54,6 @@ signed int play_tone(sine_tone* tone){
 		tone->phase = tone->phase - M_2PI;
 	}
 
-	return (signed int)( tone->amplitude * sin( tone->phase ));
+	return (signed int)( tone->waveform.amplitude * sin( tone->phase ));
 
 }
