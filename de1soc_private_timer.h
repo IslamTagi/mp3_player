@@ -75,6 +75,7 @@ HpsErr_t PrivateTimer_getValue(PrivateTimerContext_t* private_timer_context_ptr,
 
 // timer driver functions
 HpsErr_t PrivateTimer_enable(PrivateTimerContext_t* private_timer_context_ptr, uint32_t fraction);
+HpsErr_t PrivateTimer_disable(PrivateTimerContext_t* private_timer_context_ptr);
 HpsErr_t PrivateTimer_getLoad(PrivateTimerContext_t* private_timer_context_ptr, uint32_t* load_value);
 HpsErr_t PrivateTimer_checkOverflow(PrivateTimerContext_t* private_timer_context_ptr, bool auto_clear);
 

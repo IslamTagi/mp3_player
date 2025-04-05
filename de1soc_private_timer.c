@@ -92,8 +92,8 @@ HpsErr_t PrivateTimer_contextInitialise(void* base_address,
         private_timer_context_ptr->base_address = (volatile uint32_t*)base_address;
         private_timer_context_ptr->timer_context.ctx = private_timer_context_ptr;
 
-        //private_timer_context_ptr->timer_context.disable        = (TimerGetTimeFunc_t)&PrivateTimer_disable;
         private_timer_context_ptr->timer_context.enable         = (TimerEnableFunc_t)&PrivateTimer_enable;
+        private_timer_context_ptr->timer_context.disable        = (TimerDisableFunc_t)&PrivateTimer_disable;
         private_timer_context_ptr->timer_context.getLoad        = (TimerGetTimeFunc_t)&PrivateTimer_getLoad;
         private_timer_context_ptr->timer_context.checkOverflow  = (TimerOverflowedFunc_t)&PrivateTimer_checkOverflow;
 
@@ -140,11 +140,6 @@ HpsErr_t PrivateTimer_getValue(PrivateTimerContext_t* private_timer_context_ptr,
 }
 
 // timer driver functions
-HpsErr_t PrivateTimer_disable(PrivateTimerContext_t* private_timer_context_ptr, uint32_t fraction)
-{
-
-}
-
 HpsErr_t PrivateTimer_enable(PrivateTimerContext_t* private_timer_context_ptr, uint32_t fraction)
 {
 
@@ -152,6 +147,19 @@ HpsErr_t PrivateTimer_enable(PrivateTimerContext_t* private_timer_context_ptr, u
     if(ERR_SUCCESS == error_state && 0 != fraction)
     {
         *private_timer_context_ptr->private_timer.load_ptr = (*private_timer_context_ptr->private_timer.value_ptr)/fraction;
+    }
+    
+    return error_state;
+}
+
+HpsErr_t PrivateTimer_disable(PrivateTimerContext_t* private_timer_context_ptr)
+{
+    HpsErr_t error_state = DriverContextValidate(private_timer_context_ptr);
+    if(ERR_SUCCESS == error_state)
+    {
+        private_timer_context_ptr->private_timer.register_value = *private_timer_context_ptr->private_timer.control_ptr;
+        *private_timer_context_ptr->private_timer.control.parameters.timer_enable = false;
+        *private_timer_context_ptr->private_timer.control_ptr = private_timer_context_ptr->private_timer.control.register_value;
     }
     
     return error_state;

@@ -75,10 +75,7 @@ int main(void) {
             }
         }
         // Make sure we clear the private timer interrupt flag if it is set
-        if (*private_timer_context_ptr->private_timer.interrupt_ptr & 0x1) {
-            // If the timer interrupt flag is set, clear the flag
-            *private_timer_context_ptr->private_timer.interrupt_ptr = 0x1;
-        }
+        Timer_checkOverflow(&private_timer_context_ptr->timer_context, true);
         // Finally, reset the watchdog timer.
         ResetWDT();
     }
