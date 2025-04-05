@@ -18,7 +18,7 @@
 #include "de1soc_private_timer.h"
 #include "Util/bit_helpers.h"
  
-void privateTimerInitialise(PrivateTimer_t* private_timer_ptr, volatile uint32_t* base_address)
+void PrivateTimer_initialise(PrivateTimer_t* private_timer_ptr, volatile uint32_t* base_address)
 {
     //TODO (IT): Check if base address already full
     private_timer_ptr->base_address_ptr = base_address;
@@ -28,14 +28,14 @@ void privateTimerInitialise(PrivateTimer_t* private_timer_ptr, volatile uint32_t
     private_timer_ptr->interrupt_ptr    = base_address + TIMER_BASE_INTERRUPT_OFFSET;
 }
 
-void privateTimerConfigure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value)
+void PrivateTimer_configure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value)
 {
     *(private_timer_ptr->load_ptr) = load_value;
     *(private_timer_ptr->control_ptr) = timer_control.register_value;
     private_timer_ptr->control = timer_control;
 }
 
-void privateTimerCleanUp(PrivateTimer_t* private_timer_ptr)
+void PrivateTimer_cleanUp(PrivateTimer_t* private_timer_ptr)
 {
     if (*private_timer_ptr->interrupt_ptr & 0x1) {
         // if the timer interrupt flag is set, clear the flag
@@ -47,21 +47,21 @@ void privateTimerCleanUp(PrivateTimer_t* private_timer_ptr)
         .parameters.auto_reload = 0b0,
         .parameters.irq_enable  = 0b0
     };
-    privateTimerConfigure(private_timer_ptr, timer_control, 0xFFFFFFFF);
+    PrivateTimer_configure(private_timer_ptr, timer_control, 0xFFFFFFFF);
 }
 
 /* -----------------------------*/
 
-static void _privateTimerContextCleanup( PrivateTimerContext_t* timer_context_ptr ) 
+static void _PrivateTimer_contextCleanup( PrivateTimerContext_t* private_timer_context_ptr ) 
 {
-    if(NULL != timer_context_ptr->base_address)
+    if(NULL != private_timer_context_ptr->base_address)
     {
-        privateTimerCleanUp(&timer_context_ptr->private_timer);
+        PrivateTimer_cleanUp(&private_timer_context_ptr->private_timer);
     }
 }
 
-HpsErr_t privateTimerContextInitialise(void* base_address, PrivateTimerControl_t control_register,
-                                        uint32_t load_value, PrivateTimerContext_t** ptr_timer_context_ptr)
+HpsErr_t PrivateTimer_contextInitialise(void* base_address, PrivateTimerControl_t control_register,
+                                        uint32_t load_value, PrivateTimerContext_t** ptr_private_timer_context_ptr)
 {
     _Bool success = true;
     HpsErr_t error_state = ERR_SUCCESS;
@@ -81,43 +81,43 @@ HpsErr_t privateTimerContextInitialise(void* base_address, PrivateTimerControl_t
     
     if(true == success)
     {
-        error_state = DriverContextAllocateWithCleanup(ptr_timer_context_ptr, &_privateTimerContextCleanup);
+        error_state = DriverContextAllocateWithCleanup(ptr_private_timer_context_ptr, &_PrivateTimer_contextCleanup);
         success = (false == ERR_IS_ERROR(error_state)); // fail if error state is error
     }
 
     if(true == success)
     {
-        PrivateTimerContext_t* timer_context_ptr = *ptr_timer_context_ptr;
-        timer_context_ptr->base_address = (volatile uint32_t*)base_address;
-        privateTimerInitialise(&timer_context_ptr->private_timer, timer_context_ptr->base_address);
-        privateTimerConfigure(&timer_context_ptr->private_timer, control_register, load_value);
+        PrivateTimerContext_t* private_timer_context_ptr = *ptr_private_timer_context_ptr;
+        private_timer_context_ptr->base_address = (volatile uint32_t*)base_address;
+        PrivateTimer_initialise(&private_timer_context_ptr->private_timer, private_timer_context_ptr->base_address);
+        PrivateTimer_configure(&private_timer_context_ptr->private_timer, control_register, load_value);
         
         //TODO (IT): check errors before confirming initialisation
-        DriverContextSetInit(timer_context_ptr);
+        DriverContextSetInit(private_timer_context_ptr);
     }
 
     return error_state;
 }
 
-HpsErr_t privateTimerSetLoad(PrivateTimerContext_t* timer_context, uint32_t load_value)
+HpsErr_t PrivateTimer_setLoad(PrivateTimerContext_t* private_timer_context, uint32_t load_value)
 {   
-    HpsErr_t error_state = DriverContextValidate(timer_context);
+    HpsErr_t error_state = DriverContextValidate(private_timer_context);
 
     if(ERR_SUCCESS == error_state)
     {
-        *timer_context->private_timer.load_ptr = load_value;
+        *private_timer_context->private_timer.load_ptr = load_value;
     }
 
     return error_state;
 }
 
-HpsErr_t privateTimerGetValue(PrivateTimerContext_t* timer_context, uint32_t* timer_value)
+HpsErr_t PrivateTimer_getValue(PrivateTimerContext_t* private_timer_context, uint32_t* timer_value)
 {   
-    HpsErr_t error_state = DriverContextValidate(timer_context);
+    HpsErr_t error_state = DriverContextValidate(private_timer_context);
 
     if(ERR_SUCCESS == error_state)
     {
-        *timer_value = (uint32_t)(*timer_context->private_timer.value_ptr);
+        *timer_value = (uint32_t)(*private_timer_context->private_timer.value_ptr);
     }
 
     return error_state;

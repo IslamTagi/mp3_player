@@ -57,26 +57,25 @@ typedef struct
 {
     DrvCtx_t header;
     volatile uint32_t* base_address;
-    // TimerCtx_t timer_context;
     PrivateTimer_t private_timer;
 } PrivateTimerContext_t;
 
  
 // initialise timer
-void privateTimerInitialise(PrivateTimer_t* private_timer_ptr, volatile uint32_t* base_address);
+void PrivateTimer_initialise(PrivateTimer_t* private_timer_ptr, volatile uint32_t* base_address);
 
 // configure private timer load parameters
-void privateTimerConfigure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value);
+void PrivateTimer_configure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value);
 
 // clean up private timer when no longer in use
-void privateTimerCleanUp(PrivateTimer_t* private_timer_ptr);
+void PrivateTimer_cleanUp(PrivateTimer_t* private_timer_ptr);
 
 /* -----------------------------*/
-HpsErr_t privateTimerContextInitialise(void* base_address, PrivateTimerControl_t control_register,
+HpsErr_t PrivateTimer_contextInitialise(void* base_address, PrivateTimerControl_t control_register,
                                         uint32_t load_value, PrivateTimerContext_t** context_ptr);
 
-HpsErr_t privateTimerSetLoad(PrivateTimerContext_t* timer_context, uint32_t load_value);
+HpsErr_t PrivateTimer_setLoad(PrivateTimerContext_t* private_timer_context, uint32_t load_value);
 
-HpsErr_t privateTimerGetValue(PrivateTimerContext_t* timer_context, uint32_t* timer_value);
+HpsErr_t PrivateTimer_getValue(PrivateTimerContext_t* private_timer_context, uint32_t* timer_value);
 
 #endif /*DE1SOC_PRIVATE_TIMER_H_*/
