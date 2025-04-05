@@ -57,22 +57,14 @@ typedef struct
 {
     DrvCtx_t header;
     volatile uint32_t* base_address;
+    TimerCtx_t* timer_context;
     PrivateTimer_t private_timer;
 } PrivateTimerContext_t;
 
- 
-// initialise timer
-void PrivateTimer_initialise(PrivateTimer_t* private_timer_ptr, volatile uint32_t* base_address);
-
-// configure private timer load parameters
-void PrivateTimer_configure(PrivateTimer_t* private_timer_ptr, PrivateTimerControl_t timer_control, uint32_t load_value);
-
-// clean up private timer when no longer in use
-void PrivateTimer_cleanUp(PrivateTimer_t* private_timer_ptr);
-
 /* -----------------------------*/
-HpsErr_t PrivateTimer_contextInitialise(void* base_address, PrivateTimerControl_t control_register,
-                                        uint32_t load_value, PrivateTimerContext_t** context_ptr);
+HpsErr_t PrivateTimer_contextInitialise(void* base_address, 
+                                        PrivateTimerControl_t control_register, uint32_t load_value,
+                                        TimerCtx_t* timer_context_ptr, PrivateTimerContext_t** ptr_private_timer_context_ptr);
 
 HpsErr_t PrivateTimer_setLoad(PrivateTimerContext_t* private_timer_context, uint32_t load_value);
 
