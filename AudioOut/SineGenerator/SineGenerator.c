@@ -58,17 +58,15 @@ _Bool sine_generator_isInitialised( sine_generator* ctx){
 }
 
 //  Function to create notes for the sine-generator
-HpsErr_t sine_generator_create_notes(sine_generator* pCtx, float* array_of_notes, int size_of_array){
+HpsErr_t sine_generator_create_notes(sine_generator* pCtx, float (*harmonics)[2], int size_of_array){
 
 	float frequency;
 	float amplitude;
 
-	for (int i = 1; i < size_of_array; i++) {
-
-		frequency = array_of_notes[i-1];
-		amplitude = array_of_notes[i*2];
-
-		standard_tone(frequency, amplitude, &(pCtx->tones[i]));
+	for (int i = 0; i < size_of_array; i++) {
+	    float frequency = harmonics[i][0];
+	    float amplitude = harmonics[i][1];
+	    standard_tone(frequency, amplitude, &(pCtx->tones[i]));
 	}
 
 	return ERR_SUCCESS;
@@ -109,15 +107,14 @@ void standard_tone(double frequency, double amplitude, sine_tone** tone_ret){
 	//  left:  play on left side of speaker
 	//  inc:   step size of NCO
 	//  phase: current phase of NCO
-	sine_tone tone = {
-				.waveform = wave,
-				.right = 1,
-				.left = 1};
+	sine_tone* tone = calloc(1, sizeof(sine_tone));
+	tone->waveform = wave;
+	tone->right = 1;
+	tone->left = 1;
+	tone->inc = wave->frequency * M_2PI / 48000.0;
+	tone->phase = 0;
 
-		tone.inc = tone.waveform->frequency * M_2PI / 48000.0;
-		tone.phase = 0;
-
-		*tone_ret = &tone;
+	*tone_ret = tone;
 }
 
 signed int play_tone(sine_tone* tone){

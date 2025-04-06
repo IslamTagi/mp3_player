@@ -59,7 +59,7 @@ HpsErr_t sine_generator_initialise( void* base, sine_generator** pCtx, unsigned 
 _Bool sine_generator_isInitialised( sine_generator* ctx );
 
 //  Function to create notes for the sine-generator
-HpsErr_t sine_generator_create_notes(sine_generator* pCtx, float* array_of_notes, int size_of_array);
+HpsErr_t sine_generator_create_notes(sine_generator* pCtx, float (*harmonics)[2], int size_of_array);
 
 sine_tone custom_tone(double frequency, double amplitude, _Bool left, _Bool right, unsigned int sampleRate);
 

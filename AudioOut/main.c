@@ -57,7 +57,8 @@ int main(void) {
         //If there is space in the write FIFO for both channels:
         if (space > 0) {
 
-        	status = sine_generator_create_notes(sine_generator_ptr, &harmonics, 3);
+        	status = sine_generator_create_notes(sine_generator_ptr, harmonics, 3);
+
             // Output tone to left and right channels.
             // WM8731_writeSample(audio, play_tone(&tone_1), play_tone(&tone_2));
 
