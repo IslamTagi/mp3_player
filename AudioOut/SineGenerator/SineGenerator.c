@@ -81,7 +81,7 @@ void standard_tone(double frequency, double amplitude, sine_tone** tone_ret){
 	//  Create waveform according to given parameters
 	sine_wave* wave = calloc(1, sizeof(sine_wave));
 		wave->frequency = frequency;
-		wave->amplitude = amplitude * 8388608.0;
+		wave->amplitude = amplitude;
 
 	//  Given the waveform, initialise the parameters needed to run the audio CODEC
 	//  right: play on right side of speaker
@@ -162,4 +162,15 @@ void toggle_note(sine_generator* generator_ptr, double frequency) {
 	//If there is space in the write FIFO for both channels:
 	if (space > 0) {return 1;}
 	else {return 0;}
+}
+
+void _calculate_total_amplitude(sine_generator* generator_ptr) {
+
+	double total_amplitude;
+
+	for (int i = 0; i < generator_ptr->number_of_frequencies; i++) {
+
+		}
+
+	}
 }

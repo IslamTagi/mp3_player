@@ -47,6 +47,7 @@ typedef struct {
 	WM8731Ctx_t* audio;
 	sine_tone** tones;
 	unsigned int number_of_frequencies;
+	double total_amplitude;
 } sine_generator;
 
 //Initialise Sine Generator
