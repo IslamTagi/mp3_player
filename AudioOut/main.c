@@ -32,10 +32,10 @@ void exitOnFail(HpsErr_t status){
 
 
 int main(void) {
-	sine_generator*  sine_generator_ptr;
+	SineGenerator_t*  sine_generator_ptr;
 	//HPSTimerCtx_t* timer;
 
-    exitOnFail(sine_generator_initialise(LSC_BASE_AUDIOCODEC, &sine_generator_ptr, 2));
+    exitOnFail(SineGenerator_t_initialise(LSC_BASE_AUDIOCODEC, &sine_generator_ptr, 2));
     //exitOnFail(HPS_Timer_initialise(LSC_BASE_PRIV_TIM, &timer));
 	//exitOnFail(HPS_Timer_configure(timer, TIMER_MODE_EVENT, 0, UINT32_MAX));
 	//exitOnFail(HPS_Timer_enable(timer, 0));
@@ -47,7 +47,7 @@ int main(void) {
     double		 time_difference_seconds = 0.0; */
 
     HpsErr_t status;
-    status = sine_generator_create_notes(sine_generator_ptr, harmonics);
+    status = SineGenerator_t_create_notes(sine_generator_ptr, harmonics);
 
     //HPS_Timer_getTime(timer, &time_tracker_a);
 

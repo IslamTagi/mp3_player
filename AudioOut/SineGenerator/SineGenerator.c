@@ -24,17 +24,17 @@
 // - base is memory-mapped address of audio controller data interface
 // - If base is NULL, provides access to the I2C configuration interface only.
 // - i2c is a generic I2C driver instance used to configure the controller.
-HpsErr_t sine_generator_initialise( void* base, sine_generator** pCtx, unsigned int number_of_frequencies) {
+HpsErr_t SineGenerator_t_initialise( void* base, SineGenerator_t** context_dptr, unsigned int total_number_of_frequencies) {
 
-	// Allocating  memory for the sine_generator struct
-	*pCtx = calloc(1, sizeof(sine_generator));
-	if (*pCtx == NULL) return ERR_ALLOCFAIL;
+	// Allocating  memory for the SineGenerator_t struct
+	*context_dptr = calloc(1, sizeof(SineGenerator_t));
+	if (*context_dptr == NULL) return ERR_ALLOCFAIL;
 
 	//  Allocating an array for all the sine-tones
-	(*(*pCtx)->tones) = calloc(number_of_frequencies, sizeof(sine_tone));
-	if (*(*pCtx)->tones == NULL) return ERR_ALLOCFAIL;
+	(*(*context_dptr)->tones) = calloc(total_number_of_frequencies, sizeof(SineTone_t));
+	if (*(*context_dptr)->tones == NULL) return ERR_ALLOCFAIL;
 
-	(*pCtx)->number_of_frequencies = number_of_frequencies;
+	(*context_dptr)->total_number_of_frequencies = total_number_of_frequencies;
 
 	HPSGPIOCtx_t* gpio;
 	HPS_GPIO_initialise(LSC_BASE_ARM_GPIO, ARM_GPIO_DIR, ARM_GPIO_I2C_GENERAL_MUX, 0, &gpio);
@@ -45,10 +45,10 @@ HpsErr_t sine_generator_initialise( void* base, sine_generator** pCtx, unsigned 
 	if (ERR_IS_ERROR(status)) return status;
 
 	//  Initialising IP core audio driver
-	status = WM8731_initialise(base, &hpsi2c->i2c, &((*pCtx)->audio));
+	status = WM8731_initialise(base, &hpsi2c->i2c, &((*context_dptr)->audio));
 	if (ERR_IS_ERROR(status)) return status;
 
-	WM8731_clearFIFO((*pCtx)->audio, true,true);
+	WM8731_clearFIFO((*context_dptr)->audio, true,true);
 
 	return ERR_SUCCESS;
 }
@@ -57,32 +57,32 @@ HpsErr_t sine_generator_initialise( void* base, sine_generator** pCtx, unsigned 
 //Check if driver initialised
 // - Returns true if driver previously initialised
 // - WM8731_initialise() must be called if false.
-_Bool sine_generator_isInitialised( sine_generator* ctx){
+_Bool SineGenerator_t_isInitialised( SineGenerator_t* ctx){
 	return DriverContextCheckInit(ctx->audio);
 }
 
 //  Function to create notes for the sine-generator
-HpsErr_t sine_generator_create_notes(sine_generator* pCtx, float (*harmonics)[2]){
+HpsErr_t SineGenerator_t_create_notes(SineGenerator_t* context_ptr, float (*harmonics_array)[2]){
 
 	float frequency;
 	float amplitude;
 
-	for (int i = 0; i < pCtx->number_of_frequencies; i++) {
-	    float frequency = harmonics[i][0];
-	    float amplitude = harmonics[i][1];
-	    standard_tone(frequency, amplitude, &(pCtx->tones[i]));
+	for (int i = 0; i < context_ptr->total_number_of_frequencies; i++) {
+	    float frequency = harmonics_array[i][0];
+	    float amplitude = harmonics_array[i][1];
+	    standard_tone(frequency, amplitude, &(context_ptr->tones[i]));
 	}
 
 	//  Calculating total amplitude for scaling
-	_calculate_total_amplitude(pCtx);
+	_calculate_total_amplitude(context_ptr);
 
 	return ERR_SUCCESS;
 }
 
-void standard_tone(double frequency, double amplitude, sine_tone** tone_ret){
+void standard_tone(double frequency, double amplitude, SineTone_t** tone_return){
 
 	//  Create waveform according to given parameters
-	sine_wave* wave = calloc(1, sizeof(sine_wave));
+	SineWave_t* wave = calloc(1, sizeof(SineWave_t));
 		wave->frequency = frequency;
 		wave->amplitude = amplitude * 8388608;
 
@@ -91,7 +91,7 @@ void standard_tone(double frequency, double amplitude, sine_tone** tone_ret){
 	//  left:  play on left side of speaker
 	//  inc:   step size of NCO
 	//  phase: current phase of NCO
-	sine_tone* tone = calloc(1, sizeof(sine_tone));
+	SineTone_t* tone = calloc(1, sizeof(SineTone_t));
 	tone->waveform = wave;
 	tone->play = 0;
 	tone->right = 1;
@@ -99,17 +99,17 @@ void standard_tone(double frequency, double amplitude, sine_tone** tone_ret){
 	tone->inc = wave->frequency * M_2PI / 48000.0;
 	tone->phase = 0;
 
-	*tone_ret = tone;
+	*tone_return = tone;
 }
 
-void play(sine_generator* generator_ptr) {
+void play(SineGenerator_t* generator_ptr) {
 	signed int left_sample = 0;
 	signed int right_sample = 0;
 
 	double scaled_amplitude = 0;
 
-	for (int i = 0; i < generator_ptr->number_of_frequencies; i++) {
-		sine_tone* tone = generator_ptr->tones[i];
+	for (int i = 0; i < generator_ptr->total_number_of_frequencies; i++) {
+		SineTone_t* tone = generator_ptr->tones[i];
 
 		if (tone->play) {
 			tone->phase += tone->inc;
@@ -128,11 +128,11 @@ void play(sine_generator* generator_ptr) {
 	WM8731_writeSample(generator_ptr->audio, left_sample, right_sample);
 }
 
-void edit_note(sine_generator* generator_ptr, double frequency, _Bool play, _Bool left, _Bool right){
+void edit_note(SineGenerator_t* generator_ptr, double frequency, _Bool play, _Bool left, _Bool right){
 
-	for (int i = 0; i < generator_ptr->number_of_frequencies; i++) {
+	for (int i = 0; i < generator_ptr->total_number_of_frequencies; i++) {
 
-			sine_tone* tone = generator_ptr->tones[i];
+			SineTone_t* tone = generator_ptr->tones[i];
 
 			if(tone->waveform->frequency == frequency){
 				tone->play = play;
@@ -143,11 +143,11 @@ void edit_note(sine_generator* generator_ptr, double frequency, _Bool play, _Boo
 }
 
 
-void toggle_note(sine_generator* generator_ptr, double frequency) {
+void toggle_note(SineGenerator_t* generator_ptr, double frequency) {
 
-	for (int i = 0; i < generator_ptr->number_of_frequencies; i++) {
+	for (int i = 0; i < generator_ptr->total_number_of_frequencies; i++) {
 
-		sine_tone* tone = generator_ptr->tones[i];
+		SineTone_t* tone = generator_ptr->tones[i];
 
 		if(tone->waveform->frequency == frequency){
 			tone->play = !tone->play;
@@ -156,7 +156,7 @@ void toggle_note(sine_generator* generator_ptr, double frequency) {
 }
 
 
- _Bool fifo_space_available(sine_generator* generator_ptr) {
+ _Bool fifo_space_available(SineGenerator_t* generator_ptr) {
 
 	unsigned int space;
 
@@ -167,12 +167,12 @@ void toggle_note(sine_generator* generator_ptr, double frequency) {
 	else {return 0;}
 }
 
-void _calculate_total_amplitude(sine_generator* generator_ptr) {
+void _calculate_total_amplitude(SineGenerator_t* generator_ptr) {
 
 	double total_amplitude = 0;
 
-	for (int i = 0; i < generator_ptr->number_of_frequencies; i++) {
-		sine_tone* tone = generator_ptr->tones[i];
+	for (int i = 0; i < generator_ptr->total_number_of_frequencies; i++) {
+		SineTone_t* tone = generator_ptr->tones[i];
 			total_amplitude += tone->waveform->amplitude;
 		}
 

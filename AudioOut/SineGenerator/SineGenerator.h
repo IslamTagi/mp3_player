@@ -1,5 +1,5 @@
-#ifndef SINE_GENERATOR_H_
-#define SINE_GENERATOR_H_
+#ifndef SineGenerator_t_H_
+#define SineGenerator_t_H_
 
 #include "Util/macros.h"
 #include <math.h>
@@ -14,9 +14,8 @@
  * ------------------------------
  * Description:
  *
- * Driver for the WM8731 Audio Controller in the Leeds SoC Computer
- *
- * A driver to easily generate a sine wave at different frequencies and amplitudes
+ * A driver to generate sine wave at different frequencies and amplitudes, and play them
+ * through the driver for the WM8731 Audio Controller
  *
  * Author: Ryan Jamal
  *
@@ -25,55 +24,57 @@
  * Date       | Changes
  * -----------+-------------------------------
  * 04/04/2025 | Set up initial file
+ * 06/04/2025 | Introduced transport control functions
  *
  */
+
 
 typedef struct {
 	double frequency;
 	double amplitude;
 
-} sine_wave;
+} SineWave_t;
 
 typedef struct {
-	sine_wave* waveform;
+	SineWave_t* waveform;
 	double inc;
 	double phase;
 	_Bool play;
 	_Bool right, left;
 
-} sine_tone;
+} SineTone_t;
 
 typedef struct {
 	WM8731Ctx_t* audio;
-	sine_tone** tones;
-	unsigned int number_of_frequencies;
+	SineTone_t** tones;
+	unsigned int total_number_of_frequencies;
 	double total_amplitude;
-} sine_generator;
+} SineGenerator_t;
 
 //Initialise Sine Generator
 // - base is memory-mapped address of audio controller data interface
 // - If base is NULL, provides access to the I2C configuration interface only.
 // - i2c is a generic I2C driver instance used to configure the controller.
-HpsErr_t sine_generator_initialise( void* base, sine_generator** pCtx, unsigned int number_of_frequencies);
+HpsErr_t SineGenerator_t_initialise( void* base, SineGenerator_t** context_dptr, unsigned int total_number_of_frequencies);
 
 //Check if driver initialised
 // - Returns true if driver previously initialised
 // - WM8731_initialise() must be called if false.
-_Bool sine_generator_isInitialised( sine_generator* ctx );
+_Bool SineGenerator_t_isInitialised( SineGenerator_t* ctx );
 
 //  Function to create notes for the sine-generator
-HpsErr_t sine_generator_create_notes(sine_generator* pCtx, float (*harmonics)[2]);
+HpsErr_t SineGenerator_t_create_notes(SineGenerator_t* context_ptr, float (*harmonics_array)[2]);
 
-void standard_tone(double frequency, double amplitude, sine_tone** tone_ret);
+void standard_tone(double frequency, double amplitude, SineTone_t** tone_return);
 
-void play(sine_generator* generator_ptr);
+void play(SineGenerator_t* generator_ptr);
 
-void edit_note(sine_generator* generator_ptr, double frequency, _Bool play, _Bool left, _Bool right);
+void edit_note(SineGenerator_t* generator_ptr, double frequency, _Bool play, _Bool left, _Bool right);
 
-void toggle_note(sine_generator* generator_ptr, double frequency);
+void toggle_note(SineGenerator_t* generator_ptr, double frequency);
 
-_Bool fifo_space_available(sine_generator* generator_ptr);
+_Bool fifo_space_available(SineGenerator_t* generator_ptr);
 
-void _calculate_total_amplitude(sine_generator* generator_ptr);
+void _calculate_total_amplitude(SineGenerator_t* generator_ptr);
 
 #endif
