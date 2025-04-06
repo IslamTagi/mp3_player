@@ -76,29 +76,6 @@ HpsErr_t sine_generator_create_notes(sine_generator* pCtx, float (*harmonics)[2]
 	return ERR_SUCCESS;
 }
 
-sine_tone custom_tone(double frequency, double amplitude, _Bool left, _Bool right, unsigned int sampleRate) {
-
-	//  Create waveform according to given parameters
-	sine_wave* wave = calloc(1, sizeof(sine_wave));
-	wave->frequency = frequency;
-	wave->amplitude = amplitude * 8388608.0;
-
-	//  Given the waveform, initialise the parameters needed to run the audio CODEC
-	//  right: play on right side of speaker
-	//  left:  play on left side of speaker
-	//  inc:   step size of NCO
-	//  phase: current phase of NCO
-	sine_tone tone = {
-			.waveform = wave,
-			.right = right,
-			.left = left};
-
-	tone.inc = tone.waveform->frequency * M_2PI / (double)sampleRate;
-	tone.phase = 0;
-
-	return tone;
-}
-
 void standard_tone(double frequency, double amplitude, sine_tone** tone_ret){
 
 	//  Create waveform according to given parameters
@@ -113,6 +90,7 @@ void standard_tone(double frequency, double amplitude, sine_tone** tone_ret){
 	//  phase: current phase of NCO
 	sine_tone* tone = calloc(1, sizeof(sine_tone));
 	tone->waveform = wave;
+	tone->play = 0;
 	tone->right = 1;
 	tone->left = 1;
 	tone->inc = wave->frequency * M_2PI / 48000.0;
@@ -121,26 +99,60 @@ void standard_tone(double frequency, double amplitude, sine_tone** tone_ret){
 	*tone_ret = tone;
 }
 
-void play_tones(sine_generator* generator_ptr){
+void play(sine_generator* generator_ptr) {
+	signed int left_sample = 0;
+	signed int right_sample = 0;
 
-	signed int audio_sample;
+	for (int i = 0; i < generator_ptr->number_of_frequencies; i++) {
+		sine_tone* tone = generator_ptr->tones[i];
+
+		if (tone->play) {
+			tone->phase += tone->inc;
+
+			if (tone->phase >= M_2PI) {
+				tone->phase -= M_2PI;
+			}
+
+			signed int sample = (signed int)(tone->waveform->amplitude * sin(tone->phase));
+
+			if (tone->left)  left_sample  += sample;
+			if (tone->right) right_sample += sample;
+		}
+	}
+
+	WM8731_writeSample(generator_ptr->audio, left_sample, right_sample);
+}
+
+void edit_note(sine_generator* generator_ptr, double frequency, _Bool play, _Bool left, _Bool right){
+
+	for (int i = 0; i < generator_ptr->number_of_frequencies; i++) {
+
+			sine_tone* tone = generator_ptr->tones[i];
+
+			if(tone->waveform->frequency == frequency){
+				tone->play = play;
+				tone->left = left;
+				tone->right = right;
+			}
+	}
+}
+
+
+void toggle_note(sine_generator* generator_ptr, double frequency) {
 
 	for (int i = 0; i < generator_ptr->number_of_frequencies; i++) {
 
 		sine_tone* tone = generator_ptr->tones[i];
 
-		tone->phase = tone->phase + tone->inc;
-
-		while (tone->phase >= M_2PI) {
-			tone->phase = tone->phase - M_2PI;
+		if(tone->waveform->frequency == frequency){
+			tone->play = !tone->play;
 		}
-		audio_sample += (signed int)( tone->waveform->amplitude * sin( tone->phase ));
-	}
 
-	WM8731_writeSample(generator_ptr->audio, audio_sample, audio_sample);
+	}
 }
 
-_Bool fifo_space_available(sine_generator* generator_ptr) {
+
+ _Bool fifo_space_available(sine_generator* generator_ptr) {
 
 	unsigned int space;
 

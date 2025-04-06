@@ -38,6 +38,7 @@ typedef struct {
 	sine_wave* waveform;
 	double inc;
 	double phase;
+	_Bool play;
 	_Bool right, left;
 
 } sine_tone;
@@ -62,11 +63,13 @@ _Bool sine_generator_isInitialised( sine_generator* ctx );
 //  Function to create notes for the sine-generator
 HpsErr_t sine_generator_create_notes(sine_generator* pCtx, float (*harmonics)[2]);
 
-sine_tone custom_tone(double frequency, double amplitude, _Bool left, _Bool right, unsigned int sampleRate);
-
 void standard_tone(double frequency, double amplitude, sine_tone** tone_ret);
 
-void play_tones(sine_generator* generator_ptr);
+void play(sine_generator* generator_ptr);
+
+void edit_note(sine_generator* generator_ptr, double frequency, _Bool play, _Bool left, _Bool right);
+
+void toggle_note(sine_generator* generator_ptr, double frequency);
 
 _Bool fifo_space_available(sine_generator* generator_ptr);
 
