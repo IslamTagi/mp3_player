@@ -50,8 +50,8 @@ int main(void) {
     WM8731_getSampleRate(audio, &sampleRate);
 
     //  Creating notes
-    sine_tone tone_1 = standard_tone(400, 2);
-    sine_tone tone_2 = standard_tone(4000, 2);
+// sine_tone tone_1 = standard_tone(400, 2);
+    // sine_tone tone_2 = standard_tone(4000, 2);
 
     while (1) {
         //Always check the FIFO Space before writing to the left/right channel pointers
@@ -63,7 +63,7 @@ int main(void) {
 
 
             // Output tone to left and right channels.
-            WM8731_writeSample(audio, play_tone(&tone_1), play_tone(&tone_2));
+            // WM8731_writeSample(audio, play_tone(&tone_1), play_tone(&tone_2));
 
         	//WM8731_writeSample(audio, play_tone(&tone_1), play_tone(&tone_1));
         	//WM8731_writeSample(audio, play_tone(&tone_2), play_tone(&tone_2));

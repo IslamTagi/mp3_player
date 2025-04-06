@@ -24,30 +24,41 @@
 // - base is memory-mapped address of audio controller data interface
 // - If base is NULL, provides access to the I2C configuration interface only.
 // - i2c is a generic I2C driver instance used to configure the controller.
-HpsErr_t sine_generator_initialise( void* base, I2CCtx_t* i2c, sine_generator** pCtx) {
+HpsErr_t sine_generator_initialise( void* base, I2CCtx_t* i2c, sine_generator** pCtx, unsigned int number_of_frequencies) {
+
+	//  Allocating an array for all the sine-tones
+	(*(*pCtx)->tones) = calloc(number_of_frequencies, sizeof(sine_tone));
 
 	HpsErr_t status = WM8731_initialise(base, i2c, &(*pCtx)->audio);
-	if (ERR_IS_ERROR(status)) return status;
 
-	(*pCtx)->tone->waveform->amplitude = 0;
-	(*pCtx)->tone->waveform->frequency = 0;
-	(*pCtx)->tone->inc 				   = 0;
-	(*pCtx)->tone->phase 			   = 0;
-	(*pCtx)->tone->right 			   = 1;
-	(*pCtx)->tone->left 			   = 1;
+	if (ERR_IS_ERROR(status)) return status;
 
 	return ERR_SUCCESS;
 }
 
 
-//  Function to configure sine-generator
-HpsErr_t sine_generator_configure( void* base, I2CCtx_t* i2c, sine_generator** pCtx);
-
 //Check if driver initialised
 // - Returns true if driver previously initialised
 // - WM8731_initialise() must be called if false.
-bool sine_generator_isInitialised( sine_generator* ctx);
+_Bool sine_generator_isInitialised( sine_generator* ctx){
+	return DriverContextCheckInit(ctx->audio);
+}
 
+//  Function to create notes for the sine-generator
+HpsErr_t sine_generator_create_notes(sine_generator* pCtx, float** array_of_notes, int size_of_array){
+
+	float frequency;
+	float amplitude;
+
+	for (int i = 0; i < size_of_array; i++) {
+
+		frequency = array_of_notes[i][0];
+		amplitude = array_of_notes[i][1];
+
+		standard_tone(frequency, amplitude, (pCtx->tones[i]));
+	}
+
+}
 
 sine_tone custom_tone(double frequency, double amplitude, _Bool left, _Bool right, unsigned int sampleRate) {
 
@@ -72,7 +83,7 @@ sine_tone custom_tone(double frequency, double amplitude, _Bool left, _Bool righ
 	return tone;
 }
 
-sine_tone standard_tone(double frequency, double amplitude){
+void standard_tone(double frequency, double amplitude, sine_tone** tone_ret){
 
 	//  Create waveform according to given parameters
 	sine_wave* wave = calloc(1, sizeof(sine_wave));
@@ -92,7 +103,7 @@ sine_tone standard_tone(double frequency, double amplitude){
 		tone.inc = tone.waveform->frequency * M_2PI / 48000.0;
 		tone.phase = 0;
 
-		return tone;
+		*tone_ret = &tone;
 }
 
 signed int play_tone(sine_tone* tone){
@@ -104,5 +115,4 @@ signed int play_tone(sine_tone* tone){
 	}
 
 	return (signed int)( tone->waveform->amplitude * sin( tone->phase ));
-
 }
