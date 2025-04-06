@@ -286,11 +286,11 @@ HpsErr_t PrivateTimerContext_checkOverflow(PrivateTimerContext_t* private_timer_
         bool flag_set = (true == (*private_timer_context_ptr->private_timer.interrupt_ptr & BIT_MASK));
         if(true == flag_set)
         {
-        	error_state = ERR_TRUE;
+            error_state = ERR_TRUE;
         }
         else
         {
-        	error_state = ERR_FALSE;
+            error_state = ERR_FALSE;
         }
 
         if(true == auto_clear)

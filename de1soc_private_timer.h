@@ -48,13 +48,13 @@ typedef union
 typedef struct
 {
 	// ARM A9 Private Timer Registers
-	volatile uint32_t* base_address_ptr;
-	volatile uint32_t* load_ptr;
-	volatile uint32_t* value_ptr;
-	volatile uint32_t* control_ptr;
-	volatile uint32_t* interrupt_ptr;
-	// Parameters of control register
-	PrivateTimerControl_t control;
+    volatile uint32_t* base_address_ptr;
+    volatile uint32_t* load_ptr;
+    volatile uint32_t* value_ptr;
+    volatile uint32_t* control_ptr;
+    volatile uint32_t* interrupt_ptr;
+    // Parameters of control register
+    PrivateTimerControl_t control;
     TimerMode timer_mode;
 } PrivateTimer_t;
 
