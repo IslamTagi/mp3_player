@@ -47,7 +47,7 @@ typedef union
 
 typedef struct
 {
-]   // ARM A9 Private Timer Registers
+	// ARM A9 Private Timer Registers
     volatile uint32_t* base_address_ptr;
     volatile uint32_t* load_ptr;
     volatile uint32_t* value_ptr;
