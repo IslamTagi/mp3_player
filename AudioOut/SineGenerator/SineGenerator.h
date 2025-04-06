@@ -9,6 +9,9 @@
 #include "DE1SoC_Addresses/DE1SoC_Addresses.h"
 #include "HPS_GPIO/HPS_GPIO.h"
 
+#define ON 	1
+#define OFF	0
+
 /*
  * Sine Generator Driver
  * ------------------------------
@@ -28,6 +31,11 @@
  *
  */
 
+typedef struct {
+	_Bool play;
+	_Bool left_speaker;
+	_Bool right_speaker;
+} TransportControl_t;
 
 typedef struct {
 	double frequency;
@@ -35,12 +43,13 @@ typedef struct {
 
 } SineWave_t;
 
+//  inc:   step size of NCO
+//  phase: current phase of NCO
 typedef struct {
 	SineWave_t* waveform;
 	double inc;
 	double phase;
-	_Bool play;
-	_Bool right, left;
+	TransportControl_t* tranport_control;
 
 } SineTone_t;
 
@@ -55,26 +64,26 @@ typedef struct {
 // - base is memory-mapped address of audio controller data interface
 // - If base is NULL, provides access to the I2C configuration interface only.
 // - i2c is a generic I2C driver instance used to configure the controller.
-HpsErr_t SineGenerator_t_initialise( void* base, SineGenerator_t** context_dptr, unsigned int total_number_of_frequencies);
+HpsErr_t SineGenerator_initialise( void* base, SineGenerator_t** context_dptr, unsigned int total_number_of_frequencies);
 
 //Check if driver initialised
 // - Returns true if driver previously initialised
 // - WM8731_initialise() must be called if false.
-_Bool SineGenerator_t_isInitialised( SineGenerator_t* ctx );
+_Bool SineGenerator_isInitialised( SineGenerator_t* ctx );
 
 //  Function to create notes for the sine-generator
-HpsErr_t SineGenerator_t_create_notes(SineGenerator_t* context_ptr, float (*harmonics_array)[2]);
+HpsErr_t SineGenerator_createNotes(SineGenerator_t* context_ptr, float (*harmonics_array)[2]);
 
-void standard_tone(double frequency, double amplitude, SineTone_t** tone_return);
+void _SineGenerator_createStandardTone(double frequency, double amplitude, SineTone_t** tone_return);
 
-void play(SineGenerator_t* generator_ptr);
+void SineGenerator_play(SineGenerator_t* generator_ptr);
 
-void edit_note(SineGenerator_t* generator_ptr, double frequency, _Bool play, _Bool left, _Bool right);
+void SineGenerator_editNote(SineGenerator_t* generator_ptr, double frequency, TransportControl_t transport_control);
 
-void toggle_note(SineGenerator_t* generator_ptr, double frequency);
+void SineGenerator_toggleNote(SineGenerator_t* generator_ptr, double frequency);
 
-_Bool fifo_space_available(SineGenerator_t* generator_ptr);
+_Bool SineGenerator_isFifoSpaceAvailable(SineGenerator_t* generator_ptr);
 
-void _calculate_total_amplitude(SineGenerator_t* generator_ptr);
+void SineGenerator_calculateTotalAmplitude(SineGenerator_t* generator_ptr);
 
 #endif

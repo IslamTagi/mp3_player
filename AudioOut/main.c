@@ -7,16 +7,8 @@
  */
 
 #include "Util/watchdog.h"
-#include "Util/macros.h"
-#include "DE1SoC_Addresses/DE1SoC_Addresses.h"
-#include "DE1SoC_WM8731/DE1SoC_WM8731.h"
-#include "HPS_GPIO/HPS_GPIO.h"
-#include "FPGA_PIO/FPGA_PIO.h"
-#include "HPS_PrivateTimer.h"
 #include <stdlib.h>
-#include <math.h>
 #include "SineGenerator/SineGenerator.h"
-#include "HPS_PrivateTimer.h"
 
 float harmonics[][2] = {
 		{440.0f, 4},
@@ -35,41 +27,26 @@ int main(void) {
 	SineGenerator_t*  sine_generator_ptr;
 	//HPSTimerCtx_t* timer;
 
-    exitOnFail(SineGenerator_t_initialise(LSC_BASE_AUDIOCODEC, &sine_generator_ptr, 2));
-    //exitOnFail(HPS_Timer_initialise(LSC_BASE_PRIV_TIM, &timer));
-	//exitOnFail(HPS_Timer_configure(timer, TIMER_MODE_EVENT, 0, UINT32_MAX));
-	//exitOnFail(HPS_Timer_enable(timer, 0));
-
-    /*
-    unsigned int time_tracker_a = 0;
-    unsigned int time_tracker_b = 0;
-    unsigned int time_difference = 0;
-    double		 time_difference_seconds = 0.0; */
+    exitOnFail(SineGenerator_initialise(LSC_BASE_AUDIOCODEC, &sine_generator_ptr, 2));
 
     HpsErr_t status;
-    status = SineGenerator_t_create_notes(sine_generator_ptr, harmonics);
+    status = SineGenerator_createNotes(sine_generator_ptr, harmonics);
 
-    //HPS_Timer_getTime(timer, &time_tracker_a);
+    TransportControl_t transport_control = {
+        .play = ON,
+        .right_speaker = ON,
+        .left_speaker = ON
+    };
 
-    edit_note(sine_generator_ptr, 440.0, 1, 1, 1);
-    edit_note(sine_generator_ptr, 1200.0, 1, 1, 1);
+    SineGenerator_editNote(sine_generator_ptr, 440.0, transport_control);
+    SineGenerator_editNote(sine_generator_ptr, 1200.0, transport_control);
 
     while (1) {
 
         //If there is space in the write FIFO for both channels:
-        if (fifo_space_available(sine_generator_ptr)) {
-        	play(sine_generator_ptr);
+        if (SineGenerator_isFifoSpaceAvailable(sine_generator_ptr)) {
+        	SineGenerator_play(sine_generator_ptr);
         }
-
-        /*
-        HPS_Timer_getTime(timer, &time_tracker_b);
-		time_difference = time_tracker_a - time_tracker_b;
-		HPS_convertToSeconds(timer, time_difference, &time_difference_seconds);
-
-		if(time_difference_seconds >= 2.0f){
-			time_tracker_a = time_tracker_b;
-			toggle_note(sine_generator_ptr, 440.0);
-		}*/
 
         //Reset the watchdog.
         ResetWDT();
