@@ -18,9 +18,8 @@
 #include "SineGenerator/SineGenerator.h"
 
 float harmonics[][2] = {
-		{440.0f, 1.0f},
-		{880.0f, 1.0f},
-		{1200.0f, 1.0f}
+		{440.0f, 4.0f},
+		{1200.0f, 2}
 };
 
 //Debugging Function (brought from labs 2.2 and 3.1 - ELEC5620)
@@ -37,33 +36,21 @@ void exitOnFail(HpsErr_t status){
 int main(void) {
 	sine_generator*  sine_generator_ptr;
     //Initialise Drivers
-    exitOnFail(sine_generator_initialise(LSC_BASE_AUDIOCODEC, &sine_generator_ptr, 3));
+    exitOnFail(sine_generator_initialise(LSC_BASE_AUDIOCODEC, &sine_generator_ptr, 2));
 
-    //  Preparing variables for audio
-    //WM8731_clearFIFO(audio, true,true);
-    unsigned int sampleRate;
-    //WM8731_getSampleRate(audio, &sampleRate);
+    HpsErr_t status;
+    status = sine_generator_create_notes(sine_generator_ptr, harmonics);
 
     //  Creating notes
 // sine_tone tone_1 = standard_tone(400, 2);
     // sine_tone tone_2 = standard_tone(4000, 2);
 
     while (1) {
-        //Always check the FIFO Space before writing to the left/right channel pointers
-    	unsigned int space;
-    	HpsErr_t status;
-    	//WM8731_getFIFOSpace(audio, &space);
 
         //If there is space in the write FIFO for both channels:
-        if (space > 0) {
+        if (fifo_space_available(sine_generator_ptr)) {
 
-        	status = sine_generator_create_notes(sine_generator_ptr, harmonics, 3);
-
-            // Output tone to left and right channels.
-            // WM8731_writeSample(audio, play_tone(&tone_1), play_tone(&tone_2));
-
-        	//WM8731_writeSample(audio, play_tone(&tone_1), play_tone(&tone_1));
-        	//WM8731_writeSample(audio, play_tone(&tone_2), play_tone(&tone_2));
+        	play_tones(sine_generator_ptr);
         }
 
         //Finally reset the watchdog.
