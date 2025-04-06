@@ -74,4 +74,6 @@ void toggle_note(sine_generator* generator_ptr, double frequency);
 
 _Bool fifo_space_available(sine_generator* generator_ptr);
 
+void _calculate_total_amplitude(sine_generator* generator_ptr);
+
 #endif

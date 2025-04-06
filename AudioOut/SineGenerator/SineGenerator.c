@@ -73,6 +73,9 @@ HpsErr_t sine_generator_create_notes(sine_generator* pCtx, float (*harmonics)[2]
 	    standard_tone(frequency, amplitude, &(pCtx->tones[i]));
 	}
 
+	//  Calculating total amplitude for scaling
+	_calculate_total_amplitude(pCtx);
+
 	return ERR_SUCCESS;
 }
 
@@ -81,7 +84,7 @@ void standard_tone(double frequency, double amplitude, sine_tone** tone_ret){
 	//  Create waveform according to given parameters
 	sine_wave* wave = calloc(1, sizeof(sine_wave));
 		wave->frequency = frequency;
-		wave->amplitude = amplitude;
+		wave->amplitude = amplitude * 8388608;
 
 	//  Given the waveform, initialise the parameters needed to run the audio CODEC
 	//  right: play on right side of speaker
@@ -102,6 +105,8 @@ void standard_tone(double frequency, double amplitude, sine_tone** tone_ret){
 void play(sine_generator* generator_ptr) {
 	signed int left_sample = 0;
 	signed int right_sample = 0;
+
+	double scaled_amplitude = 0;
 
 	for (int i = 0; i < generator_ptr->number_of_frequencies; i++) {
 		sine_tone* tone = generator_ptr->tones[i];
@@ -147,7 +152,6 @@ void toggle_note(sine_generator* generator_ptr, double frequency) {
 		if(tone->waveform->frequency == frequency){
 			tone->play = !tone->play;
 		}
-
 	}
 }
 
@@ -158,7 +162,6 @@ void toggle_note(sine_generator* generator_ptr, double frequency) {
 
 	WM8731_getFIFOSpace(generator_ptr->audio, &space);
 
-
 	//If there is space in the write FIFO for both channels:
 	if (space > 0) {return 1;}
 	else {return 0;}
@@ -166,11 +169,13 @@ void toggle_note(sine_generator* generator_ptr, double frequency) {
 
 void _calculate_total_amplitude(sine_generator* generator_ptr) {
 
-	double total_amplitude;
+	double total_amplitude = 0;
 
 	for (int i = 0; i < generator_ptr->number_of_frequencies; i++) {
-
+		sine_tone* tone = generator_ptr->tones[i];
+			total_amplitude += tone->waveform->amplitude;
 		}
 
-	}
+	generator_ptr->total_amplitude = total_amplitude;
 }
+

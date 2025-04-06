@@ -19,8 +19,8 @@
 #include "HPS_PrivateTimer.h"
 
 float harmonics[][2] = {
-		{440.0f, 0.5},
-		{1200.0, 0.5}
+		{440.0f, 4},
+		{1200.0, 4}
 };
 
 //Debugging Function (brought from labs 2.2 and 3.1 - ELEC5620)
