@@ -1,9 +1,10 @@
 #ifndef SINE_GENERATOR_H_
 #define SINE_GENERATOR_H_
 
-#include <stdbool.h>
 #include "Util/macros.h"
 #include <math.h>
+#include "DE1SoC_WM8731/DE1SoC_WM8731.h"
+#include "Util/error.h"
 
 /*
  * Sine Generator Driver
@@ -31,12 +32,32 @@ typedef struct {
 } sine_wave;
 
 typedef struct {
-	sine_wave waveform;
+	sine_wave* waveform;
 	double inc;
 	double phase;
 	_Bool right, left;
 
 } sine_tone;
+
+typedef struct {
+	WM8731Ctx_t* audio;
+	sine_tone* tone;
+} sine_generator;
+
+//Initialise Sine Generator
+// - base is memory-mapped address of audio controller data interface
+// - If base is NULL, provides access to the I2C configuration interface only.
+// - i2c is a generic I2C driver instance used to configure the controller.
+HpsErr_t sine_generator_initialise( void* base, I2CCtx_t* i2c, sine_generator** pCtx);
+
+
+//  Function to configure sine-generator
+HpsErr_t sine_generator_configure( void* base, I2CCtx_t* i2c, sine_generator** pCtx);
+
+//Check if driver initialised
+// - Returns true if driver previously initialised
+// - WM8731_initialise() must be called if false.
+bool sine_generator_isInitialised( sine_generator* ctx );
 
 sine_tone custom_tone(double frequency, double amplitude, _Bool left, _Bool right, unsigned int sampleRate);
 
