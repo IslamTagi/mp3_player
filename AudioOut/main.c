@@ -61,6 +61,7 @@ int main(void) {
         	play(sine_generator_ptr);
         }
 
+        int a;
         /*
         HPS_Timer_getTime(timer, &time_tracker_b);
 		time_difference = time_tracker_a - time_tracker_b;
