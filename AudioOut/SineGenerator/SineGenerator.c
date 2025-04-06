@@ -34,6 +34,8 @@ HpsErr_t sine_generator_initialise( void* base, sine_generator** pCtx, unsigned 
 	(*(*pCtx)->tones) = calloc(number_of_frequencies, sizeof(sine_tone));
 	if (*(*pCtx)->tones == NULL) return ERR_ALLOCFAIL;
 
+	(*pCtx)->number_of_frequencies = number_of_frequencies;
+
 	HPSGPIOCtx_t* gpio;
 	HPS_GPIO_initialise(LSC_BASE_ARM_GPIO, ARM_GPIO_DIR, ARM_GPIO_I2C_GENERAL_MUX, 0, &gpio);
 
@@ -45,6 +47,8 @@ HpsErr_t sine_generator_initialise( void* base, sine_generator** pCtx, unsigned 
 	//  Initialising IP core audio driver
 	status = WM8731_initialise(base, &hpsi2c->i2c, &((*pCtx)->audio));
 	if (ERR_IS_ERROR(status)) return status;
+
+	WM8731_clearFIFO((*pCtx)->audio, true,true);
 
 	return ERR_SUCCESS;
 }
@@ -58,12 +62,12 @@ _Bool sine_generator_isInitialised( sine_generator* ctx){
 }
 
 //  Function to create notes for the sine-generator
-HpsErr_t sine_generator_create_notes(sine_generator* pCtx, float (*harmonics)[2], int size_of_array){
+HpsErr_t sine_generator_create_notes(sine_generator* pCtx, float (*harmonics)[2]){
 
 	float frequency;
 	float amplitude;
 
-	for (int i = 0; i < size_of_array; i++) {
+	for (int i = 0; i < pCtx->number_of_frequencies; i++) {
 	    float frequency = harmonics[i][0];
 	    float amplitude = harmonics[i][1];
 	    standard_tone(frequency, amplitude, &(pCtx->tones[i]));
@@ -117,13 +121,33 @@ void standard_tone(double frequency, double amplitude, sine_tone** tone_ret){
 	*tone_ret = tone;
 }
 
-signed int play_tone(sine_tone* tone){
+void play_tones(sine_generator* generator_ptr){
 
-	tone->phase = tone->phase + tone->inc;
+	signed int audio_sample;
 
-	while (tone->phase >= M_2PI) {
-		tone->phase = tone->phase - M_2PI;
+	for (int i = 0; i < generator_ptr->number_of_frequencies; i++) {
+
+		sine_tone* tone = generator_ptr->tones[i];
+
+		tone->phase = tone->phase + tone->inc;
+
+		while (tone->phase >= M_2PI) {
+			tone->phase = tone->phase - M_2PI;
+		}
+		audio_sample += (signed int)( tone->waveform->amplitude * sin( tone->phase ));
 	}
 
-	return (signed int)( tone->waveform->amplitude * sin( tone->phase ));
+	WM8731_writeSample(generator_ptr->audio, audio_sample, audio_sample);
+}
+
+_Bool fifo_space_available(sine_generator* generator_ptr) {
+
+	unsigned int space;
+
+	WM8731_getFIFOSpace(generator_ptr->audio, &space);
+
+
+	//If there is space in the write FIFO for both channels:
+	if (space > 0) {return 1;}
+	else {return 0;}
 }
