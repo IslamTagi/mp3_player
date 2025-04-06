@@ -61,29 +61,37 @@ typedef struct {
 } SineGenerator_t;
 
 //Initialise Sine Generator
-// - base is memory-mapped address of audio controller data interface
-// - If base is NULL, provides access to the I2C configuration interface only.
-// - i2c is a generic I2C driver instance used to configure the controller.
 HpsErr_t SineGenerator_initialise( void* base, SineGenerator_t** context_dptr, unsigned int total_number_of_frequencies);
 
 //Check if driver initialised
-// - Returns true if driver previously initialised
-// - WM8731_initialise() must be called if false.
-_Bool SineGenerator_isInitialised( SineGenerator_t* ctx );
+HpsErr_t SineGenerator_isInitialised( SineGenerator_t* ctx );
 
-//  Function to create notes for the sine-generator
+/*  Function to create notes for the sine-generator
+ *  Takes a 2D array containing all the harmonics that will be played at some point during runtime
+ *  The first element is the frequency and the second element is the amplitude
+ */
 HpsErr_t SineGenerator_createNotes(SineGenerator_t* context_ptr, float (*harmonics_array)[2]);
 
-void _SineGenerator_createStandardTone(double frequency, double amplitude, SineTone_t** tone_return);
+/*  Creates a standard sine-tone given a frequency and amplitude
+ *  Returns sine-tone to tone_return parameter
+ */
+HpsErr_t _SineGenerator_createStandardTone(double frequency, double amplitude, SineTone_t** tone_return);
 
-void SineGenerator_play(SineGenerator_t* generator_ptr);
+//  Plays the next increment for every sine-tone that has transport control "play" set to "ON"
+HpsErr_t SineGenerator_play(SineGenerator_t* generator_ptr);
 
-void SineGenerator_editNote(SineGenerator_t* generator_ptr, double frequency, TransportControl_t transport_control);
+/*  A function that edits an initiated note
+ *  The note is indexed by its frequency, and its attributes are edited according to a transport control structure
+ */
+HpsErr_t SineGenerator_editNote(SineGenerator_t* generator_ptr, double frequency, TransportControl_t transport_control);
 
-void SineGenerator_toggleNote(SineGenerator_t* generator_ptr, double frequency);
+//  A function to simplify the toggling of a note - no transport control structure required
+HpsErr_t SineGenerator_toggleNote(SineGenerator_t* generator_ptr, double frequency);
 
-_Bool SineGenerator_isFifoSpaceAvailable(SineGenerator_t* generator_ptr);
+//  Checks if FIFO space is available for writing
+HpsErr_t SineGenerator_isFifoSpaceAvailable(SineGenerator_t* generator_ptr, _Bool* space_available_ptr);
 
-void SineGenerator_calculateTotalAmplitude(SineGenerator_t* generator_ptr);
+//  Calculates total amplitudes across all signals for to allow scaling volume
+HpsErr_t SineGenerator_calculateTotalAmplitude(SineGenerator_t* generator_ptr);
 
 #endif
