@@ -130,6 +130,10 @@ HpsErr_t SineGenerator_play(SineGenerator_t* generator_ptr) {
 	signed int right_sample = 0;
 
 	//  Loops through each frequency available and sums their total contribution to the next sample
+	if(false == generator_ptr->rendered)
+	{
+			
+	}
 	for (int i = 0; i < generator_ptr->total_number_of_frequencies; i++)
 	{
 		SineTone_t* tone = generator_ptr->tones[i];

@@ -58,6 +58,7 @@ typedef struct {
 	SineTone_t** tones;
 	unsigned int total_number_of_frequencies;
 	double total_amplitude;
+	_Bool rendered;
 } SineGenerator_t;
 
 //Initialise Sine Generator

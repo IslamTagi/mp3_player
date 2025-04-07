@@ -13,9 +13,10 @@
 #define TOTAL_NUMBER_OF_HARMONICS	2
 
 float harmonics[][2] = {
-		{1200.0f, 2},
-		{1800.0, 2},
-		//{200.0, 2},
+		// {1200.0f, 1},
+		{1800.0, 1},
+		{2400.0, 1},
+        
 		//{880.0, 0.33}
 };
 
@@ -54,7 +55,7 @@ void exitOnFail(HpsErr_t status){
 int main(void) {
 	SineGenerator_t*  sine_generator_ptr;
 
-    exitOnFail(SineGenerator_initialise(LSC_BASE_AUDIOCODEC, &sine_generator_ptr, TOTAL_NUMBER_OF_HARMONICS));
+    exitOnFail(SineGenerator_initialise(LSC_BASE_AUDIOCODEC, &sine_generator_ptr, sizeof(harmonics)/sizeof(harmonics[0])));
 
     HpsErr_t status;
     status = SineGenerator_createNotes(sine_generator_ptr, harmonics);
