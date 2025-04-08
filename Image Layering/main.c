@@ -30,17 +30,19 @@ void exitOnFail(HpsErr_t status){
 }
 
 //rotated images arrays empty
- unsigned short rotated[240 * 277];
- unsigned short monoRota[185 * 250];
- 
+ unsigned short karim_rot[240 * 277];
+ unsigned short mono_rot[185 * 250];
+ unsigned int image_number = 0;
+
 //function to rotate an image 90 degrees
  void rotate90(const unsigned short* original_image, unsigned short* rotated_image, int width, int height) {
     for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
-            rotated_image[x * height + (height - y - 1)] = original_image[y * weight + x];
+            rotated_image[x * height + (height - y - 1)] = original_image[y * width + x];
         }
     }
 }
+
 
 typedef enum
 {
@@ -93,55 +95,96 @@ void start(FPGAPIOCtx_t** gpio_ptr, LT24Ctx_t** lt24_ptr)
 
 }
 
-void init_image(const unsigned short* image_pointer, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height)
+void init_image(const unsigned short* image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height)
 {
-layered_images[image_layer] = (LayeredImage_t){
-    .image_ptr = image_pointer,
-    .current_layer = image_layer,
-    .x = x,
-    .y = y,
-    .width = width,
-    .height = height
-};
-if ()
+    // if (width >= 240 || height >= 320)
+    // {
+    //     unsigned short rotated_image_ptr[width * height];
+    //     rotate90(image_ptr, rotated_image_ptr, height, width);
+    //     image_ptr = rotated_image_ptr;
+    // }
+    layered_images[image_number] = (LayeredImage_t){
+        .image_ptr = image_ptr,
+        .current_layer = image_layer,
+        .x = x,
+        .y = y,
+        .width = width,
+        .height = height
+    };
+    image_number++;
 }
 
-void execute (LT24Ctx_t** lt24_ptr)
+// void execute (LT24Ctx_t** lt24_ptr)
+// {
+//     for (int i = 0; i < image_number; i++)
+//     {
+//         for (int layer = LAYER_LEVEL_BACKGROUND; layer < LAYER_LEVEL_MAX; layer++)
+//         {
+//             if (layered_images[i].current_layer == layer)
+//             {
+//                 LT24_copyFrameBuffer(*lt24_ptr, layered_images[i].image_ptr, layered_images[i].x, layered_images[i].y, layered_images[i].width, layered_images[i].height);
+//             }
+//             else
+//             {
+//                 LT24_copyFrameBuffer(*lt24_ptr, layered_images[i].image_ptr, layered_images[i].x, layered_images[i].y, layered_images[i].width, layered_images[i].height);
+//             }
+//         }
+//
+//     }
+// }
+
+//TODO: SLR, if the image is placed somwhere that will go out of boundaries, do something spenish-man 
+
+void execute(LT24Ctx_t** lt24_ptr)
 {
-    for (int layer = 0; layer < LAYER_LEVEL_MAX; layer++)
-    {
-        for (int i = 0; i < LAYER_LEVEL_MAX; i++)
-        {
-            if (layered_images[i].current_layer == layer)
-            {
-            	if (layered_images[i].height)
-                {
-
-                }
-                LT24_copyFrameBuffer(*lt24_ptr, layered_images[i].image_ptr, layered_images[i].x, layered_images[i].y, layered_images[i].width, layered_images[i].height);
+    for (int layer = LAYER_LEVEL_BACKGROUND; layer < LAYER_LEVEL_MAX; layer++) {
+        for (int i = 0; i < image_number; i++) {
+            if (layered_images[i].current_layer == layer) {
+                LT24_copyFrameBuffer(*lt24_ptr,
+                                     layered_images[i].image_ptr,
+                                     layered_images[i].x,
+                                     layered_images[i].y,
+                                     layered_images[i].width,
+                                     layered_images[i].height);
             }
-
         }
     }
 }
 
+
 int main(void) {
-	rotate90(karim, rotated, 277, 240);
+    
     //Variables
     FPGAPIOCtx_t* gpio_ptr;   //pointer to the context struct of the gpio driver
     LT24Ctx_t* lt24_ptr;       //pointer to the context struct of the display driver
-
     start(&gpio_ptr, &lt24_ptr);         //passing the address of the pointer to the context struct of the gpio driver
+    // image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height)
+    rotate90(karim, karim_rot, 277, 240);
+    rotate90(mono, mono_rot, 250, 185);
+    init_image(karim_rot, LAYER_LEVEL_FRONT, 0, 0, 240, 277);
+    init_image(mono_rot, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
     execute(&lt24_ptr);
 
     ResetWDT();
-    usleep(1000000);
 
-    //Display the image. Setting the co-ordinates and size of the image.
-    exitOnFail(LT24_copyFrameBuffer(lt24_ptr, rotated,0,0,240,277));
-    usleep(1000000);
-    rotate90(mono, monoRota, 250, 185);
-    exitOnFail(LT24_copyFrameBuffer(lt24_ptr, monoRota,0,0,185,250));
+
+
+	// rotate90(karim, rotated, 277, 240);
+    // //Variables
+    // FPGAPIOCtx_t* gpio_ptr;   //pointer to the context struct of the gpio driver
+    // LT24Ctx_t* lt24_ptr;       //pointer to the context struct of the display driver
+
+    // start(&gpio_ptr, &lt24_ptr);         //passing the address of the pointer to the context struct of the gpio driver
+    // execute(&lt24_ptr);
+
+    // ResetWDT();
+    // usleep(1000000);
+
+    // //Display the image. Setting the co-ordinates and size of the image.
+    // exitOnFail(LT24_copyFrameBuffer(lt24_ptr, rotated,0,0,240,277));
+    // usleep(1000000);
+    // rotate90(mono, monoRota, 250, 185);
+    // exitOnFail(LT24_copyFrameBuffer(lt24_ptr, monoRota,0,0,185,250));
 
     while (1) {
         ResetWDT(); //Just reset the watchdog.
