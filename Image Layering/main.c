@@ -20,6 +20,8 @@
 //Debugging Function (same as last lab)
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
+
 void exitOnFail(HpsErr_t status){
     if (ERR_IS_ERROR(status)) {
         exit((int)status); //Add breakpoint here to catch failure
@@ -77,17 +79,41 @@ unsigned short framebuffer[240*320];
 
 
 
-//void start(FPGAPIOCtx_t** gpio_ptr, LT24Ctx_t** lt24)
+//void start(FPGAPIOCtx_t* gpio_ptr, LT24Ctx_t* lt24)
 //{
 //    //Initialise the GPIO1 port
 //    exitOnFail(FPGA_PIO_initialise(LSC_BASE_GPIO_JP1, LSC_CONFIG_GPIO, &gpio_ptr));
 //
 //    //Initialise the LCD Display.
-//    exitOnFail(LT24_initialise(&(*gpio_ptr)->gpio, LSC_BASE_LT24HWDATA, &lt24));
+//    exitOnFail(LT24_initialise(&gpio_ptr->gpio, LSC_BASE_LT24HWDATA, &lt24));
 //
 //    //black display
-//	LT24_clearDisplay(lt24, LT24_BLACK);
+//    LT24_clearDisplay(lt24, LT24_BLACK);
 //}
+
+void start(FPGAPIOCtx_t** gpio_ptr, LT24Ctx_t** lt24)
+{
+    //Initialise the GPIO1 port
+    exitOnFail(FPGA_PIO_initialise(LSC_BASE_GPIO_JP1, LSC_CONFIG_GPIO, gpio_ptr));
+
+    // Check that it succeeded
+    if (*gpio_ptr == NULL) {
+        printf("ERROR: gpio_ptr is NULL!\n");
+        while (1);
+    }
+
+    //Initialise the LCD Display.
+    exitOnFail(LT24_initialise(&(*gpio_ptr)->gpio, LSC_BASE_LT24HWDATA, lt24));
+
+    if (*lt24 == NULL) {
+        printf("ERROR: lt24 is NULL!\n");
+        while (1);
+    }
+
+    // Clear screen
+    LT24_clearDisplay(*lt24, LT24_BLACK);
+}
+
 
 int main(void) {
 	rotate90(karim, rotated);
@@ -96,18 +122,18 @@ int main(void) {
     LT24Ctx_t* lt24;       //pointer to the context struct of the display driver
     
 
-//    start(&gpio_ptr, &lt24);         //passing the address of the pointer to the context struct of the gpio driver
+   start(&gpio_ptr, &lt24);         //passing the address of the pointer to the context struct of the gpio driver
 
 
 
-    //Initialise the GPIO1 port
-    exitOnFail(FPGA_PIO_initialise(LSC_BASE_GPIO_JP1, LSC_CONFIG_GPIO, &gpio_ptr));
+    // //Initialise the GPIO1 port
+    // exitOnFail(FPGA_PIO_initialise(LSC_BASE_GPIO_JP1, LSC_CONFIG_GPIO, &gpio_ptr));
 
-	//Initialise the LCD Display.
-	exitOnFail(LT24_initialise(&gpio_ptr->gpio, LSC_BASE_LT24HWDATA, &lt24));
+	// //Initialise the LCD Display.
+	// exitOnFail(LT24_initialise(&gpio_ptr->gpio, LSC_BASE_LT24HWDATA, &lt24));
 
-	//black display
-	LT24_clearDisplay(lt24, LT24_BLACK);
+	// //black display
+	// LT24_clearDisplay(lt24, LT24_BLACK);
 
     ResetWDT();
 
