@@ -16,20 +16,62 @@
 //Define new data type for function which takes an int parameter and returns nothing.
 typedef void (*TaskFunction)(int);
 
-//Some functions
-void toggle (int id){
-    volatile unsigned int *LEDR_ptr = (unsigned int *) LSC_BASE_RED_LEDS;
-    unsigned int ledVal = *LEDR_ptr; //Read
-    ledVal = (ledVal ^ (1 << id));   //Modify. Use XOR to toggle LED "id"
-    *LEDR_ptr = ledVal;              //Write
+#define NUM_LEDS 10u
+typedef struct
+{
+    volatile uint32_t* base_address_ptr;
+    uint32_t* led_ptr;
+    uint8_t current_bit; // describing which LED to turn on
+    bool shift_right;
+} StupidLED_t;
+
+void StupidLED_start(void* stupid_context_ptr)
+{
+    StupidLED_t* stupid_led_ptr = (StupidLED_t*)stupid_context_ptr;
+    stupid_led_ptr->led_ptr = (uint32_t*)stupid_led_ptr->base_address_ptr;
+    stupid_led_ptr->current_bit = 0u; // start at bit 0
+    stupid_led_ptr->current_bit = 0u; // start at bit 0
+    *stupid_led_ptr->led_ptr = 0u; // clear led
 }
-void invert (int id){ //id not used, but needed to match function pointer data type
-    volatile unsigned int *LEDR_ptr = (unsigned int *) LSC_BASE_RED_LEDS;
-    *LEDR_ptr = ~*LEDR_ptr;  ///Invert all LEDs.
+
+void StupidLED_execute(void* stupid_context_ptr)
+{
+    StupidLED_t* stupid_led_ptr = (StupidLED_t*)stupid_context_ptr;
+    uint32_t new_val;
+
+    static uint8_t shift_amount = 0;
+    *stupid_led_ptr->led_ptr &= 0u << shift_amount; // reset previous position
+
+    if(true == stupid_led_ptr->shift_right)
+    {
+        shift_amount = NUM_LEDS - (stupid_led_ptr->current_bit++ % NUM_LEDS) - 1;
+    }
+    else
+    {
+        shift_amount = (stupid_led_ptr->current_bit++) % NUM_LEDS;
+    }
+    new_val = 1u << shift_amount;
+    *stupid_led_ptr->led_ptr |= new_val; // or to not interfere with other executions
 }
-void clear(int id){ //id not used, but needed to match function pointer data type
-    volatile unsigned int *LEDR_ptr = (unsigned int *) LSC_BASE_RED_LEDS;
-    *LEDR_ptr = 0;  ///Clear all LEDs.
+
+void StupidLED_stop(void* stupid_context_ptr)
+{
+    StupidLED_t* stupid_led_ptr = (StupidLED_t*)stupid_context_ptr;
+    *stupid_led_ptr->led_ptr = 0u; // stop displaying
+}
+
+void StupidLED_cleanup(void* stupid_context_ptr)
+{
+    StupidLED_t* stupid_led_ptr = (StupidLED_t*)stupid_context_ptr;
+    *stupid_led_ptr->led_ptr = 0u; // stop displaying
+    stupid_led_ptr->current_bit = 0u;
+    *stupid_led_ptr->base_address_ptr = 0u;
+    free(stupid_context_ptr);
+}
+
+void StupidLED_setDirection(StupidLED_t* stupid_led_ptr, bool move_right)
+{
+    stupid_led_ptr->shift_right = move_right;
 }
 
 //Main Function
@@ -44,19 +86,27 @@ int main(void) {
     uint32_t current_time_value = 0;
     PrivateTimerContext_initialise(LSC_BASE_PRIV_TIM, timer_control, UINT32_MAX, &private_timer_context_ptr);
 
-    Task_t invert_task = 
+    StupidLED_t stupid_led =
     {
-        .start_funcptr      = &clear,
-        .execute_funcptr    = &invert,
-        .stop_funcptr       = &clear,
-        .cleanup_funcptr    = &clear,
+        .base_address_ptr = (uint32_t*)LSC_BASE_RED_LEDS
+    };
+
+    Task_t stupid_led_task = 
+    {
+        .start_funcptr      = &StupidLED_start,
+        .execute_funcptr    = &StupidLED_execute,
+        .stop_funcptr       = &StupidLED_stop,
+        .cleanup_funcptr    = &StupidLED_cleanup,
+        .task_context_ptr   = &stupid_led,
 
         .last_time_updated  = Timer_getTime(&private_timer_context_ptr->timer_context, &current_time_value),
-        .update_rate        = 100000000  * 4 // TODO --> Figure out rate
+        .update_rate        = 100000000 // TODO --> Figure out rate
     };
 
     // initialise tasks
-    invert_task.start_funcptr(1);
+    Task_start(&stupid_led_task);
+
+    StupidLED_setDirection(&stupid_led, true);
 
     /* Main Run Loop */
 
@@ -65,9 +115,9 @@ int main(void) {
         Timer_getTime(&private_timer_context_ptr->timer_context, &current_time_value);
         // Check if it is time to run each task
 
-        if(true == Task_isReady(&invert_task, current_time_value))
+        if(true == Task_isReady(&stupid_led_task, current_time_value))
         {
-            invert_task.execute_funcptr(1);
+            Task_execute(&stupid_led_task);
         }
         
         // Make sure we clear the private timer interrupt flag if it is set
@@ -76,6 +126,6 @@ int main(void) {
         ResetWDT();
     }
 
-    invert_task.stop_funcptr(1);
-    invert_task.cleanup_funcptr(1);
+    Task_stop(&stupid_led_task);
+    Task_cleanup(&stupid_led_task);
 }
