@@ -12,86 +12,8 @@
 
 #include "de1soc_private_timer.h"
 #include "task_template.h"
+#include "led_task.h"
 
-//Define new data type for function which takes an int parameter and returns nothing.
-typedef void (*TaskFunction)(int);
-
-#define NUM_LEDS 10u
-
-typedef enum
-{
-    LED_SHIFT_LEFT,
-    LED_SHIFT_RIGHT
-} StupidLedShift_t;
-typedef struct
-{
-    volatile uint32_t* base_address_ptr;
-    uint32_t* led_ptr;
-    uint8_t current_bit; // describing which LED to turn on
-    StupidLedShift_t shift_direction;
-} StupidLED_t;
-
-uint8_t StupidLED_getShift(uint8_t current_bit, StupidLedShift_t shift_direction)
-{
-    uint8_t shift_amount = 0;
-    if(LED_SHIFT_RIGHT == shift_direction)
-    {
-        shift_amount = NUM_LEDS - (current_bit % NUM_LEDS) - 1;
-    }
-    else
-    {
-        shift_amount = (current_bit) % NUM_LEDS;
-    }
-    return shift_amount;
-}
-
-
-void StupidLED_start(void* stupid_context_ptr)
-{
-    StupidLED_t* stupid_led_ptr = (StupidLED_t*)stupid_context_ptr;
-    stupid_led_ptr->led_ptr = (uint32_t*)stupid_led_ptr->base_address_ptr;
-    stupid_led_ptr->current_bit = 0u; // start at bit 0
-    stupid_led_ptr->current_bit = 0u; // start at bit 0
-    *stupid_led_ptr->led_ptr = 0u; // clear led
-    stupid_led_ptr->shift_direction = LED_SHIFT_LEFT;
-}
-
-void StupidLED_execute(void* stupid_context_ptr)
-{
-    StupidLED_t* stupid_led_ptr = (StupidLED_t*)stupid_context_ptr;
-    uint32_t new_val;
-
-    uint8_t shift_amount = StupidLED_getShift(stupid_led_ptr->current_bit - 1,
-                            stupid_led_ptr->shift_direction); // previous
-    *stupid_led_ptr->led_ptr &= ~(1u << shift_amount); // reset previous position
-
-    shift_amount = StupidLED_getShift(stupid_led_ptr->current_bit, 
-                            stupid_led_ptr->shift_direction);
-    new_val = 1u << shift_amount;
-    *stupid_led_ptr->led_ptr |= new_val; // or to not interfere with other executions
-    stupid_led_ptr->current_bit++;
-}
-
-
-void StupidLED_stop(void* stupid_context_ptr)
-{
-    StupidLED_t* stupid_led_ptr = (StupidLED_t*)stupid_context_ptr;
-    *stupid_led_ptr->led_ptr = 0u; // stop displaying
-}
-
-void StupidLED_cleanup(void* stupid_context_ptr)
-{
-    StupidLED_t* stupid_led_ptr = (StupidLED_t*)stupid_context_ptr;
-    *stupid_led_ptr->led_ptr = 0u; // stop displaying
-    stupid_led_ptr->current_bit = 0u;
-    *stupid_led_ptr->base_address_ptr = 0u;
-    free(stupid_context_ptr);
-}
-
-void StupidLED_setDirection(StupidLED_t* stupid_led_ptr, StupidLedShift_t shift_direction)
-{
-    stupid_led_ptr->shift_direction = shift_direction;
-}
 
 //Main Function
 int main(void) {
@@ -105,12 +27,12 @@ int main(void) {
     uint32_t current_time_value = 0;
     PrivateTimerContext_initialise(LSC_BASE_PRIV_TIM, timer_control, UINT32_MAX, &private_timer_context_ptr);
 
-    StupidLED_t stupid_led =
+    LEDTask_t stupid_led =
     {
         .base_address_ptr = (uint32_t*)LSC_BASE_RED_LEDS
     };
     
-    StupidLED_t led2 =
+    LEDTask_t led2 =
     {
         .base_address_ptr = (uint32_t*)LSC_BASE_RED_LEDS
     };
@@ -119,10 +41,10 @@ int main(void) {
 
     Task_t stupid_led_task = 
     {
-        .start_funcptr      = &StupidLED_start,
-        .execute_funcptr    = &StupidLED_execute,
-        .stop_funcptr       = &StupidLED_stop,
-        .cleanup_funcptr    = &StupidLED_cleanup,
+        .start_funcptr      = &LEDTask_start,
+        .execute_funcptr    = &LEDTask_execute,
+        .stop_funcptr       = &LEDTask_stop,
+        .cleanup_funcptr    = &LEDTask_cleanup,
         .task_context_ptr   = &stupid_led,
 
         .last_time_updated  = current_time,
@@ -130,13 +52,13 @@ int main(void) {
     };
 
     Task_t led_task = {&led2, current_time, 100000000*4, 
-                        &StupidLED_start, &StupidLED_execute, &StupidLED_stop, &StupidLED_cleanup};
+                        &LEDTask_start, &LEDTask_execute, &LEDTask_stop, &LEDTask_cleanup};
 
     // initialise tasks
     Task_start(&stupid_led_task);
     Task_start(&led_task);
 
-    StupidLED_setDirection(&stupid_led, LED_SHIFT_RIGHT); // move right
+    LEDTask_setDirection(&stupid_led, LED_SHIFT_RIGHT);
 
     /* Main Run Loop */
 
