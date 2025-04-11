@@ -1,5 +1,6 @@
 /*
  * Simple Task Scheduler Example
+ TODO (IT): REDO SECTION
  * ------------------------------
  *
  * This program shows how to create a function pointer
@@ -7,8 +8,10 @@
  */
 #include "Util/watchdog.h"
 #include "DE1SoC_Addresses/DE1SoC_Addresses.h"
-#include "de1soc_private_timer.h"
 #include "Util/driver_timer.h"
+
+#include "de1soc_private_timer.h"
+#include "task_template.h"
 
 //Define new data type for function which takes an int parameter and returns nothing.
 typedef void (*TaskFunction)(int);
@@ -40,42 +43,39 @@ int main(void) {
     PrivateTimerContext_t* private_timer_context_ptr;
     uint32_t current_time_value = 0;
     PrivateTimerContext_initialise(LSC_BASE_PRIV_TIM, timer_control, UINT32_MAX, &private_timer_context_ptr);
-    
-    /* Local Variables */
-    const unsigned int taskCount = 4;
-    unsigned int taskID = 0;
-    unsigned int taskLastTime[taskCount];
-    unsigned int taskInterval[taskCount];
-    TaskFunction taskFunctions[taskCount] = {&toggle,&toggle,&toggle,&invert};
 
-    //Initialise task values
-    for (taskID = 0; taskID < taskCount; taskID++) {
-        Timer_getTime(&private_timer_context_ptr->timer_context, &current_time_value);
-        taskLastTime[taskID] = current_time_value;
-        taskInterval[taskID] = 100000000 * (1 << taskID); //Make up some intervals
-    }
-    clear(0);
+    Task_t invert_task = 
+    {
+        .start_funcptr      = &clear,
+        .execute_funcptr    = &invert,
+        .stop_funcptr       = &clear,
+        .cleanup_funcptr    = &clear,
+
+        .last_time_updated  = Timer_getTime(&private_timer_context_ptr->timer_context, &current_time_value),
+        .update_rate        = 100000000  * 4 // TODO --> Figure out rate
+    };
+
+    // initialise tasks
+    invert_task.start_funcptr(1);
 
     /* Main Run Loop */
 
     while(1) {
         // Read the current time
         Timer_getTime(&private_timer_context_ptr->timer_context, &current_time_value);
-        unsigned int currentTimerValue = current_time_value;
         // Check if it is time to run each task
-        for (taskID = 0; taskID < taskCount; taskID++) {
-            if ((taskLastTime[taskID] - currentTimerValue) >= taskInterval[taskID]) {
-                // When the task is ready to be run, call function, taskID is param
-                taskFunctions[taskID](taskID);
-                // To avoid accumulation errors, we make sure to mark the last time
-                // the task was run as when we expected to run it. Counter is going
-                // down, so subtract the interval from the last time.
-                taskLastTime[taskID] = taskLastTime[taskID] - taskInterval[taskID];
-            }
+
+        if(true == Task_isReady(&invert_task, current_time_value))
+        {
+            invert_task.execute_funcptr(1);
         }
+        
         // Make sure we clear the private timer interrupt flag if it is set
         Timer_checkOverflow(&private_timer_context_ptr->timer_context, true);
         // Finally, reset the watchdog timer.
         ResetWDT();
     }
+
+    invert_task.stop_funcptr(1);
+    invert_task.cleanup_funcptr(1);
 }
