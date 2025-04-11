@@ -31,15 +31,16 @@
 
  typedef struct
  {
+    void* task_context_ptr;
+    uint32_t last_time_updated;
+    uint32_t update_rate;
+    //TODO (IT): Add task state and priority
+
     // task functions
     TaskFunction_t start_funcptr;
     TaskFunction_t execute_funcptr;
     TaskFunction_t stop_funcptr;
-    TaskFunction_t cleanup_funcptr;
-
-    void* task_context_ptr;
-    uint32_t last_time_updated;
-    uint32_t update_rate;
+    TaskFunction_t cleanup_funcptr; 
 
  } Task_t;
 
