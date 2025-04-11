@@ -14,6 +14,9 @@
  *
  */
 
+#ifndef TASK_MANAGER_H_
+#define TASK_MANAGER_H_
+
 #include "Util/bit_helpers.h"
 
 typedef enum
@@ -35,3 +38,5 @@ void LEDTask_execute(void* task_context_ptr);
 void LEDTask_stop(void* task_context_ptr);
 void LEDTask_cleanup(void* task_context_ptr);
 void LEDTask_setDirection(LEDTask_t* led_task_ptr, LEDShift_t shift_direction);
+
+#endif /*TASK_MANAGER_H_*/

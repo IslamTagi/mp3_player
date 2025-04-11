@@ -14,7 +14,6 @@
 #include "l3_system/task_template.h"
 #include "l4_tasks/led_task.h"
 
-
 //Main Function
 int main(void) {
 

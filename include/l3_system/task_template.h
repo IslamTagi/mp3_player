@@ -13,69 +13,69 @@
  * -----------+----------------------------------
  * 11.04.2025 | Creation of task template
  *
- */
+*/
 
- #ifndef TASK_TEMPLATE_H_
- #define TASK_TEMPLATE_H_
- 
- #include <stdint.h>
- #include <stdbool.h>
+#ifndef TASK_TEMPLATE_H_
+#define TASK_TEMPLATE_H_
 
- typedef void (*TaskFunction_t)(void*); // parameter is void pointer to context
+#include <stdint.h>
+#include <stdbool.h>
 
- typedef enum 
- {
-    TASK_STATE_STARTED
-     
- } TaskState_t;
+typedef void (*TaskFunction_t)(void*); // parameter is void pointer to context
 
- typedef struct
- {
-    void* task_context_ptr;
-    uint32_t last_time_updated;
-    uint32_t update_rate;
-    //TODO (IT): Add task state and priority
+typedef enum 
+{
+   TASK_STATE_STARTED
+   
+} TaskState_t;
 
-    // task functions
-    TaskFunction_t start_funcptr;
-    TaskFunction_t execute_funcptr;
-    TaskFunction_t stop_funcptr;
-    TaskFunction_t cleanup_funcptr; 
+typedef struct
+{
+   void* task_context_ptr;
+   uint32_t last_time_updated;
+   uint32_t update_rate;
+   //TODO (IT): Add task state and priority
 
- } Task_t;
+   // task functions
+   TaskFunction_t start_funcptr;
+   TaskFunction_t execute_funcptr;
+   TaskFunction_t stop_funcptr;
+   TaskFunction_t cleanup_funcptr; 
 
- bool Task_isReady(Task_t* task_ptr, uint32_t current_time)
- {
-    bool ready = false;
-    if((task_ptr->last_time_updated - current_time) >= task_ptr->update_rate )
-    {
-        task_ptr->last_time_updated = current_time;
-        ready = true;
-    }
-    return ready;
- }
+} Task_t;
 
- void Task_start(Task_t* task)
- {
-    task->start_funcptr(task->task_context_ptr);
- }
- 
- void Task_execute(Task_t* task)
- {
-    task->execute_funcptr(task->task_context_ptr);
- }
- 
- void Task_stop(Task_t* task)
- {
-    task->stop_funcptr(task->task_context_ptr);
- }
- 
- void Task_cleanup(Task_t* task)
- {
-    task->cleanup_funcptr(task->task_context_ptr);
- }
+bool Task_isReady(Task_t* task_ptr, uint32_t current_time)
+{
+   bool ready = false;
+   if((task_ptr->last_time_updated - current_time) >= task_ptr->update_rate )
+   {
+      task_ptr->last_time_updated = current_time;
+      ready = true;
+   }
+   return ready;
+}
 
- 
- 
- #endif /*TASK_TEMPLATE_H_*/
- 
+void Task_start(Task_t* task)
+{
+   task->start_funcptr(task->task_context_ptr);
+}
+
+void Task_execute(Task_t* task)
+{
+   task->execute_funcptr(task->task_context_ptr);
+}
+
+void Task_stop(Task_t* task)
+{
+   task->stop_funcptr(task->task_context_ptr);
+}
+
+void Task_cleanup(Task_t* task)
+{
+   task->cleanup_funcptr(task->task_context_ptr);
+}
+
+
+
+#endif /*TASK_TEMPLATE_H_*/
+
