@@ -15,7 +15,7 @@
  *
  */
 
-#include "de1soc_private_timer.h"
+#include "l1_hal/de1soc_private_timer.h"
 #include "Util/bit_helpers.h"
  
 void _PrivateTimer_initialise(PrivateTimer_t* private_timer_ptr, volatile uint32_t* base_address)

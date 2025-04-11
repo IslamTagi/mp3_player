@@ -10,9 +10,9 @@
 #include "DE1SoC_Addresses/DE1SoC_Addresses.h"
 #include "Util/driver_timer.h"
 
-#include "de1soc_private_timer.h"
-#include "task_template.h"
-#include "led_task.h"
+#include "l1_hal/de1soc_private_timer.h"
+#include "l3_system/task_template.h"
+#include "l4_tasks/led_task.h"
 
 
 //Main Function
