@@ -10,9 +10,6 @@
 #include <string.h> //for memset?
 #include <stdio.h>
 
-
-
-
 unsigned short framebuffer[WIDTH * HEIGHT];
 LayeredImage_t layered_images[LAYER_LEVEL_MAX];
 unsigned int image_number = 0;
@@ -87,5 +84,5 @@ void execute_display(LT24Ctx_t** lt24_ptr, int sleep_us) {
 void clear_display(LT24Ctx_t** lt24_ptr) {
     LT24_clearDisplay(*lt24_ptr, LT24_BLACK);
     memset(layered_images, 0, sizeof(layered_images));
-    image_number = 0; // Important to reset the counter
+    image_number = 0; 
 }
