@@ -33,10 +33,10 @@ typedef struct
     LEDShift_t shift_direction;
 } LEDTask_t;
 
-void LEDTask_start(void* task_context_ptr);
-void LEDTask_execute(void* task_context_ptr);
-void LEDTask_stop(void* task_context_ptr);
-void LEDTask_cleanup(void* task_context_ptr);
+void LEDTask_start(void* task_context_ptr, void* data_context_ptr);
+void LEDTask_execute(void* task_context_ptr, void* data_context_ptr);
+void LEDTask_stop(void* task_context_ptr, void* data_context_ptr);
+void LEDTask_cleanup(void* task_context_ptr, void* data_context_ptr);
 void LEDTask_setDirection(LEDTask_t* led_task_ptr, LEDShift_t shift_direction);
 
 #endif /*l4_TASKS__LED_TASK_H_*/

@@ -21,7 +21,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-typedef void (*TaskFunction_t)(void*); // parameter is void pointer to context
+typedef void (*TaskFunction_t)(void*, void*); // parameter is void pointer to context
 
 typedef enum 
 {
@@ -32,6 +32,7 @@ typedef enum
 typedef struct
 {
    void* task_context_ptr;
+   void* data_context_ptr;
    uint32_t last_time_updated;
    uint32_t update_period;
    //TODO (IT): Add task state and priority
@@ -55,24 +56,24 @@ static inline bool Task_isReady(Task_t* task_ptr, uint32_t current_time)
    return ready;
 }
 
-static inline void Task_start(Task_t* task)
+static inline void Task_start(Task_t* task_ptr)
 {
-   task->start_funcptr(task->task_context_ptr);
+   task_ptr->start_funcptr(task_ptr->task_context_ptr, task_ptr->data_context_ptr);
 }
 
-static inline void Task_execute(Task_t* task)
+static inline void Task_execute(Task_t* task_ptr)
 {
-   task->execute_funcptr(task->task_context_ptr);
+   task_ptr->execute_funcptr(task_ptr->task_context_ptr, task_ptr->data_context_ptr);
 }
 
-static inline void Task_stop(Task_t* task)
+static inline void Task_stop(Task_t* task_ptr)
 {
-   task->stop_funcptr(task->task_context_ptr);
+   task_ptr->stop_funcptr(task_ptr->task_context_ptr, task_ptr->data_context_ptr);
 }
 
-static inline void Task_cleanup(Task_t* task)
+static inline void Task_cleanup(Task_t* task_ptr)
 {
-   task->cleanup_funcptr(task->task_context_ptr);
+   task_ptr->cleanup_funcptr(task_ptr->task_context_ptr, task_ptr->data_context_ptr);
 }
 
 

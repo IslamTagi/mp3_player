@@ -16,6 +16,7 @@
 
 #include <stdlib.h>
 #include "l4_tasks/led_task.h"
+#include "l5_application/data_model.h"
 
 #define NUM_LEDS 10u
 
@@ -33,19 +34,21 @@ uint8_t _LEDTask_getShift(uint8_t iteration, LEDShift_t shift_direction)
     return shift_amount;
 }
 
-void LEDTask_start(void* task_context_ptr)
+void LEDTask_start(void* task_context_ptr, void* data_context_ptr)
 {
     LEDTask_t* led_task_ptr = (LEDTask_t*)task_context_ptr;
-    led_task_ptr->led_ptr = (uint32_t*)led_task_ptr->base_address_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
 
+    led_task_ptr->led_ptr = (uint32_t*)led_task_ptr->base_address_ptr;
     led_task_ptr->iteration = 0u;
     *led_task_ptr->led_ptr = 0u; // clear led
     led_task_ptr->shift_direction = LED_SHIFT_LEFT;
 }
 
-void LEDTask_execute(void* task_context_ptr)
+void LEDTask_execute(void* task_context_ptr, void* data_context_ptr)
 {
     LEDTask_t* led_task_ptr = (LEDTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
 
     uint8_t shift_amount = _LEDTask_getShift(led_task_ptr->iteration - 1,
                             led_task_ptr->shift_direction);
@@ -58,16 +61,20 @@ void LEDTask_execute(void* task_context_ptr)
     led_task_ptr->iteration++;
 }
 
-void LEDTask_stop(void* task_context_ptr)
+void LEDTask_stop(void* task_context_ptr, void* data_context_ptr)
 {
     LEDTask_t* led_task_ptr = (LEDTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
     *led_task_ptr->led_ptr = 0u; // stop displaying
     led_task_ptr->iteration = 0u;
 }
 
-void LEDTask_cleanup(void* task_context_ptr)
+void LEDTask_cleanup(void* task_context_ptr, void* data_context_ptr)
 {
     LEDTask_t* led_task_ptr = (LEDTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
     *led_task_ptr->led_ptr = 0u; // stop displaying
     led_task_ptr->iteration = 0u;
     *led_task_ptr->base_address_ptr = 0u;

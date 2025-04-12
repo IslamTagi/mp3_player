@@ -15,10 +15,12 @@
 */
 
 #include "l5_application/task_list.h"
+#include "l5_application/data_model.h"
 
 #define DEFINE_TASK(PascalName, period) \
 { \
     .task_context_ptr   = &ApplicationContext_##PascalName, \
+    .data_context_ptr   = &data_model, \
     .last_time_updated  = UINT32_MAX, \
     .update_period      = period, \
     .start_funcptr      = &PascalName##Task_start, \
