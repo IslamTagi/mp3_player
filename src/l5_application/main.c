@@ -31,7 +31,7 @@ int main(void) {
     // initialise tasks
     TaskManager_initialise(&task_list);
 
-    LEDTask_setDirection(task_list.task_ptr[TASK_TYPES_led_2].task_context_ptr, LED_SHIFT_RIGHT);
+    LEDTask_setDirection(task_list.task_ptr[TASK_TYPES_LED].task_context_ptr, LED_SHIFT_RIGHT);
 
     /* Main Run Loop */
 

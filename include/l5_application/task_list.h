@@ -18,13 +18,12 @@
 #define L5_APPLICATION__TASK_LIST_H_
 
 #include "l3_system/task_manager.h"
-#include "l4_tasks/led_task.h"
+#include "l5_application/application_context.h"
 
 #define TASK_LIST(X) \
-    X(LED, led, 100000000*4) \
-    X(LED, led_2, 100000000)
+    X(LED, 100000000*4) \
 
-#define GENERATE_TASK_ENUM(PascalName, snake_name, period) TASK_TYPES_##snake_name,
+#define GENERATE_TASK_ENUM(PascalName, period) TASK_TYPES_##PascalName,
 
 typedef enum
 {
@@ -33,7 +32,5 @@ typedef enum
 } TaskTypes_t;
 
 extern TaskList_t task_list;
-extern LEDTask_t led;
-extern LEDTask_t led_2;
 
 #endif /*L5_APPLICATION__TASK_LIST_H_*/

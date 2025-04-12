@@ -15,11 +15,10 @@
 */
 
 #include "l5_application/task_list.h"
-#include "DE1SoC_Addresses/DE1SoC_Addresses.h" //TODO (IT): Remove
 
-#define DEFINE_TASK(PascalName, snake_name, period) \
+#define DEFINE_TASK(PascalName, period) \
 { \
-    .task_context_ptr   = &snake_name, \
+    .task_context_ptr   = &ApplicationContext_##PascalName, \
     .last_time_updated  = UINT32_MAX, \
     .update_period      = period, \
     .start_funcptr      = &PascalName##Task_start, \
@@ -27,16 +26,6 @@
     .stop_funcptr       = &PascalName##Task_stop, \
     .cleanup_funcptr    = &PascalName##Task_cleanup, \
 },
-
-LEDTask_t led =
-{
-    .base_address_ptr = (uint32_t*)LSC_BASE_RED_LEDS
-};
-
-LEDTask_t led_2 =
-{
-    .base_address_ptr = (uint32_t*)LSC_BASE_RED_LEDS
-};
 
 Task_t _task_array[] =
 {
