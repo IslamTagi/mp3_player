@@ -33,9 +33,9 @@ extern unsigned int image_number;
 // Function prototypes
 void exitOnFail(HpsErr_t status);
 void rotate90(const unsigned short* original_image, unsigned short* rotated_image, int width, int height);
-void start(FPGAPIOCtx_t** gpio_ptr, LT24Ctx_t** lt24_ptr);
+void start_display(FPGAPIOCtx_t** gpio_ptr, LT24Ctx_t** lt24_ptr);
 void init_image(const unsigned short* image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-void execute(LT24Ctx_t** lt24_ptr, int sleep_us);
+void execute_display(LT24Ctx_t** lt24_ptr, int sleep_us);
 void clear_display(LT24Ctx_t** lt24_ptr);
 
 #endif // IMAGELAYERING_H

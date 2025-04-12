@@ -33,7 +33,7 @@ int main(void) {
     //Variables
     FPGAPIOCtx_t* gpio_ptr;   //pointer to the context struct of the gpio driver
     LT24Ctx_t* lt24_ptr;       //pointer to the context struct of the display driver
-    start(&gpio_ptr, &lt24_ptr);         //passing the address of the pointer to the context struct of the gpio driver
+    start_display(&gpio_ptr, &lt24_ptr);         //passing the address of the pointer to the context struct of the gpio driver
 
 //    testing images
 
@@ -44,17 +44,17 @@ int main(void) {
     init_image(mono_rot, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
     init_image(trio, LAYER_LEVEL_FRONT, 0, 0, 135, 240);
     init_image(islamAndMe, LAYER_LEVEL_MIDDLE, 0, 0, 143, 320);
-    execute(&lt24_ptr, 1000000);
+    execute_display(&lt24_ptr, 1000000);
 
     clear_display(&lt24_ptr);
-     init_image(karim_rot, LAYER_LEVEL_BACKGROUND, 0, 0, 240, 277);
-     execute(&lt24_ptr, 1000000);
-     init_image(islamAndMe, LAYER_LEVEL_MIDDLE, 0, 0, 143, 320);
-     execute(&lt24_ptr, 1000000);
-     init_image(mono_rot, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
-     execute(&lt24_ptr, 1000000);
+    init_image(karim_rot, LAYER_LEVEL_BACKGROUND, 0, 0, 240, 277);
+    execute_display(&lt24_ptr, 1000000);
+    init_image(islamAndMe, LAYER_LEVEL_MIDDLE, 0, 0, 143, 320);
+    execute_display(&lt24_ptr, 1000000);
+    init_image(mono_rot, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
+    execute_display(&lt24_ptr, 1000000);
 
-     clear_display(&lt24_ptr);
+    clear_display(&lt24_ptr);
 
     ResetWDT();
     while (1) {
