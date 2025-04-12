@@ -44,7 +44,7 @@ typedef struct
 
 } Task_t;
 
-bool Task_isReady(Task_t* task_ptr, uint32_t current_time)
+static inline bool Task_isReady(Task_t* task_ptr, uint32_t current_time)
 {
    bool ready = false;
    if((task_ptr->last_time_updated - current_time) >= task_ptr->update_rate )
@@ -55,22 +55,22 @@ bool Task_isReady(Task_t* task_ptr, uint32_t current_time)
    return ready;
 }
 
-void Task_start(Task_t* task)
+static inline void Task_start(Task_t* task)
 {
    task->start_funcptr(task->task_context_ptr);
 }
 
-void Task_execute(Task_t* task)
+static inline void Task_execute(Task_t* task)
 {
    task->execute_funcptr(task->task_context_ptr);
 }
 
-void Task_stop(Task_t* task)
+static inline void Task_stop(Task_t* task)
 {
    task->stop_funcptr(task->task_context_ptr);
 }
 
-void Task_cleanup(Task_t* task)
+static inline void Task_cleanup(Task_t* task)
 {
    task->cleanup_funcptr(task->task_context_ptr);
 }

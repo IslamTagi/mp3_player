@@ -37,8 +37,6 @@ void TaskManager_execute(TaskList_t* task_list_ptr, uint32_t current_time);
 void TaskManager_stopAll(TaskList_t* task_list_ptr);
 
 void TaskManager_cleanupAll(TaskList_t* task_list_ptr);
-
- 
  
 #endif /*TASK_MANAGER_H_*/
  
