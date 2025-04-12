@@ -20,14 +20,17 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h>
+
 #include "l3_system/task_template.h"
+
 
 #define TASK_MANAGER_MAX_TASKS 10u
 
 typedef struct 
 {
     Task_t* task_ptr;
-    uint32_t task_count;
+    size_t task_count;
 } TaskList_t;
 
 void TaskManager_initialise(TaskList_t* task_list_ptr);

@@ -33,7 +33,7 @@ typedef struct
 {
    void* task_context_ptr;
    uint32_t last_time_updated;
-   uint32_t update_rate;
+   uint32_t update_period;
    //TODO (IT): Add task state and priority
 
    // task functions
@@ -47,7 +47,7 @@ typedef struct
 static inline bool Task_isReady(Task_t* task_ptr, uint32_t current_time)
 {
    bool ready = false;
-   if((task_ptr->last_time_updated - current_time) >= task_ptr->update_rate )
+   if((task_ptr->last_time_updated - current_time) >= task_ptr->update_period )
    {
       task_ptr->last_time_updated = current_time;
       ready = true;
