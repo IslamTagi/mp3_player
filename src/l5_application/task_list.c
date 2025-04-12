@@ -17,34 +17,30 @@
 #include "l5_application/task_list.h"
 #include "DE1SoC_Addresses/DE1SoC_Addresses.h" //TODO (IT): Remove
 
+#define DEFINE_TASK(PascalName, snake_name, period) \
+{ \
+    .task_context_ptr   = &snake_name, \
+    .last_time_updated  = UINT32_MAX, \
+    .update_period      = period, \
+    .start_funcptr      = &PascalName##Task_start, \
+    .execute_funcptr    = &PascalName##Task_execute, \
+    .stop_funcptr       = &PascalName##Task_stop, \
+    .cleanup_funcptr    = &PascalName##Task_cleanup, \
+},
 
-LEDTask_t stupid_led =
+LEDTask_t led =
 {
     .base_address_ptr = (uint32_t*)LSC_BASE_RED_LEDS
 };
 
-LEDTask_t led2 =
+LEDTask_t led_2 =
 {
     .base_address_ptr = (uint32_t*)LSC_BASE_RED_LEDS
 };
 
 Task_t _task_array[] =
 {
-    {
-        .task_context_ptr   = &stupid_led,
-        .last_time_updated  = UINT32_MAX,
-        .update_period       = 100000000*4, // TODO --> Figure out rate
-        .start_funcptr      = &LEDTask_start,
-        .execute_funcptr    = &LEDTask_execute,
-        .stop_funcptr       = &LEDTask_stop,
-        .cleanup_funcptr    = &LEDTask_cleanup,
-    },
-    {
-        &led2,
-        UINT32_MAX,
-        100000000,
-        &LEDTask_start, &LEDTask_execute, &LEDTask_stop, &LEDTask_cleanup
-    }
+    TASK_LIST(DEFINE_TASK)
 };
 
 /*
@@ -57,7 +53,7 @@ _Static_assert(
     "TASK_TYPES_COUNT does not match _task_array size"
 );
 
-TaskList_t task_list = 
+TaskList_t task_list =
 {
     .task_ptr = (Task_t*)_task_array,
     .task_count = TASK_TYPES_COUNT
