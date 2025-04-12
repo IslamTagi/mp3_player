@@ -23,6 +23,9 @@
 #include <string.h>
 #include <stdio.h>
 
+#define WIDTH 240
+#define HEIGHT 320
+
 void exitOnFail(HpsErr_t status){
     if (ERR_IS_ERROR(status)) {
         exit((int)status); //Add breakpoint here to catch failure
@@ -67,7 +70,7 @@ typedef struct
 #define LAYER_LEVEL_MAX 10
 LayeredImage_t layered_images[LAYER_LEVEL_MAX];
 
-unsigned short framebuffer[240 * 320];
+unsigned short framebuffer[WIDTH * HEIGHT];
 
 void start(FPGAPIOCtx_t** gpio_ptr, LT24Ctx_t** lt24_ptr)
 {
@@ -83,16 +86,9 @@ void start(FPGAPIOCtx_t** gpio_ptr, LT24Ctx_t** lt24_ptr)
     //Initialise the LCD Display.
     exitOnFail(LT24_initialise(&(*gpio_ptr)->gpio, LSC_BASE_LT24HWDATA, lt24_ptr));
 
-    // Clear screen
+    // Clear screen - BLUE BACKGROUND
     LT24_clearDisplay(*lt24_ptr, LT24_BLUE);
-    usleep(1000000);
-//    for (int i = 0; i < 240 * 320; i++) {
-//	   framebuffer[i] += 0x0101; // Increment the coloUr value slightly
-//   }
-//    //remember the pointers need to be passed as a reference inside other functions!!!
-//   LT24_copyFrameBuffer(*lt24_ptr, framebuffer, 0, 0, 240, 320);
-//   usleep(2000000);
-
+    usleep(500000);
 }
 
 void init_image(const unsigned short* image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height)
@@ -114,43 +110,62 @@ void init_image(const unsigned short* image_ptr, LayerLevel_t image_layer, unsig
     image_number++;
 }
 
-// void execute (LT24Ctx_t** lt24_ptr)
+//TODO: SLR, if the image is placed somwhere that will go out of boundaries, do something spenish-man 
+
+// void execute(LT24Ctx_t** lt24_ptr)
 // {
-//     for (int i = 0; i < image_number; i++)
-//     {
-//         for (int layer = LAYER_LEVEL_BACKGROUND; layer < LAYER_LEVEL_MAX; layer++)
-//         {
-//             if (layered_images[i].current_layer == layer)
-//             {
-//                 LT24_copyFrameBuffer(*lt24_ptr, layered_images[i].image_ptr, layered_images[i].x, layered_images[i].y, layered_images[i].width, layered_images[i].height);
+//     for (int layer = LAYER_LEVEL_BACKGROUND; layer < LAYER_LEVEL_MAX; layer++) {
+//         for (int i = 0; i < image_number; i++) {
+//             if (layered_images[i].current_layer == layer) {
+//                 LT24_copyFrameBuffer(*lt24_ptr,
+//                                      layered_images[i].image_ptr,
+//                                      layered_images[i].x,
+//                                      layered_images[i].y,
+//                                      layered_images[i].width,
+//                                      layered_images[i].height);
 //             }
-//             else
-//             {
-//                 LT24_copyFrameBuffer(*lt24_ptr, layered_images[i].image_ptr, layered_images[i].x, layered_images[i].y, layered_images[i].width, layered_images[i].height);
-//             }
+//             usleep(1000000);
 //         }
-//
 //     }
 // }
 
-//TODO: SLR, if the image is placed somwhere that will go out of boundaries, do something spenish-man 
-
+// Execute function that solves the problem - previous one does not display pictures in layers if theyre not init at the same time
 void execute(LT24Ctx_t** lt24_ptr)
 {
+    // Reset framebuffer to a black background (or another color if desired)
+    memset(framebuffer, 0, sizeof(framebuffer));
+
+    // Loop through each layer and add its image to the framebuffer
     for (int layer = LAYER_LEVEL_BACKGROUND; layer < LAYER_LEVEL_MAX; layer++) {
         for (int i = 0; i < image_number; i++) {
             if (layered_images[i].current_layer == layer) {
-                LT24_copyFrameBuffer(*lt24_ptr,
-                                     layered_images[i].image_ptr,
-                                     layered_images[i].x,
-                                     layered_images[i].y,
-                                     layered_images[i].width,
-                                     layered_images[i].height);
+                // each and every pixel of the image into the framebuffer
+                for (int y = 0; y < layered_images[i].height; y++) {
+                    for (int x = 0; x < layered_images[i].width; x++) {
+                        //indexes of 1d array
+                        //multiplication of y(+initial image y offset) * width to find how many values are in the precious rows, add x(+offset) to find the current value in the current row
+                        int framebuffer_pixel_index = (layered_images[i].y + y) * WIDTH + (layered_images[i].x + x);
+                        int image_pixel_index = y * layered_images[i].width + x;
+
+                        //add the pixel value to the framebuffer array whcih will be displayed
+                        framebuffer[framebuffer_pixel_index] = layered_images[i].image_ptr[image_pixel_index];
+                       
+                    }
+                }
             }
         }
     }
+
+    // Copy the final framebuffer to the LT24 display
+    LT24_copyFrameBuffer(*lt24_ptr, framebuffer, 0, 0, 240, 320);
+    usleep(1000000);
 }
 
+void clear_display(LT24Ctx_t** lt24_ptr)
+{
+    LT24_clearDisplay(*lt24_ptr, LT24_BLACK);
+    memset(layered_images, 0, sizeof(layered_images));
+}
 
 int main(void) {
     
@@ -158,33 +173,27 @@ int main(void) {
     FPGAPIOCtx_t* gpio_ptr;   //pointer to the context struct of the gpio driver
     LT24Ctx_t* lt24_ptr;       //pointer to the context struct of the display driver
     start(&gpio_ptr, &lt24_ptr);         //passing the address of the pointer to the context struct of the gpio driver
+
+//    testing images
+/*
     // image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height)
     rotate90(karim, karim_rot, 277, 240);
     rotate90(mono, mono_rot, 250, 185);
-    init_image(karim_rot, LAYER_LEVEL_FRONT, 0, 0, 240, 277);
+
     init_image(mono_rot, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
+    init_image(trio, LAYER_LEVEL_FRONT, 0, 0, 135, 240);
+    init_image(islamAndMe, LAYER_LEVEL_MIDDLE, 0, 0, 143, 320);
     execute(&lt24_ptr);
 
+    clear_display(&lt24_ptr);
+    init_image(karim_rot, LAYER_LEVEL_BACKGROUND, 0, 0, 240, 277);
+    execute(&lt24_ptr);
+    init_image(islamAndMe, LAYER_LEVEL_MIDDLE, 0, 0, 143, 320);
+    execute(&lt24_ptr);
+    init_image(mono_rot, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
+    execute(&lt24_ptr);
+*/
     ResetWDT();
-
-
-
-	// rotate90(karim, rotated, 277, 240);
-    // //Variables
-    // FPGAPIOCtx_t* gpio_ptr;   //pointer to the context struct of the gpio driver
-    // LT24Ctx_t* lt24_ptr;       //pointer to the context struct of the display driver
-
-    // start(&gpio_ptr, &lt24_ptr);         //passing the address of the pointer to the context struct of the gpio driver
-    // execute(&lt24_ptr);
-
-    // ResetWDT();
-    // usleep(1000000);
-
-    // //Display the image. Setting the co-ordinates and size of the image.
-    // exitOnFail(LT24_copyFrameBuffer(lt24_ptr, rotated,0,0,240,277));
-    // usleep(1000000);
-    // rotate90(mono, monoRota, 250, 185);
-    // exitOnFail(LT24_copyFrameBuffer(lt24_ptr, monoRota,0,0,185,250));
 
     while (1) {
         ResetWDT(); //Just reset the watchdog.
