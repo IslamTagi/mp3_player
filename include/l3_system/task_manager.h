@@ -13,10 +13,10 @@
  * -----------+----------------------------------
  * 12.04.2025 | Creation of task manager
  *
- */
+*/
 
-#ifndef TASK_MANAGER_H_
-#define TASK_MANAGER_H_
+#ifndef L3_SYSTEM__TASK_MANAGER_H_
+#define L3_SYSTEM__TASK_MANAGER_H_
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -38,5 +38,5 @@ void TaskManager_stopAll(TaskList_t* task_list_ptr);
 
 void TaskManager_cleanupAll(TaskList_t* task_list_ptr);
  
-#endif /*TASK_MANAGER_H_*/
+#endif /*L3_SYSTEM__TASK_MANAGER_H_*/
  

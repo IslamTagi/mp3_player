@@ -13,7 +13,7 @@
  * -----------+----------------------------------
  * 12.04.2025 | Creation of task manager
  *
- */
+*/
 
 #include "l3_system/task_manager.h"
 

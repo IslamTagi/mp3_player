@@ -15,8 +15,8 @@
  *
 */
 
-#ifndef TASK_TEMPLATE_H_
-#define TASK_TEMPLATE_H_
+#ifndef L3_SYSTEM__TASK_TEMPLATE_H_
+#define L3_SYSTEM__TASK_TEMPLATE_H_
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -77,5 +77,5 @@ static inline void Task_cleanup(Task_t* task)
 
 
 
-#endif /*TASK_TEMPLATE_H_*/
+#endif /*L3_SYSTEM__TASK_TEMPLATE_H_*/
 

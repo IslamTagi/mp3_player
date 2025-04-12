@@ -12,10 +12,10 @@
  * -----------+----------------------------------
  * 11.04.2025 | Creation of led task
  *
- */
+*/
 
-#ifndef TASK_MANAGER_H_
-#define TASK_MANAGER_H_
+#ifndef l4_TASKS__LED_TASK_H_
+#define l4_TASKS__LED_TASK_H_
 
 #include "Util/bit_helpers.h"
 
@@ -39,4 +39,4 @@ void LEDTask_stop(void* task_context_ptr);
 void LEDTask_cleanup(void* task_context_ptr);
 void LEDTask_setDirection(LEDTask_t* led_task_ptr, LEDShift_t shift_direction);
 
-#endif /*TASK_MANAGER_H_*/
+#endif /*l4_TASKS__LED_TASK_H_*/
