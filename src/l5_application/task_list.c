@@ -28,7 +28,7 @@ LEDTask_t led2 =
     .base_address_ptr = (uint32_t*)LSC_BASE_RED_LEDS
 };
 
-Task_t _task_array[TASK_TYPES_COUNT] =
+Task_t _task_array[] =
 {
     {
         .task_context_ptr   = &stupid_led,
@@ -46,6 +46,16 @@ Task_t _task_array[TASK_TYPES_COUNT] =
         &LEDTask_start, &LEDTask_execute, &LEDTask_stop, &LEDTask_cleanup
     }
 };
+
+/*
+assertion to ensure _task_array size == TASK_TYPES_COUNT
+initialising _task_array with the given size breaks this assertion and so
+it is initialised a variable length array
+*/ 
+_Static_assert(
+    TASK_TYPES_COUNT == (sizeof(_task_array) / sizeof(_task_array[0])),
+    "TASK_TYPES_COUNT does not match _task_array size"
+);
 
 TaskList_t task_list = 
 {
