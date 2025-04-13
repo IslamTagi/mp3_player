@@ -10,6 +10,12 @@
 #include "de1soc_private_timer.h"
 #include "Util/driver_timer.h"
 
+//Include our images and the image layering files
+#include "images.h"
+#include "ImageLayering.h"
+#include "FPGA_PIO/FPGA_PIO.h"
+
+
 //Define new data type for function which takes an int parameter and returns nothing.
 typedef void (*TaskFunction)(int);
 
@@ -32,7 +38,40 @@ void clear(int id){ //id not used, but needed to match function pointer data typ
 //Main Function
 int main(void) {
 
-    PrivateTimerControl_t timer_control =
+    //Variables
+    FPGAPIOCtx_t* gpio_ptr;   //pointer to the context struct of the gpio driver
+    LT24Ctx_t* lt24_ptr;       //pointer to the context struct of the display driver
+    start_display(&gpio_ptr, &lt24_ptr);         //passing the address of the pointer to the context struct of the gpio driver
+
+    //testing images
+    unsigned short karim_rot[240 * 277];
+    unsigned short mono_rot[185 * 250];
+
+    // image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height)
+    rotate90(karim, karim_rot, 277, 240);
+    rotate90(mono, mono_rot, 250, 185);
+
+    init_image(mono_rot, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
+    init_image(trio, LAYER_LEVEL_FRONT, 0, 0, 135, 240);
+    init_image(islamAndMe, LAYER_LEVEL_MIDDLE, 0, 0, 143, 320);
+    execute_display(&lt24_ptr, 1000000);
+
+    clear_display(&lt24_ptr);
+    init_image(karim_rot, LAYER_LEVEL_BACKGROUND, 0, 0, 240, 277);
+    execute_display(&lt24_ptr, 1000000);
+    init_image(islamAndMe, LAYER_LEVEL_MIDDLE, 0, 0, 143, 320);
+    execute_display(&lt24_ptr, 1000000);
+    init_image(mono_rot, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
+    execute_display(&lt24_ptr, 1000000);
+
+    clear_display(&lt24_ptr);
+
+    ResetWDT();
+    while (1) {
+        ResetWDT(); //Just reset the watchdog.
+    }
+    
+    /*PrivateTimerControl_t timer_control =
     {
         .parameters.timer_enable = 0b1,
         .parameters.auto_reload = 0b1
@@ -41,7 +80,7 @@ int main(void) {
     uint32_t current_time_value = 0;
     PrivateTimerContext_initialise(LSC_BASE_PRIV_TIM, timer_control, UINT32_MAX, &private_timer_context_ptr);
     
-    /* Local Variables */
+    // Local Variables
     const unsigned int taskCount = 4;
     unsigned int taskID = 0;
     unsigned int taskLastTime[taskCount];
@@ -56,7 +95,7 @@ int main(void) {
     }
     clear(0);
 
-    /* Main Run Loop */
+    // Main Run Loop
 
     while(1) {
         // Read the current time
@@ -78,4 +117,5 @@ int main(void) {
         // Finally, reset the watchdog timer.
         ResetWDT();
     }
+    */
 }

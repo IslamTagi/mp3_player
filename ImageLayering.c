@@ -10,9 +10,6 @@
 #include <string.h> //for memset?
 #include <stdio.h>
 
-
-
-
 unsigned short framebuffer[WIDTH * HEIGHT];
 LayeredImage_t layered_images[LAYER_LEVEL_MAX];
 unsigned int image_number = 0;
@@ -31,7 +28,7 @@ void rotate90(const unsigned short* original_image, unsigned short* rotated_imag
     }
 }
 
-void start(FPGAPIOCtx_t** gpio_ptr, LT24Ctx_t** lt24_ptr)
+void start_display(FPGAPIOCtx_t** gpio_ptr, LT24Ctx_t** lt24_ptr)
 {
     //Initialise the GPIO1 port
     exitOnFail(FPGA_PIO_initialise(LSC_BASE_GPIO_JP1, LSC_CONFIG_GPIO, gpio_ptr));
@@ -62,7 +59,7 @@ void init_image(const unsigned short* image_ptr, LayerLevel_t image_layer, unsig
     image_number++;
 }
 
-void execute(LT24Ctx_t** lt24_ptr, int sleep_us) {
+void execute_display(LT24Ctx_t** lt24_ptr, int sleep_us) {
     memset(framebuffer, 0, sizeof(framebuffer));
 
     for (int layer = LAYER_LEVEL_BACKGROUND; layer < LAYER_LEVEL_MAX; layer++) {
@@ -87,5 +84,5 @@ void execute(LT24Ctx_t** lt24_ptr, int sleep_us) {
 void clear_display(LT24Ctx_t** lt24_ptr) {
     LT24_clearDisplay(*lt24_ptr, LT24_BLACK);
     memset(layered_images, 0, sizeof(layered_images));
-    image_number = 0; // Important to reset the counter
+    image_number = 0; 
 }
