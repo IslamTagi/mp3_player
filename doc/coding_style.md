@@ -13,14 +13,15 @@
 3. [Formatting Conventions](#formatting-conventions)  
 4. [Coding Style](#coding-style)  
 5. [File Header Templates](#file-header-templates)  
-6. [File Pair Example](#file-pair-example)  
+6. [Include Guards](#include-guards)  
+7. [File Pair Example](#file-pair-example)  
 
 ## Arm Settings
 
 Tabs should be converted to spaces of size 4.
 Steps:
 
-- Go to `Window` -> `Preferences` -> `Editors` -> `Text Editors`
+- Go to `Window` -> 'Preferences' -> 'General' -> 'Editors' -> `Text Editors`
 - Select `Insert spaces for tabs`
 - Make sure `Displayed tab width:` is equal to 4
 - Click `Apply and Close`
@@ -131,6 +132,29 @@ The following outlines a template header that can be used. In this example, a mo
  * DD.MM.YYYY | *revision changes*
  *
  */
+```
+
+## Include Guards
+
+Include guards should express the folder name, followed by the file name.
+For example a file in l2_drivers/ called button_manager.h will have a guard like:
+
+```h
+#ifndef L2_DRIVERS__BUTTON_MANAGER_H_
+#define L2_DRIVERS__BUTTON_MANAGER_H_
+
+#endif /*L2_DRIVERS__BUTTON_MANAGER_H_*/
+```
+
+where the structure is:
+
+```h
+// peep the double _ between the folder name and file name
+#ifndef FOLDER_NAME__FILE_NAME_H_
+#define FOLDER_NAME__FILE_NAME_H_
+
+#endif /*FOLDER_LEVEL__FILE_NAME_H_*/
+
 ```
 
 ## File Pair Example
