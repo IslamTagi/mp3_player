@@ -39,32 +39,31 @@ void clear(int id){ //id not used, but needed to match function pointer data typ
 int main(void) {
 
     //Variables
-    FPGAPIOCtx_t* gpio_ptr;   //pointer to the context struct of the gpio driver
-    LT24Ctx_t* lt24_ptr;       //pointer to the context struct of the display driver
-    LT24_startDisplay(&gpio_ptr, &lt24_ptr);         //passing the address of the pointer to the context struct of the gpio driver
+    LT24Control_t display_ctrl;
+    LT24Control_startDisplay(&display_ctrl);
 
     //testing images
     unsigned short karim_rot[240 * 277];
     unsigned short mono_rot[185 * 250];
 
     // image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height)
-    Image_rotate90(karim, karim_rot, 277, 240);
-    Image_rotate90(mono, mono_rot, 250, 185);
+    LayeredImage_rotate90(karim, karim_rot, 277, 240);
+    LayeredImage_rotate90(mono, mono_rot, 250, 185);
 
-    Image_init(mono_rot, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
-    Image_init(trio, LAYER_LEVEL_FRONT, 0, 0, 135, 240);
-    Image_init(islamAndMe, LAYER_LEVEL_MIDDLE, 0, 0, 143, 320);
-    LT24_executeDisplay(&lt24_ptr, 1000000);
+    LT24Control_initialiseImage(mono_rot, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
+    LT24Control_initialiseImage(trio, LAYER_LEVEL_FRONT, 0, 0, 135, 240);
+    LT24Control_initialiseImage(islamAndMe, LAYER_LEVEL_MIDDLE, 0, 0, 143, 320);
+    LT24Control_executeDisplay(&display_ctrl, 1000000);
 
-    LT24_clearAll(&lt24_ptr);
-    Image_init(karim_rot, LAYER_LEVEL_BACKGROUND, 0, 0, 240, 277);
-    LT24_executeDisplay(&lt24_ptr, 1000000);
-    Image_init(islamAndMe, LAYER_LEVEL_MIDDLE, 0, 0, 143, 320);
-    LT24_executeDisplay(&lt24_ptr, 1000000);
-    Image_init(mono_rot, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
-    LT24_executeDisplay(&lt24_ptr, 1000000);
+    LT24Control_clearAll(&display_ctrl);
+    LT24Control_initialiseImage(karim_rot, LAYER_LEVEL_BACKGROUND, 0, 0, 240, 277);
+    LT24Control_executeDisplay(&display_ctrl, 1000000);
+    LT24Control_initialiseImage(islamAndMe, LAYER_LEVEL_MIDDLE, 0, 0, 143, 320);
+    LT24Control_executeDisplay(&display_ctrl, 1000000);
+    LT24Control_initialiseImage(mono_rot, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
+    LT24Control_executeDisplay(&display_ctrl, 1000000);
 
-    LT24_clearAll(&lt24_ptr);
+    LT24Control_clearAll(&display_ctrl);
 
     ResetWDT();
     while (1) {

@@ -37,7 +37,10 @@ void exitOnFail(HpsErr_t status)
     }
 }
 
-void Image_rotate90(const unsigned short* original_image, unsigned short* rotated_image, int width, int height)
+
+//This should be LayeredImage_rotate90(LayeredImage_t* original_image);
+//Where it takes the original image and appends it using the pointer.
+void LayeredImage_rotate90(const unsigned short* original_image, unsigned short* rotated_image, int width, int height)
 {
     for (int y = 0; y < height; y++)
     {
@@ -48,28 +51,32 @@ void Image_rotate90(const unsigned short* original_image, unsigned short* rotate
     }
 }
 
-void LT24_startDisplay(FPGAPIOCtx_t** gpio_ptr, LT24Ctx_t** lt24_ptr)
+void LT24Control_startDisplay(LT24Control_t* lt24_control_ptr)
 {
     //Initialise the GPIO1 port
-    exitOnFail(FPGA_PIO_initialise(LSC_BASE_GPIO_JP1, LSC_CONFIG_GPIO, gpio_ptr));
+    exitOnFail(FPGA_PIO_initialise(LSC_BASE_GPIO_JP1, LSC_CONFIG_GPIO, &lt24_control_ptr->gpio_ctx));
 
     // Check that it succeeded
-    if (*gpio_ptr == NULL)
+    if (lt24_control_ptr->gpio_ctx == NULL)
     {
         printf("ERROR: gpio_ptr is NULL!\n");
         while (1);
     }
 
     //Initialise the LCD Display.
-    exitOnFail(LT24_initialise(&(*gpio_ptr)->gpio, LSC_BASE_LT24HWDATA, lt24_ptr));
+    exitOnFail(LT24_initialise(&lt24_control_ptr->gpio_ctx->gpio, LSC_BASE_LT24HWDATA, &lt24_control_ptr->lt24_ctx));
 
     // Clear screen - BLUE BACKGROUND
-    LT24_clearDisplay(*lt24_ptr, LT24_BLUE);
+    LT24_clearDisplay(&lt24_control_ptr->lt24_ctx, LT24_BLUE);
     usleep(500000);
 }
 
-void Image_init(const unsigned short* image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height) {
-    layered_images[image_number] = (LayeredImage_t){
+//TODO: Pass as a layered image
+
+void LT24Control_initialiseImage(const unsigned short* image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height) 
+{
+    layered_images[image_number] = (LayeredImage_t)
+    {
      .image_ptr = image_ptr,
      .current_layer = image_layer,
      .x = x,
@@ -80,7 +87,7 @@ void Image_init(const unsigned short* image_ptr, LayerLevel_t image_layer, unsig
  image_number++;
 }
 
-void LT24_executeDisplay(LT24Ctx_t** lt24_ptr, int sleep_us)
+void LT24Control_executeDisplay(LT24Control_t* lt24_control_ptr, int sleep_us)
 {
     memset(framebuffer, 0, sizeof(framebuffer));
     for (int layer_level = LAYER_LEVEL_BACKGROUND; layer_level < LAYER_LEVEL_MAX; layer_level++)
@@ -105,12 +112,13 @@ void LT24_executeDisplay(LT24Ctx_t** lt24_ptr, int sleep_us)
         }
     }
 
-LT24_copyFrameBuffer(*lt24_ptr, framebuffer, 0, 0, WIDTH, HEIGHT);
+LT24_copyFrameBuffer(lt24_control_ptr->lt24_ctx, framebuffer, 0, 0, WIDTH, HEIGHT);
 usleep(sleep_us);
 }
 
-void LT24_clearAll(LT24Ctx_t** lt24_ptr) {
-    LT24_clearDisplay(*lt24_ptr, LT24_BLACK);
+void LT24Control_clearAll(LT24Control_t* lt24_control_ptr) 
+{
+    LT24_clearDisplay(lt24_control_ptr->lt24_ctx, LT24_BLACK);
     memset(layered_images, 0, sizeof(layered_images));
     image_number = 0;
 }
