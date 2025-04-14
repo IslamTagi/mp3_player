@@ -14,9 +14,21 @@
 #include "l4_tasks/led_task.h"
 #include "l5_application/task_list.h"
 
-//Main Function
-int main(void) {
+#include "l2_drivers/sine_generator.h"
 
+
+//Debugging Function (brought from labs 2.2 and 3.1 - ELEC5620)
+void exitOnFail(HpsErr_t status){
+    if (ERR_IS_ERROR(status)) {
+    	exit((int)status);
+    }
+}
+
+
+
+//Main Function
+int main(void)
+{
     PrivateTimerControl_t timer_control =
     {
         .parameters.timer_enable = 0b1,
@@ -35,7 +47,8 @@ int main(void) {
 
     /* Main Run Loop */
 
-    while(1) {
+    while(1)
+    {
         // Read the current time
         Timer_getTime(&private_timer_context_ptr->timer_context, &current_time_value);
         // Check if it is time to run each task
@@ -44,6 +57,7 @@ int main(void) {
         
         // Make sure we clear the private timer interrupt flag if it is set
         Timer_checkOverflow(&private_timer_context_ptr->timer_context, true);
+
         // Finally, reset the watchdog timer.
         ResetWDT();
     }
