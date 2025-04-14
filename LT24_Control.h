@@ -10,7 +10,7 @@
  *
  * Date       | Changes
  * -----------+----------------------------------------
- * 13.04.2001 | Adjusted function names to follow wiki
+ * 13.04.2025 | Adjusted function names to follow wiki
  *
  */
 
