@@ -40,15 +40,23 @@ void exitOnFail(HpsErr_t status)
 
 //This should be LayeredImage_rotate90(LayeredImage_t* original_image);
 //Where it takes the original image and appends it using the pointer.
-void LayeredImage_rotate90(const unsigned short* original_image, unsigned short* rotated_image, int width, int height)
+void LayeredImage_rotate90(LayeredImage_t* original_image)
 {
-    for (int y = 0; y < height; y++)
+    //variables for rotated image, width and height
+    unsigned int rotated_width = original_image->height;
+    unsigned int rotated_height = original_image->width;
+    unsigned short* rotated_image = malloc(sizeof(unsigned short) * rotated_width * rotated_height);
+
+    for (int y = 0; y < original_image->height; y++)
     {
-        for (int x = 0; x < width; x++)
+        for (int x = 0; x < original_image->width; x++)
         {
-            rotated_image[x * height + (height - y - 1)] = original_image[y * width + x];
+            rotated_image[x * original_image->height + (original_image->height - y - 1)] = original_image->image_ptr[y * original_image->width + x];
         }
     }
+    original_image->image_ptr = rotated_image;
+    original_image->width = rotated_width;
+    original_image->height = rotated_height;
 }
 
 void LT24Control_startDisplay(LT24Control_t* lt24_control_ptr)

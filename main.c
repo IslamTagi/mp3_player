@@ -42,26 +42,26 @@ int main(void) {
     LT24Control_t display_ctrl;
     LT24Control_startDisplay(&display_ctrl);
 
-    //testing images
-    unsigned short karim_rot[240 * 277];
-    unsigned short mono_rot[185 * 250];
 
-    // image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height)
-    LayeredImage_rotate90(karim, karim_rot, 277, 240);
-    LayeredImage_rotate90(mono, mono_rot, 250, 185);
 
-    LT24Control_initialiseImage(mono_rot, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
+    LT24Control_initialiseImage(mono, LAYER_LEVEL_BACKGROUND, 0, 320-250, 250, 185);
+    LayeredImage_rotate90(&layered_images[image_number - 1]);
+
     LT24Control_initialiseImage(trio, LAYER_LEVEL_FRONT, 0, 0, 135, 240);
     LT24Control_initialiseImage(islamAndMe, LAYER_LEVEL_MIDDLE, 0, 0, 143, 320);
     LT24Control_executeDisplay(&display_ctrl, 1000000);
 
     LT24Control_clearAll(&display_ctrl);
-    LT24Control_initialiseImage(karim_rot, LAYER_LEVEL_BACKGROUND, 0, 0, 240, 277);
+    LT24Control_initialiseImage(karim, LAYER_LEVEL_BACKGROUND, 0, 0, 277, 240);
+    LayeredImage_rotate90(&layered_images[image_number - 1]);
     LT24Control_executeDisplay(&display_ctrl, 1000000);
     LT24Control_initialiseImage(islamAndMe, LAYER_LEVEL_MIDDLE, 0, 0, 143, 320);
     LT24Control_executeDisplay(&display_ctrl, 1000000);
-    LT24Control_initialiseImage(mono_rot, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
+
+    LT24Control_initialiseImage(mono, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
+    LayeredImage_rotate90(&layered_images[image_number - 1]);
     LT24Control_executeDisplay(&display_ctrl, 1000000);
+
 
     LT24Control_clearAll(&display_ctrl);
 

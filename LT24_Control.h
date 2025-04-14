@@ -57,7 +57,7 @@ extern unsigned int image_number;
 
 // Function prototypes
 void exitOnFail(HpsErr_t status);
-void LayeredImage_rotate90(const unsigned short* original_image, unsigned short* rotated_image, int width, int height);
+void LayeredImage_rotate90(LayeredImage_t* original_image);
 void LT24Control_startDisplay(LT24Control_t* Control_ptr);
 void LT24Control_initialiseImage(const unsigned short* image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 void LT24Control_executeDisplay(LT24Control_t* Control_ptr, int sleep_us);
