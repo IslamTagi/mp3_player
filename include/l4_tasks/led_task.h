@@ -14,8 +14,8 @@
  *
 */
 
-#ifndef l4_TASKS__LED_TASK_H_
-#define l4_TASKS__LED_TASK_H_
+#ifndef L4_TASKS__LED_TASK_H_
+#define L4_TASKS__LED_TASK_H_
 
 #include "Util/bit_helpers.h"
 
@@ -39,4 +39,4 @@ void LEDTask_stop(void* task_context_ptr, void* data_context_ptr);
 void LEDTask_cleanup(void* task_context_ptr, void* data_context_ptr);
 void LEDTask_setDirection(LEDTask_t* led_task_ptr, LEDShift_t shift_direction);
 
-#endif /*l4_TASKS__LED_TASK_H_*/
+#endif /*L4_TASKS__LED_TASK_H_*/

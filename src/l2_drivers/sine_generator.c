@@ -17,7 +17,7 @@
  *
  */
 
-#include "sine_generator.h"
+#include "l2_drivers/sine_generator.h"
 
 
 //Initialise Sine Generator

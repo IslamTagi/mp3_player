@@ -22,11 +22,18 @@
 
 #include "DE1SoC_Addresses/DE1SoC_Addresses.h"
 #include "l4_tasks/led_task.h"
+#include "l4_tasks/audio_task.h"
 
 // breaking coding conventions to match xmacro requirements
 static LEDTask_t ApplicationContext_LED =
 {
     .base_address_ptr = (uint32_t*)LSC_BASE_RED_LEDS,
+
+};
+
+static AudioTask_t ApplicationContext_Audio =
+{
+    .base_address_ptr = (uint32_t*)LSC_BASE_AUDIOCODEC,
 
 };
 

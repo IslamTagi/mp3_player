@@ -1,5 +1,5 @@
-#ifndef L1_HAL__SINE_GENERATOR_H_
-#define L1_HAL__SINE_GENERATOR_H_
+#ifndef L2_DRIVERS__SINE_GENERATOR_H_
+#define L2_DRIVERS__SINE_GENERATOR_H_
 
 #include "Util/macros.h"
 #include <math.h>
@@ -95,4 +95,4 @@ HpsErr_t SineGenerator_isFifoSpaceAvailable(SineGenerator_t* generator_ptr, _Boo
 //  Calculates total amplitudes across all signals for to allow scaling volume
 HpsErr_t SineGenerator_calculateTotalAmplitude(SineGenerator_t* generator_ptr);
 
-#endif /*L1_HAL__SINE_GENERATOR_H_*/
+#endif /*L2_DRIVERS__SINE_GENERATOR_H_*/
