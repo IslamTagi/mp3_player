@@ -14,8 +14,8 @@
  *
  */
 
-#ifndef LT24_CONTROL_H
-#define LT24_CONTROL_H
+#ifndef L2_DRIVERS__LT24_CONTROL_H_
+#define L2_DRIVERS__LT24_CONTROL_H_
 
 #include "DE1SoC_LT24/DE1SoC_LT24.h"
 #include "FPGA_PIO/FPGA_PIO.h"
@@ -56,12 +56,11 @@ extern LayeredImage_t layered_images[LAYER_LEVEL_MAX];
 extern unsigned int image_number;
 
 // Function prototypes
-void exitOnFail(HpsErr_t status);
 void LayeredImage_rotate90(LayeredImage_t* original_image);
 void LT24Control_startDisplay(LT24Control_t* control_ptr);
 void LT24Control_initialiseImage(const unsigned short* image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 void LT24Control_executeDisplay(LT24Control_t* control_ptr, int sleep_us);
 void LT24Control_clearAll(LT24Control_t* control_ptr);
 
-#endif // LT24_CONTROL_H
+#endif /*L2_DRIVERS__LT24_CONTROL_H_*/
  

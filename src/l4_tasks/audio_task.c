@@ -21,7 +21,7 @@
 
 float harmonics[][2] = 
 {
-    {400.0, 10}
+    {1800.0, 10}
 };
 
 TransportControl_t PLAY_LEFT = 

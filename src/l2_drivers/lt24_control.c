@@ -14,7 +14,7 @@
  *
  */
 
-#include "LT24_Control.h"
+#include "l2_drivers/lt24_control.h"
 
 #include "Util/watchdog.h"
 #include "Util/delay.h"
@@ -28,15 +28,6 @@
 unsigned short framebuffer[WIDTH * HEIGHT];
 LayeredImage_t layered_images[LAYER_LEVEL_MAX];
 unsigned int image_number = 0;
-
-void exitOnFail(HpsErr_t status)
-{
-    if (ERR_IS_ERROR(status))
-    {
-        exit((int)status);
-    }
-}
-
 
 //This should be LayeredImage_rotate90(LayeredImage_t* original_image);
 //Where it takes the original image and appends it using the pointer.
@@ -62,7 +53,7 @@ void LayeredImage_rotate90(LayeredImage_t* original_image)
 void LT24Control_startDisplay(LT24Control_t* lt24_control_ptr)
 {
     //Initialise the GPIO1 port
-    exitOnFail(FPGA_PIO_initialise(LSC_BASE_GPIO_JP1, LSC_CONFIG_GPIO, &lt24_control_ptr->gpio_ctx));
+    FPGA_PIO_initialise(LSC_BASE_GPIO_JP1, LSC_CONFIG_GPIO, &lt24_control_ptr->gpio_ctx);
 
     // Check that it succeeded
     if (lt24_control_ptr->gpio_ctx == NULL)
@@ -72,10 +63,10 @@ void LT24Control_startDisplay(LT24Control_t* lt24_control_ptr)
     }
 
     //Initialise the LCD Display.
-    exitOnFail(LT24_initialise(&lt24_control_ptr->gpio_ctx->gpio, LSC_BASE_LT24HWDATA, &lt24_control_ptr->lt24_ctx));
+    LT24_initialise(&lt24_control_ptr->gpio_ctx->gpio, LSC_BASE_LT24HWDATA, &lt24_control_ptr->lt24_ctx);
 
     // Clear screen - BLUE BACKGROUND
-    LT24_clearDisplay(&lt24_control_ptr->lt24_ctx, LT24_BLUE);
+    LT24_clearDisplay(lt24_control_ptr->lt24_ctx, LT24_BLUE);
     usleep(500000);
 }
 
