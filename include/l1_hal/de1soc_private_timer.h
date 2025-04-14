@@ -13,10 +13,10 @@
  * -----------+----------------------------------
  * 31.03.2025 | Creation of driver
  *
- */
+*/
 
-#ifndef DE1SOC_PRIVATE_TIMER_H_
-#define DE1SOC_PRIVATE_TIMER_H_
+#ifndef L1_HAL__DE1SOC_PRIVATE_TIMER_H_
+#define L1_HAL__DE1SOC_PRIVATE_TIMER_H_
 
 #include <stdint.h>
 #include <stdbool.h>
@@ -83,4 +83,4 @@ HpsErr_t PrivateTimerContext_configure(PrivateTimerContext_t* private_timer_cont
 HpsErr_t PrivateTimerContext_checkOverflow(PrivateTimerContext_t* private_timer_context_ptr, bool auto_clear);
 
 
-#endif /*DE1SOC_PRIVATE_TIMER_H_*/
+#endif /*L1_HAL__DE1SOC_PRIVATE_TIMER_H_*/
