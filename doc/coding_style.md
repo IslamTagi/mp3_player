@@ -21,7 +21,7 @@
 Tabs should be converted to spaces of size 4.
 Steps:
 
-- Go to `Window` -> `Preferences` -> `Editors` -> `Text Editors`
+- Go to `Window` -> 'Preferences' -> 'General' -> 'Editors' -> `Text Editors`
 - Select `Insert spaces for tabs`
 - Make sure `Displayed tab width:` is equal to 4
 - Click `Apply and Close`
