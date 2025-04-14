@@ -17,11 +17,11 @@
  *
  */
 
-#include "SineGenerator.h"
+#include "sine_generator.h"
 
 
 //Initialise Sine Generator
-HpsErr_t SineGenerator_initialise( void* base, SineGenerator_t** context_dptr, unsigned int total_number_of_frequencies) {
+HpsErr_t SineGenerator_initialise(SineGenerator_t** context_dptr, void* base, unsigned int total_number_of_frequencies) {
 
 	if (context_dptr == NULL) return ERR_NULLPTR;
 	*context_dptr = calloc(1, sizeof(SineGenerator_t));

@@ -1,5 +1,5 @@
-#ifndef SineGenerator_t_H_
-#define SineGenerator_t_H_
+#ifndef L1_HAL__SINE_GENERATOR_H_
+#define L1_HAL__SINE_GENERATOR_H_
 
 #include "Util/macros.h"
 #include <math.h>
@@ -62,7 +62,7 @@ typedef struct {
 } SineGenerator_t;
 
 //Initialise Sine Generator
-HpsErr_t SineGenerator_initialise( void* base, SineGenerator_t** context_dptr, unsigned int total_number_of_frequencies);
+HpsErr_t SineGenerator_initialise(SineGenerator_t** context_dptr, void* base, unsigned int total_number_of_frequencies);
 
 //Check if driver initialised
 HpsErr_t SineGenerator_isInitialised( SineGenerator_t* ctx );
@@ -95,4 +95,4 @@ HpsErr_t SineGenerator_isFifoSpaceAvailable(SineGenerator_t* generator_ptr, _Boo
 //  Calculates total amplitudes across all signals for to allow scaling volume
 HpsErr_t SineGenerator_calculateTotalAmplitude(SineGenerator_t* generator_ptr);
 
-#endif
+#endif /*L1_HAL__SINE_GENERATOR_H_*/

@@ -8,16 +8,13 @@
 
 #include "Util/watchdog.h"
 #include <stdlib.h>
-#include "SineGenerator/SineGenerator.h"
+#include "sine_generator.h"
 
 #define TOTAL_NUMBER_OF_HARMONICS	2
 
 float harmonics[][2] = {
-		// {1200.0f, 1},
 		{1800.0, 1},
 		{2400.0, 1},
-        
-		//{880.0, 0.33}
 };
 
 TransportControl_t PLAY_LEFT = {
@@ -55,7 +52,7 @@ void exitOnFail(HpsErr_t status){
 int main(void) {
 	SineGenerator_t*  sine_generator_ptr;
 
-    exitOnFail(SineGenerator_initialise(LSC_BASE_AUDIOCODEC, &sine_generator_ptr, sizeof(harmonics)/sizeof(harmonics[0])));
+    exitOnFail(SineGenerator_initialise(&sine_generator_ptr, LSC_BASE_AUDIOCODEC, sizeof(harmonics)/sizeof(harmonics[0])));
 
     HpsErr_t status;
     status = SineGenerator_createNotes(sine_generator_ptr, harmonics);
