@@ -20,7 +20,7 @@
 #include "Util/bit_helpers.h"
 #include "l1_hal/de1soc_buttons.h"
 
-/* De1SoC Push Button*/
+/* De1SoC Push Button Start */
 
 void _PushButton_initialise(PushButton_t* push_button_ptr, volatile uint32_t* base_address_ptr)
 {
@@ -75,7 +75,7 @@ void _PushButton_setState(PushButton_t* push_button_ptr, ButtonState_t new_state
     push_button_ptr->state = new_state;
 }
 
-/* De1SoC Push Button*/
+/* De1SoC Push Button End */
 
 /* Context Functions */
 static void _PushButtonContext_cleanup(PushButtonContext_t* push_button_context_ptr) 
@@ -145,7 +145,6 @@ HpsErr_t _PushButtonContext_setLastPressed(PushButtonContext_t* push_button_cont
     
     return error_state;
 }
-
 
 HpsErr_t PushButtonContext_initialise(PushButtonContext_t** push_button_context_dptr,
                                     void* base_address, uint32_t button_select)

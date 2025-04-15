@@ -34,6 +34,10 @@ typedef struct
     {
         uint32_t current;
     } time;
+    struct
+    {
+        LEDShift_t* direction;
+    } led;
 
     ButtonState_t button_state;
     
