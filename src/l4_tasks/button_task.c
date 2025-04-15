@@ -44,10 +44,8 @@ void ButtonTask_start(void* task_context_ptr, void* data_context_ptr)
     ButtonContext_setFunctionContext(&button_task_ptr->push_button_context_ptr->button_context,
                                     button_task_ptr);
 
-    ButtonContext_setOnPressParam(&button_task_ptr->push_button_context_ptr->button_context,
-                                data_model_ptr);
-    
-    ButtonContext_setOnPress(&button_task_ptr->push_button_context_ptr->button_context, 
+    ButtonContext_setOnHold(&button_task_ptr->push_button_context_ptr->button_context,
+                            data_model_ptr,
                             (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection);
 }
 

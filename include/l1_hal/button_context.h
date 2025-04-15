@@ -53,7 +53,7 @@ typedef struct
     void* function_context;
     void* on_press_param_ptr;
     void* on_hold_param_ptr;
-    void* on_releas_param_ptr;
+    void* on_release_param_ptr;
     ButtonGenericFunction_t on_press_funcptr;
     ButtonGenericFunction_t on_hold_funcptr;
     ButtonGenericFunction_t on_release_funcptr;
@@ -112,6 +112,12 @@ static inline HpsErr_t ButtonContext_getState(ButtonContext_t* button, uint32_t 
                 if(true == currently_pressed && time_elapsed >= HOLD_TIME)
                 {
                     new_state = BUTTON_STATE_HELD;
+                    if(NULL != button->on_hold_funcptr &&
+                        NULL != button->function_context &&
+                        NULL != button->on_hold_param_ptr)
+                    {
+                        button->on_hold_funcptr(button->function_context, button->on_hold_param_ptr);
+                    }
                 }
                 else if (false == currently_pressed)
                 {
@@ -155,6 +161,16 @@ static inline HpsErr_t ButtonContext_getState(ButtonContext_t* button, uint32_t 
                 button->on_press_funcptr(button->function_context, button->on_press_param_ptr);
             }
         }
+        
+        if(BUTTON_STATE_JUST_RELEASED == new_state)
+        {
+            if(NULL != button->on_release_funcptr &&
+                NULL != button->function_context &&
+                NULL != button->on_release_param_ptr)
+            {
+                button->on_release_funcptr(button->function_context, button->on_release_param_ptr);
+            }
+        }
     
         button->set_state_funcptr(button->context, new_state);
         *state = new_state;
@@ -182,27 +198,9 @@ static inline HpsErr_t ButtonContext_setFunctionContext(ButtonContext_t* button,
     return error_state;
 }
 
-static inline HpsErr_t ButtonContext_setOnPressParam(ButtonContext_t* button, void* on_press_param_ptr)
-{
-    HpsErr_t error_state = ERR_SUCCESS;
-    bool success = true;
-
-    if(NULL == button)
-    {
-        error_state = ERR_NULLPTR;
-        success = false;
-    }
-
-    if( true == success)
-    {
-        button->on_press_param_ptr = on_press_param_ptr;
-    }
-
-    return error_state;
-}
-
 // on press functions on the transition into BUTTON_STATE_JUST_PRESSED
-static inline HpsErr_t ButtonContext_setOnPress(ButtonContext_t* button, ButtonGenericFunction_t generic_funcptr)
+static inline HpsErr_t ButtonContext_setOnPress(ButtonContext_t* button,
+                        void* on_press_param_ptr, ButtonGenericFunction_t generic_funcptr)
 {
     HpsErr_t error_state = ERR_SUCCESS;
     bool success = true;
@@ -215,6 +213,7 @@ static inline HpsErr_t ButtonContext_setOnPress(ButtonContext_t* button, ButtonG
 
     if(true == success)
     {
+        button->on_press_param_ptr = on_press_param_ptr;
         button->on_press_funcptr = generic_funcptr;
     }
 
@@ -222,7 +221,8 @@ static inline HpsErr_t ButtonContext_setOnPress(ButtonContext_t* button, ButtonG
 }
 
 // on press functions on the transition into BUTTON_STATE_JUST_RELEASED
-static inline HpsErr_t ButtonContext_setOnRelease(ButtonContext_t* button, ButtonGenericFunction_t generic_funcptr)
+static inline HpsErr_t ButtonContext_setOnRelease(ButtonContext_t* button,
+                        void* on_release_param_ptr, ButtonGenericFunction_t generic_funcptr)
 {
     HpsErr_t error_state = ERR_SUCCESS;
     bool success = true;
@@ -235,6 +235,7 @@ static inline HpsErr_t ButtonContext_setOnRelease(ButtonContext_t* button, Butto
 
     if(true == success)
     {
+        button->on_release_param_ptr = on_release_param_ptr;
         button->on_release_funcptr = generic_funcptr;
     }
 
@@ -242,7 +243,8 @@ static inline HpsErr_t ButtonContext_setOnRelease(ButtonContext_t* button, Butto
 }
 
 // on press functions on the transition into BUTTON_STATE_HELD
-static inline HpsErr_t ButtonContext_setOnHold(ButtonContext_t* button, ButtonGenericFunction_t generic_funcptr)
+static inline HpsErr_t ButtonContext_setOnHold(ButtonContext_t* button,
+                        void* on_hold_param_ptr, ButtonGenericFunction_t generic_funcptr)
 {
     HpsErr_t error_state = ERR_SUCCESS;
     bool success = true;
@@ -255,6 +257,7 @@ static inline HpsErr_t ButtonContext_setOnHold(ButtonContext_t* button, ButtonGe
 
     if(true == success)
     {
+        button->on_hold_param_ptr =on_hold_param_ptr;
         button->on_hold_funcptr = generic_funcptr;
     }
 
