@@ -21,10 +21,11 @@
 #include "Util/error.h"
 #include "l1_hal/de1soc_buttons.h"
 
+
 typedef struct
 {
-    volatile uint32_t* base_address_ptr;
-    PushButton_t* push_button_ptr;
+    uint32_t* base_address_ptr;
+    PushButtonContext_t* push_button_context_ptr;
     
 } ButtonTask_t;
 

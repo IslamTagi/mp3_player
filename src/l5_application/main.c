@@ -51,7 +51,6 @@ int main(void)
 
     LT24Control_clearAll(&display_ctrl);
     */
-    DataModel_t* data_model_ptr = &data_model;
 
     PrivateTimerControl_t timer_control =
     {
@@ -72,7 +71,7 @@ int main(void)
     while(1)
     {
         Timer_getTime(&private_timer_context_ptr->timer_context, &current_time_value);
-        data_model_ptr->current_time = current_time_value;
+        data_model.time.current = current_time_value;
         
         TaskManager_execute(&task_list, current_time_value);
 

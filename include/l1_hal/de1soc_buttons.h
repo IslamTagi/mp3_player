@@ -21,6 +21,7 @@
 #include <stdbool.h>
 #include "Util/error.h"
 #include "l1_hal/button_context.h"
+#include <Util/driver_ctx.h>
 
 typedef struct
 {
@@ -32,18 +33,16 @@ typedef struct
     ButtonState_t state;
 } PushButton_t;
 
-// typedef struct
-// {
-//     DrvCtx_t header;
-//     volatile uint32_t* base_address;
-//     ButtonContext_t button_context;
-//     PushButton_t push_button;
-// } PushButtonContext_t;
+typedef struct
+{
+    DrvCtx_t header;
+    volatile uint32_t* base_address;
+    ButtonContext_t button_context;
+    PushButton_t push_button;
+} PushButtonContext_t;
 
-// TODO (IT): Remove
-void _PushButton_initialise(PushButton_t* push_button_ptr, volatile uint32_t* base_address_ptr);
-bool _PushButton_configure(PushButton_t* push_button_ptr, uint32_t button_select);
-ButtonState_t ButtonContext_getState(PushButton_t* push_button_ptr, uint32_t current_time);
+HpsErr_t PushButtonContext_initialise(PushButtonContext_t** push_button_context_dptr,
+                                        void* base_address, uint32_t button_select);
 
 
 #endif /*L1_HAL__DE1SOC_BUTTONS_H_*/

@@ -22,20 +22,22 @@
 void ButtonTask_start(void* task_context_ptr, void* data_context_ptr)
 {
     ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
-    PushButton_t* push_button_ptr = button_task_ptr->push_button_ptr;
-    _PushButton_initialise(push_button_ptr, button_task_ptr->base_address_ptr);
-    _PushButton_configure(push_button_ptr, 2);
+
+    PushButton_t* push_button_ptr = &button_task_ptr->push_button_context_ptr->push_button;
+    PushButtonContext_initialise(&button_task_ptr->push_button_context_ptr, button_task_ptr->base_address_ptr, 2);
 }
 
 void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)
 {
     ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
+    ButtonState_t button_state;
+    ButtonContext_getState(&button_task_ptr->push_button_context_ptr->button_context,
+                            data_model_ptr->time.current,
+                            &button_state);
     
-    PushButton_t* push_button_ptr = button_task_ptr->push_button_ptr;
-    // volatile uint32_t current_time = data_model_ptr->time.current;
-    volatile uint32_t current_time = data_model_ptr->current_time;
-    data_model_ptr->button_state = ButtonContext_getState(push_button_ptr, current_time);
+    data_model_ptr->button_state = button_state;
 }
 
 void ButtonTask_stop(void* task_context_ptr, void* data_context_ptr)

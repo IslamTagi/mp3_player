@@ -21,20 +21,133 @@
 #include <stdbool.h>
 #include "Util/error.h"
 
+#define HOLD_TIME 100000000u //TODO (IT): Modify 
+
 typedef enum
 {
-	BUTTON_STATE_UNDEFINED = -1,
-	BUTTON_STATE_RELEASED,
-	BUTTON_STATE_JUST_RELEASED,
-	BUTTON_STATE_JUST_PRESSED,
-	BUTTON_STATE_PRESSED,
-	BUTTON_STATE_HELD,
+    BUTTON_STATE_UNDEFINED = -1,
+    BUTTON_STATE_RELEASED,
+    BUTTON_STATE_JUST_RELEASED,
+    BUTTON_STATE_JUST_PRESSED,
+    BUTTON_STATE_PRESSED,
+    BUTTON_STATE_HELD,
 } ButtonState_t;
+
+
+typedef HpsErr_t (*ButtonIsPressedFunction_t)(void* context, bool* is_pressed_ptr);
+typedef HpsErr_t (*ButtonGetStateFunction_t)(void* context, ButtonState_t* button_state_ptr);
+typedef HpsErr_t (*ButtonSetStateFunction_t)(void* context, ButtonState_t button_state);
+typedef HpsErr_t (*ButtonGetLastPressedFunction_t)(void* context, uint32_t* last_pressed_ptr);
+typedef HpsErr_t (*ButtonSetLastPressedFunction_t)(void* context, uint32_t last_pressed);
 
 typedef struct
 {
-	// TODO (IT): Generalised button interface
+    void* context;
+    ButtonIsPressedFunction_t is_pressed_funcptr;
+    ButtonGetStateFunction_t get_state_funcptr;
+    ButtonSetStateFunction_t set_state_funcptr;
+    ButtonGetLastPressedFunction_t get_last_pressed_funcptr;
+    ButtonSetLastPressedFunction_t set_last_pressed_funcptr;
+    
 } ButtonContext_t;
+
+static inline HpsErr_t ButtonContext_getState(ButtonContext_t* button, uint32_t current_time, ButtonState_t* state)
+{
+    HpsErr_t error_state = ERR_SUCCESS;
+    bool success = true;
+
+    if(NULL == button)
+    {
+        error_state = ERR_NULLPTR;
+        success = false;
+    }
+
+    if( true == success && 
+        (NULL == button->is_pressed_funcptr 	 ||
+        NULL == button->get_state_funcptr 		 ||
+        NULL == button->set_state_funcptr 		 ||
+        NULL == button->get_last_pressed_funcptr ||
+        NULL == button->set_last_pressed_funcptr))
+    {
+        error_state = ERR_NOSUPPORT;
+        success = false;
+    }
+
+    if(true == success)
+    {
+
+        ButtonState_t new_state;
+        button->get_state_funcptr(button->context, &new_state);
+        ButtonState_t previous_state = new_state;
+    
+        bool currently_pressed;
+        button->is_pressed_funcptr(button->context, &currently_pressed);
+        
+        uint32_t last_time;
+        button->get_last_pressed_funcptr(button->context, &last_time);
+        uint32_t time_elapsed = last_time - current_time;
+    
+        switch (previous_state)
+        {
+            case BUTTON_STATE_JUST_PRESSED:
+                if(true == currently_pressed)
+                {
+                    new_state = BUTTON_STATE_PRESSED;
+                }
+                else
+                {
+                    new_state = BUTTON_STATE_JUST_RELEASED;
+                }
+                break;
+            case BUTTON_STATE_PRESSED:
+                if(true == currently_pressed && time_elapsed >= HOLD_TIME)
+                {
+                    new_state = BUTTON_STATE_HELD;
+                }
+                else if (false == currently_pressed)
+                {
+                    new_state = BUTTON_STATE_JUST_RELEASED;
+                }
+                break;
+            case BUTTON_STATE_HELD:
+                if(false == currently_pressed)
+                {
+                    new_state = BUTTON_STATE_JUST_RELEASED;
+                }
+                break;
+            case BUTTON_STATE_JUST_RELEASED:
+                if(true == currently_pressed)
+                {
+                    new_state = BUTTON_STATE_JUST_PRESSED;
+                }
+                else
+                {
+                    new_state = BUTTON_STATE_RELEASED;
+                }
+                break;
+            case BUTTON_STATE_RELEASED:
+                if(true == currently_pressed)
+                {
+                    new_state = BUTTON_STATE_JUST_PRESSED;
+                }
+                break;
+            default:
+                new_state = BUTTON_STATE_UNDEFINED;
+                break;
+        }
+    
+        if(BUTTON_STATE_JUST_PRESSED == new_state)
+        {
+            button->set_last_pressed_funcptr(button->context, current_time);
+        }
+    
+        button->set_state_funcptr(button->context, new_state);
+        *state = new_state;
+    }
+
+    return error_state;
+}
+
 
 
 #endif /*L1_HAL__BUTTON_CONTEXT_H_*/

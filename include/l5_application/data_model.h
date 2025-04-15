@@ -30,12 +30,10 @@
 // breaking coding conventions to match xmacro requirements
 typedef struct
 {
-    // struct
-    // {
-    //     uint32_t current;
-    // } time;
-
-    uint32_t current_time;
+    struct
+    {
+        uint32_t current;
+    } time;
 
     ButtonState_t button_state;
     
