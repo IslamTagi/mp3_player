@@ -20,6 +20,8 @@
 #include "Util/bit_helpers.h"
 #include "l1_hal/de1soc_buttons.h"
 
+/* De1SoC Push Button*/
+
 void _PushButton_initialise(PushButton_t* push_button_ptr, volatile uint32_t* base_address_ptr)
 {
     push_button_ptr->base_address_ptr = base_address_ptr;
@@ -39,6 +41,13 @@ bool _PushButton_configure(PushButton_t* push_button_ptr, uint32_t button_select
         success = false;
     }
     return success;
+}
+
+void _PushButton_cleanup(PushButton_t* push_button_ptr)
+{
+    push_button_ptr->state = BUTTON_STATE_UNDEFINED;
+    push_button_ptr->last_pressed = 0;
+    push_button_ptr->shift = 0;
 }
 
 bool _PushButton_getIsPressed(PushButton_t push_button)
@@ -66,10 +75,15 @@ void _PushButton_setState(PushButton_t* push_button_ptr, ButtonState_t new_state
     push_button_ptr->state = new_state;
 }
 
+/* De1SoC Push Button*/
+
 /* Context Functions */
 static void _PushButtonContext_cleanup(PushButtonContext_t* push_button_context_ptr) 
 {
-    // TODO (IT): Implement
+    if(NULL != push_button_context_ptr->base_address)
+    {
+        _PushButton_cleanup(&push_button_context_ptr->push_button);
+    }
 }
 
 HpsErr_t _PushButtonContext_getIsPressed(PushButtonContext_t* push_button_context_ptr, bool* is_pressed_ptr)
@@ -178,7 +192,5 @@ HpsErr_t PushButtonContext_initialise(PushButtonContext_t** push_button_context_
 
     return error_state;
 }
-
-
 
 /* End of Context */

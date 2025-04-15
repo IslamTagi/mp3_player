@@ -33,7 +33,6 @@ typedef enum
     BUTTON_STATE_HELD,
 } ButtonState_t;
 
-
 typedef HpsErr_t (*ButtonIsPressedFunction_t)(void* context, bool* is_pressed_ptr);
 typedef HpsErr_t (*ButtonGetStateFunction_t)(void* context, ButtonState_t* button_state_ptr);
 typedef HpsErr_t (*ButtonSetStateFunction_t)(void* context, ButtonState_t button_state);

@@ -66,7 +66,6 @@ int main(void)
     // initialise tasks
     TaskManager_initialise(&task_list);
 
-
     /* Main Run Loop */
     while(1)
     {

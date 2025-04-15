@@ -35,7 +35,7 @@ void _PrivateTimer_configure(PrivateTimer_t* private_timer_ptr, PrivateTimerCont
     private_timer_ptr->control = timer_control;
 }
 
-void _PrivateTimer_cleanUp(PrivateTimer_t* private_timer_ptr)
+void _PrivateTimer_cleanup(PrivateTimer_t* private_timer_ptr)
 {
     if (*private_timer_ptr->interrupt_ptr & 0x1) {
         // if the timer interrupt flag is set, clear the flag
@@ -89,7 +89,7 @@ static void _PrivateTimerContext_cleanup(PrivateTimerContext_t* private_timer_co
 {
     if(NULL != private_timer_context_ptr->base_address)
     {
-        _PrivateTimer_cleanUp(&private_timer_context_ptr->private_timer);
+        _PrivateTimer_cleanup(&private_timer_context_ptr->private_timer);
     }
 }
 
