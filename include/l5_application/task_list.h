@@ -21,8 +21,8 @@
 #include "l5_application/application_context.h"
 
 #define TASK_LIST(X) \
-    X(LED, 100000000) \
     X(Button, 1000) \
+    X(LED, 1000) \
     // X(Audio, 1000) \
 
 #define GENERATE_TASK_ENUM(PascalName, period) TASK_TYPES_##PascalName,

@@ -14,6 +14,7 @@
  *
  * Date       | Changes
  * -----------+----------------------------------
+ * 15.04.2025 | Isolated Data model definition
  * 12.04.2025 | Creation of Data Model
  *
 */
@@ -24,18 +25,20 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
+#include "l5_application/application_context.h"
 
 // breaking coding conventions to match xmacro requirements
 typedef struct
 {
-    struct
-    {
-        uint32_t current;
-    } time;
+    // struct
+    // {
+    //     uint32_t current;
+    // } time;
+
+    uint32_t current_time;
+
+    ButtonState_t button_state;
     
 } DataModel_t;
-
-static DataModel_t data_model;
-
 
 #endif /*L5_APPLICATION__DATA_MODEL_H_*/

@@ -24,6 +24,7 @@
 typedef struct
 {
     volatile uint32_t* base_address_ptr;
+    PushButton_t* push_button_ptr;
     
 } ButtonTask_t;
 

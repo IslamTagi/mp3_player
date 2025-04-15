@@ -10,13 +10,13 @@
  *
  * Date       | Changes
  * -----------+----------------------------------
- * 14.04.2025 | Creation of driver
+ * 15.04.2025 | Creation of driver
  *
 */
 
 #define MAX_BUTTONS 4
 #define PUSH_BUTTON_BASE_LOAD_OFFSET 0x00/sizeof(uint32_t)
-#define HOLD_TIME 1000u //TODO (IT): Modify 
+#define HOLD_TIME 100000000u //TODO (IT): Modify 
 
 #include "Util/bit_helpers.h"
 #include "l1_hal/de1soc_buttons.h"
@@ -33,7 +33,7 @@ bool _PushButton_configure(PushButton_t* push_button_ptr, uint32_t button_select
     if(button_select <= MAX_BUTTONS)
     {
         push_button_ptr->shift = button_select-1; //shift by 0 for button 1
-        push_button_ptr->state = BUTTON_STATE_UNDEFINED;
+        push_button_ptr->state = BUTTON_STATE_RELEASED;
     }
     else
     {
@@ -43,19 +43,40 @@ bool _PushButton_configure(PushButton_t* push_button_ptr, uint32_t button_select
 }
 
 // TODO (IT): make function pointer of ButtonContext_t
-bool _PushButton_getIsPressed(PushButton_t* push_button_ptr)
+bool _PushButton_getIsPressed(PushButton_t push_button)
 {
-    return *push_button_ptr->load_ptr & (0b1 << push_button_ptr->shift); // get button state for current button
+    return *push_button.load_ptr & (0b1 << push_button.shift); // get button state for current button
 }
 
-// TODO (IT): move logic to ButtonContext_t
-bool _PushButton_getState(PushButton_t* push_button_ptr, uint32_t current_time)
+uint32_t _PushButton_getLastPressed(PushButton_t push_button)
 {
-    ButtonState_t new_state = BUTTON_STATE_UNDEFINED; // set if does not match one of conditions
-    static ButtonState_t previous_state = BUTTON_STATE_UNDEFINED;
+    return push_button.last_pressed;
+}
 
-    bool currently_pressed = _PushButton_getIsPressed(push_button_ptr);
-    uint32_t time_elapsed = push_button_ptr->last_pressed - current_time;
+void _PushButton_setLastPressed(PushButton_t* push_button_ptr, uint32_t time_pressed)
+{
+    push_button_ptr->last_pressed = time_pressed;
+}
+
+ButtonState_t _PushButton_getState(PushButton_t push_button)
+{
+    return push_button.state;
+}
+
+void _PushButton_setState(PushButton_t* push_button_ptr, ButtonState_t new_state)
+{
+    push_button_ptr->state = new_state;
+}
+
+
+// TODO (IT): move logic to ButtonContext_t
+ButtonState_t ButtonContext_getState(PushButton_t* push_button_ptr, uint32_t current_time)
+{
+    ButtonState_t new_state = _PushButton_getState(*push_button_ptr); // maintain current state
+    ButtonState_t previous_state = _PushButton_getState(*push_button_ptr);
+
+    bool currently_pressed = _PushButton_getIsPressed(*push_button_ptr);
+    uint32_t time_elapsed = _PushButton_getLastPressed(*push_button_ptr) - current_time;
     
     switch (previous_state)
     {
@@ -74,7 +95,7 @@ bool _PushButton_getState(PushButton_t* push_button_ptr, uint32_t current_time)
             {
                 new_state = BUTTON_STATE_HELD;
             }
-            else
+            else if (false == currently_pressed)
             {
                 new_state = BUTTON_STATE_JUST_RELEASED;
             }
@@ -108,11 +129,10 @@ bool _PushButton_getState(PushButton_t* push_button_ptr, uint32_t current_time)
 
     if(BUTTON_STATE_JUST_PRESSED == new_state)
     {
-        push_button_ptr->last_pressed = current_time;
+        _PushButton_setLastPressed(push_button_ptr, current_time);
     }
 
-    push_button_ptr->state = new_state;
-    previous_state = new_state;
+    _PushButton_setState(push_button_ptr, new_state);
 
     return new_state;
 }

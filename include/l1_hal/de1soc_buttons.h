@@ -10,7 +10,7 @@
  *
  * Date       | Changes
  * -----------+----------------------------------
- * 14.04.2025 | Creation of driver
+ * 15.04.2025 | Creation of driver
  *
 */
 
@@ -19,18 +19,8 @@
 
 #include <stdint.h>
 #include <stdbool.h>
-#include "Util/driver_timer.h"
 #include "Util/error.h"
-
-typedef enum
-{
-	BUTTON_STATE_UNDEFINED = -1,
-	BUTTON_STATE_JUST_PRESSED,
-	BUTTON_STATE_PRESSED,
-	BUTTON_STATE_HELD,
-	BUTTON_STATE_JUST_RELEASED,
-	BUTTON_STATE_RELEASED,
-} ButtonState_t;
+#include "l1_hal/button_context.h"
 
 typedef struct
 {
@@ -42,17 +32,18 @@ typedef struct
     ButtonState_t state;
 } PushButton_t;
 
-typedef struct
-{
-	// TODO (IT): Generalised button interface
-} ButtonContext_t;
+// typedef struct
+// {
+//     DrvCtx_t header;
+//     volatile uint32_t* base_address;
+//     ButtonContext_t button_context;
+//     PushButton_t push_button;
+// } PushButtonContext_t;
 
-typedef struct
-{
-    DrvCtx_t header;
-    volatile uint32_t* base_address;
-    ButtonContext_t button_context;
-    PushButton_t push_button;
-} PushButtonContext_t;
+// TODO (IT): Remove
+void _PushButton_initialise(PushButton_t* push_button_ptr, volatile uint32_t* base_address_ptr);
+bool _PushButton_configure(PushButton_t* push_button_ptr, uint32_t button_select);
+ButtonState_t ButtonContext_getState(PushButton_t* push_button_ptr, uint32_t current_time);
+
 
 #endif /*L1_HAL__DE1SOC_BUTTONS_H_*/

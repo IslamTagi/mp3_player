@@ -50,15 +50,17 @@ void LEDTask_execute(void* task_context_ptr, void* data_context_ptr)
     LEDTask_t* led_task_ptr = (LEDTask_t*)task_context_ptr;
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
 
-    uint8_t shift_amount = _LEDTask_getShift(led_task_ptr->iteration - 1,
-                            led_task_ptr->shift_direction);
-    *led_task_ptr->led_ptr &= ~(1u << shift_amount); // reset previous position
+    // uint8_t shift_amount = _LEDTask_getShift(led_task_ptr->iteration - 1,
+    //                         led_task_ptr->shift_direction);
+    // *led_task_ptr->led_ptr &= ~(1u << shift_amount); // reset previous position
 
-    shift_amount = _LEDTask_getShift(led_task_ptr->iteration,
-                            led_task_ptr->shift_direction);
-    *led_task_ptr->led_ptr |= 1u << shift_amount; // non-interfering method of turning on
+    // shift_amount = _LEDTask_getShift(led_task_ptr->iteration,
+    //                         led_task_ptr->shift_direction);
+    // *led_task_ptr->led_ptr |= 1u << shift_amount; // non-interfering method of turning on
 
-    led_task_ptr->iteration++;
+    // led_task_ptr->iteration++;
+
+    *led_task_ptr->led_ptr = 0b1 << data_model_ptr->button_state;
 }
 
 void LEDTask_stop(void* task_context_ptr, void* data_context_ptr)

@@ -16,6 +16,8 @@
 
 #include "Util/bit_helpers.h"
 #include "l4_tasks/audio_task.h"
+#include "l5_application/data_model.h"
+
 
 #define TOTAL_NUMBER_OF_HARMONICS	2
 

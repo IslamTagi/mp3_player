@@ -13,6 +13,7 @@
 #include "l1_hal/de1soc_private_timer.h"
 #include "l4_tasks/led_task.h"
 #include "l5_application/task_list.h"
+#include "l5_application/data_model_definition.h"
 
 #include "l2_drivers/sine_generator.h"
 
@@ -50,6 +51,7 @@ int main(void)
 
     LT24Control_clearAll(&display_ctrl);
     */
+    DataModel_t* data_model_ptr = &data_model;
 
     PrivateTimerControl_t timer_control =
     {
@@ -65,12 +67,12 @@ int main(void)
     // initialise tasks
     TaskManager_initialise(&task_list);
 
-    LEDTask_setDirection(task_list.task_ptr[TASK_TYPES_LED].task_context_ptr, LED_SHIFT_RIGHT);
 
     /* Main Run Loop */
     while(1)
     {
         Timer_getTime(&private_timer_context_ptr->timer_context, &current_time_value);
+        data_model_ptr->current_time = current_time_value;
         
         TaskManager_execute(&task_list, current_time_value);
 
