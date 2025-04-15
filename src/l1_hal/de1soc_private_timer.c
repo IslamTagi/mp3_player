@@ -13,7 +13,7 @@
  * -----------+----------------------------------
  * 31.03.2025 | Creation of driver
  *
- */
+*/
 
 #include "l1_hal/de1soc_private_timer.h"
 #include "Util/bit_helpers.h"

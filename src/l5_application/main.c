@@ -25,6 +25,7 @@
 //Main Function
 int main(void)
 {
+    /*
     //Variables
     LT24Control_t display_ctrl;
     LT24Control_startDisplay(&display_ctrl);
@@ -47,8 +48,8 @@ int main(void)
     LayeredImage_rotate90(&layered_images[image_number - 1]);
     LT24Control_executeDisplay(&display_ctrl, 1000000);
 
-
     LT24Control_clearAll(&display_ctrl);
+    */
 
     PrivateTimerControl_t timer_control =
     {
@@ -67,19 +68,15 @@ int main(void)
     LEDTask_setDirection(task_list.task_ptr[TASK_TYPES_LED].task_context_ptr, LED_SHIFT_RIGHT);
 
     /* Main Run Loop */
-
     while(1)
     {
-        // Read the current time
         Timer_getTime(&private_timer_context_ptr->timer_context, &current_time_value);
-        // Check if it is time to run each task
-
+        
         TaskManager_execute(&task_list, current_time_value);
 
-        // Make sure we clear the private timer interrupt flag if it is set
+        // reset timer overflow
         Timer_checkOverflow(&private_timer_context_ptr->timer_context, true);
 
-        // Finally, reset the watchdog timer.
         ResetWDT();
     }
 
