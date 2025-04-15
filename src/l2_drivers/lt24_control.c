@@ -70,7 +70,7 @@ void LT24Control_startDisplay(LT24Control_t* lt24_control_ptr)
     usleep(500000);
 }
 
-//TODO: Pass as a layered image
+//TODO (SLR): Pass as a layered image
 
 void LT24Control_initialiseImage(const unsigned short* image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height) 
 {
