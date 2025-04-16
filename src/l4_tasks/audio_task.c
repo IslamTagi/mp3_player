@@ -14,75 +14,55 @@
  *
 */
 
-#include "Util/bit_helpers.h"
 #include "l4_tasks/audio_task.h"
 
-#define TOTAL_NUMBER_OF_HARMONICS	2
-
-float harmonics[][2] = 
-{
-    {400.0, 1}
-};
-
-TransportControl_t PLAY_LEFT = 
-{
-    .play = ON,
-    .right_speaker = OFF,
-    .left_speaker = ON
-};
-
-TransportControl_t PLAY_RIGHT = 
-{
-    .play = ON,
-    .right_speaker = ON,
-    .left_speaker = OFF
-};
-
-TransportControl_t PLAY_STEREO = 
-{
-    .play = ON,
-    .right_speaker = ON,
-    .left_speaker = ON
-};
-
-TransportControl_t TURN_OFF = 
-{
-    .play = OFF,
-    .right_speaker = OFF,
-    .left_speaker = OFF
-};
-
+// Global Variables
 HpsErr_t status;
 _Bool fifo_space_available;
-SineGenerator_t*  sine_generator_ptr;
+unsigned int sampleRate;
+double inc;
+double ampl;
+double phase;
 
-
+//Drivers
 
 void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
 {
-	/*
-    SineGenerator_initialise(&sine_generator_ptr, LSC_BASE_AUDIOCODEC, sizeof(harmonics)/sizeof(harmonics[0]));
+    AudioTask_t* context_ptr = (AudioTask_t*)task_context_ptr;
+
+    //Initialise Drivers
+    HPS_GPIO_initialise(LSC_BASE_ARM_GPIO, ARM_GPIO_DIR, ARM_GPIO_I2C_GENERAL_MUX, 0, &context_ptr->gpio);
+    HPS_I2C_initialise(LSC_BASE_I2C_GENERAL, I2C_SPEED_STANDARD, &context_ptr->hpsi2c);
+    WM8731_initialise(LSC_BASE_AUDIOCODEC, &context_ptr->hpsi2c->i2c, &context_ptr->audio);
+
+    status = WM8731_clearFIFO(context_ptr->audio, true,true); // Clear both FIFOs
+    status = WM8731_getSampleRate(context_ptr->audio, &sampleRate);
+
     
-    status = SineGenerator_createNotes(sine_generator_ptr, harmonics);
-    SineGenerator_editNote(sine_generator_ptr, 400.0, PLAY_STEREO);
-    //SineGenerator_editNote(sine_generator_ptr, 1800.0, PLAY_STEREO);
-     *
-     */
-
-
+    context_ptr->inc = M_2PI * 1800.0 / sampleRate; // Calculate phase increment based on desired frequency
+    context_ptr->phase = 0.0; // Initialize phase accumulator
 }
 
 void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
 {
-    status = SineGenerator_isFifoSpaceAvailable(sine_generator_ptr, &fifo_space_available);
+    AudioTask_t* context_ptr = (AudioTask_t*)task_context_ptr;
+
+    // Check if the FIFO is empty
+    unsigned int fifo_space_available;
+    status = WM8731_getFIFOSpace(context_ptr->audio, &fifo_space_available);
 
     //If there is space in the write FIFO for both channels:
     if (fifo_space_available)
     {
-        //SineGenerator_play(sine_generator_ptr);
-    	WM8731_writeSample(sine_generator_ptr->audio, 8388608, 8388608);
+        context_ptr->phase += context_ptr->inc; // Increment phase
+        if (context_ptr->phase >= M_2PI) // Wrap phase around if it exceeds 2*PI
+        {
+            context_ptr->phase -= M_2PI;
+        }
+        // Generate audio sample using sine wave formula
+        signed int audio_sample = (signed int)((1 << 25) * sin(context_ptr->phase));
+        WM8731_writeSample(context_ptr->audio, audio_sample, audio_sample); // Write sample to FIFO
     }
-
 
 }
 
