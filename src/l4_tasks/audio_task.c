@@ -38,23 +38,24 @@ void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
     status = WM8731_clearFIFO(context_ptr->audio, true,true); // Clear both FIFOs
     status = WM8731_getSampleRate(context_ptr->audio, &sampleRate);
 
-    
-    context_ptr->inc = M_2PI *  20 / 1000; // Calculate phase increment based on desired frequency
-    context_ptr->phase = 0.0; // Initialize phase accumulator
-    context_ptr->samples_index = 0; // Initialize sample index
-    context_ptr->samples_size = 1000; // Set sample size
+    SineTone_t* tone = context_ptr->sine_tone;
+    tone->inc = M_2PI *  20 / 1000; // Calculate phase increment based on desired frequency
+    tone->phase = 0.0; // Initialize phase accumulator
+    tone->samples_index = 0; // Initialize sample index
+    tone->samples_size = 1000; // Set sample size
 
-    for (int i = 0; i < context_ptr->samples_size; i++)
+    for (int i = 0; i < tone->samples_size; i++)
     {
-        context_ptr->audio_samples[i] = malloc(sizeof(unsigned int)); // Allocate memory for audio samples
-        if (context_ptr->audio_samples[i] == NULL) {
+        // Allocate memory for each audio sample
+        tone->audio_samples[i] = malloc(sizeof(unsigned int));
+        if (tone->audio_samples[i] == NULL) {
             exit(EXIT_FAILURE);
         }
         
-        signed int audio_sample = (signed int)((1 << 23) * sin(context_ptr->phase));
-        *(context_ptr->audio_samples[i]) = audio_sample;
+        signed int audio_sample = (signed int)((1 << 23) * sin(tone->phase));
+        *(tone->audio_samples[i]) = audio_sample;
 
-        context_ptr->phase += context_ptr->inc; // Increment phase
+        tone->phase += tone->inc; // Increment phase
     }
 
 }
@@ -62,17 +63,18 @@ void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
 void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
 {
     AudioTask_t* context_ptr = (AudioTask_t*)task_context_ptr;
+    SineTone_t* tone = context_ptr->sine_tone;
 
     // Check if the FIFO is empty
     unsigned int fifo_space_available;
     status = WM8731_getFIFOSpace(context_ptr->audio, &fifo_space_available);
 
     do{
-        unsigned int idx = context_ptr->samples_index;
+        unsigned int idx = tone->samples_index;
 
-        WM8731_writeSample(context_ptr->audio,*context_ptr->audio_samples[idx], *context_ptr->audio_samples[idx]);
+        WM8731_writeSample(context_ptr->audio,*tone->audio_samples[idx], *tone->audio_samples[idx]);
         
-        context_ptr->samples_index = (context_ptr->samples_index + 1) % context_ptr->samples_size;
+        tone->samples_index = (tone->samples_index + 1) % tone->samples_size;
 
         WM8731_getFIFOSpace(context_ptr->audio, &fifo_space_available);
 
