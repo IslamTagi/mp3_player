@@ -39,30 +39,48 @@ void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
     status = WM8731_getSampleRate(context_ptr->audio, &sampleRate);
 
     
-    context_ptr->inc = M_2PI * 1800.0 / sampleRate; // Calculate phase increment based on desired frequency
+    context_ptr->inc = M_2PI * 38 / 1000; // Calculate phase increment based on desired frequency
     context_ptr->phase = 0.0; // Initialize phase accumulator
+
+    for (int i = 0; i < 1000; i++)
+    {
+        context_ptr->audio_samples[i] = malloc(sizeof(unsigned int)); // Allocate memory for audio samples
+        if (context_ptr->audio_samples[i] == NULL) {
+            exit(EXIT_FAILURE);
+        }
+        
+        signed int audio_sample = (signed int)((1 << 23) * sin(context_ptr->phase));
+        *(context_ptr->audio_samples[i]) = audio_sample;
+
+        context_ptr->phase += context_ptr->inc; // Increment phase
+    }
+
 }
 
 void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
 {
     AudioTask_t* context_ptr = (AudioTask_t*)task_context_ptr;
+    unsigned int i = 0;
 
-    // Check if the FIFO is empty
-    unsigned int fifo_space_available;
-    status = WM8731_getFIFOSpace(context_ptr->audio, &fifo_space_available);
+    while (1) {
+        // Check if the FIFO is empty
+        unsigned int fifo_space_available;
+        status = WM8731_getFIFOSpace(context_ptr->audio, &fifo_space_available);
 
-    //If there is space in the write FIFO for both channels:
-    if (fifo_space_available)
-    {
-        context_ptr->phase += context_ptr->inc; // Increment phase
-        if (context_ptr->phase >= M_2PI) // Wrap phase around if it exceeds 2*PI
-        {
-            context_ptr->phase -= M_2PI;
+
+        for (i = 0; i < 1000; i++){
+
+        	do {
+        		WM8731_getFIFOSpace(context_ptr->audio, &fifo_space_available);
+        	} while(fifo_space_available == 0);
+
+        	WM8731_writeSample(context_ptr->audio,*context_ptr->audio_samples[i], *context_ptr->audio_samples[i]); // Write sample to FIFO
+
         }
-        // Generate audio sample using sine wave formula
-        signed int audio_sample = (signed int)((1 << 25) * sin(context_ptr->phase));
-        WM8731_writeSample(context_ptr->audio, audio_sample, audio_sample); // Write sample to FIFO
+
+        ResetWDT(); // Reset watchdog timer
     }
+    
 
 }
 

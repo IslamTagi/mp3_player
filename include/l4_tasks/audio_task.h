@@ -40,6 +40,7 @@ typedef struct
     volatile uint32_t* base_address_ptr;
     double inc;
     double phase;
+    signed int* audio_samples[1000];
 } AudioTask_t;
 
 void AudioTask_start(void* task_context_ptr, void* data_context_ptr);
