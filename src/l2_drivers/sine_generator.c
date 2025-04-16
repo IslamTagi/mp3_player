@@ -254,3 +254,4 @@ HpsErr_t SineGenerator_calculateTotalAmplitude(SineGenerator_t* generator_ptr) {
 	return ERR_SUCCESS;
 }
 
+

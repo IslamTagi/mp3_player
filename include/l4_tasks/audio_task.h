@@ -21,6 +21,7 @@
 #include "Util/error.h"
 #include "DE1SoC_Addresses/DE1SoC_Addresses.h"
 #include "l2_drivers/sine_generator.h"
+#include <stdint.h>
 
 typedef struct
 {

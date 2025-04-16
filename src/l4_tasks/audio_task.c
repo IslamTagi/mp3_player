@@ -21,7 +21,7 @@
 
 float harmonics[][2] = 
 {
-    {1800.0, 10}
+    {400.0, 1}
 };
 
 TransportControl_t PLAY_LEFT = 
@@ -60,11 +60,16 @@ SineGenerator_t*  sine_generator_ptr;
 
 void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
 {
+	/*
     SineGenerator_initialise(&sine_generator_ptr, LSC_BASE_AUDIOCODEC, sizeof(harmonics)/sizeof(harmonics[0]));
     
     status = SineGenerator_createNotes(sine_generator_ptr, harmonics);
-    SineGenerator_editNote(sine_generator_ptr, 1200.0, PLAY_STEREO);
-    SineGenerator_editNote(sine_generator_ptr, 1800.0, PLAY_STEREO);
+    SineGenerator_editNote(sine_generator_ptr, 400.0, PLAY_STEREO);
+    //SineGenerator_editNote(sine_generator_ptr, 1800.0, PLAY_STEREO);
+     *
+     */
+
+
 }
 
 void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
@@ -74,7 +79,8 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
     //If there is space in the write FIFO for both channels:
     if (fifo_space_available)
     {
-        SineGenerator_play(sine_generator_ptr);
+        //SineGenerator_play(sine_generator_ptr);
+    	WM8731_writeSample(sine_generator_ptr->audio, 8388608, 8388608);
     }
 
 
