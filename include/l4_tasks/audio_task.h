@@ -40,6 +40,8 @@ typedef struct
     volatile uint32_t* base_address_ptr;
     double inc;
     double phase;
+    int32_t samples_index;
+    int32_t samples_size;
     signed int* audio_samples[1000];
 } AudioTask_t;
 

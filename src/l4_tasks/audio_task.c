@@ -39,10 +39,12 @@ void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
     status = WM8731_getSampleRate(context_ptr->audio, &sampleRate);
 
     
-    context_ptr->inc = M_2PI * 38 / 1000; // Calculate phase increment based on desired frequency
+    context_ptr->inc = M_2PI *  20 / 1000; // Calculate phase increment based on desired frequency
     context_ptr->phase = 0.0; // Initialize phase accumulator
+    context_ptr->samples_index = 0; // Initialize sample index
+    context_ptr->samples_size = 1000; // Set sample size
 
-    for (int i = 0; i < 1000; i++)
+    for (int i = 0; i < context_ptr->samples_size; i++)
     {
         context_ptr->audio_samples[i] = malloc(sizeof(unsigned int)); // Allocate memory for audio samples
         if (context_ptr->audio_samples[i] == NULL) {
@@ -60,28 +62,22 @@ void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
 void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
 {
     AudioTask_t* context_ptr = (AudioTask_t*)task_context_ptr;
-    unsigned int i = 0;
 
-    while (1) {
-        // Check if the FIFO is empty
-        unsigned int fifo_space_available;
-        status = WM8731_getFIFOSpace(context_ptr->audio, &fifo_space_available);
+    // Check if the FIFO is empty
+    unsigned int fifo_space_available;
+    status = WM8731_getFIFOSpace(context_ptr->audio, &fifo_space_available);
+
+    do{
+        unsigned int idx = context_ptr->samples_index;
+
+        WM8731_writeSample(context_ptr->audio,*context_ptr->audio_samples[idx], *context_ptr->audio_samples[idx]);
+        
+        context_ptr->samples_index = (context_ptr->samples_index + 1) % context_ptr->samples_size;
+
+        WM8731_getFIFOSpace(context_ptr->audio, &fifo_space_available);
 
 
-        for (i = 0; i < 1000; i++){
-
-        	do {
-        		WM8731_getFIFOSpace(context_ptr->audio, &fifo_space_available);
-        	} while(fifo_space_available == 0);
-
-        	WM8731_writeSample(context_ptr->audio,*context_ptr->audio_samples[i], *context_ptr->audio_samples[i]); // Write sample to FIFO
-
-        }
-
-        ResetWDT(); // Reset watchdog timer
-    }
-    
-
+    } while (fifo_space_available > 0);
 }
 
 void AudioTask_stop(void* task_context_ptr, void* data_context_ptr)
