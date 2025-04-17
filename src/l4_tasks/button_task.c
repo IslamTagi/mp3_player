@@ -23,18 +23,10 @@
 typedef struct
 {
     SystemState_t system_state;
-    ButtonGenericFunction_t press_func;
-    ButtonGenericFunction_t release_func;
-    ButtonGenericFunction_t hold_func;
+    ButtonGenericFunction_t press_funcptr;
+    ButtonGenericFunction_t release_funcptr;
+    ButtonGenericFunction_t hold_funcptr;
 } ButtonFunctions_t;
-
-typedef enum
-{
-    BUTTON_FUNC_PRESS = 1,
-    BUTTON_FUNC_RELEASE,
-    BUTTON_FUNC_HOLD,
-} ButtonFunctionPos_t;
-
 
 HpsErr_t _ButtonTask_switchState(ButtonTask_t* button_task_ptr, void* data_context_ptr)
 {
@@ -81,9 +73,10 @@ HpsErr_t _ButtonTask_fillLeds(ButtonTask_t* button_task_ptr, void* data_context_
     return ERR_SUCCESS;
 }
 
-ButtonFunctions_t _button_functions_list[SYSTEM_STATE_COUNT] =
+// functions of one button
+ButtonFunctions_t _button_functions_list[] =
 {
-    {SYSTEM_STATE_TEST,
+    {SYSTEM_STATE_VOLUME,
             (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection,
             (ButtonGenericFunction_t)NULL,
             (ButtonGenericFunction_t)&_ButtonTask_switchState},
@@ -94,8 +87,34 @@ ButtonFunctions_t _button_functions_list[SYSTEM_STATE_COUNT] =
     }
 };
 
+_Static_assert(
+    sizeof(_button_functions_list) / sizeof(_button_functions_list[0]) == SYSTEM_STATE_COUNT,
+    "Mismatch between SystemState_t enum and _button_functions_list entries"
+);
+
+HpsErr_t _ButtonTask_checkListOrder(void)
+{
+    bool success = true;
+    HpsErr_t error_state = ERR_SUCCESS;
+    for(uint8_t state = 0; state < SYSTEM_STATE_COUNT; state++)
+    {
+        success &= (_button_functions_list[state].system_state == state);
+    }
+
+    if(false == success)
+    {
+        error_state = ERR_ABORTED;
+    }
+
+    return error_state;
+}
+
+
 void ButtonTask_start(void* task_context_ptr, void* data_context_ptr)
 {
+ 
+    HpsErr_t error_state = _ButtonTask_checkListOrder();
+
     ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
 
@@ -103,7 +122,6 @@ void ButtonTask_start(void* task_context_ptr, void* data_context_ptr)
     PushButtonContext_initialise(&button_task_ptr->push_button_context_ptr,
                                 button_task_ptr->base_address_ptr, 2);
     
-
     ButtonContext_setFunctionContext(&button_task_ptr->push_button_context_ptr->button_context,
                                     button_task_ptr);
 
@@ -113,18 +131,19 @@ void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)
 {
     ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
     SystemState_t system_state = data_model_ptr->system_state;
     ButtonState_t button_state;
 
     ButtonContext_setOnPress(&button_task_ptr->push_button_context_ptr->button_context,
         data_model_ptr,
-        _button_functions_list[system_state].press_func);
+        _button_functions_list[system_state].press_funcptr);
     ButtonContext_setOnRelease(&button_task_ptr->push_button_context_ptr->button_context,
         data_model_ptr,
-        _button_functions_list[system_state].release_func);
+        _button_functions_list[system_state].release_funcptr);
     ButtonContext_setOnHold(&button_task_ptr->push_button_context_ptr->button_context,
         data_model_ptr,
-        _button_functions_list[system_state].hold_func);
+        _button_functions_list[system_state].hold_funcptr);
 
     ButtonContext_getState(&button_task_ptr->push_button_context_ptr->button_context,
                             data_model_ptr->time.current,
