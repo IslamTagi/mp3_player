@@ -20,6 +20,7 @@
 #include "Util/bit_helpers.h"
 #include "Util/error.h"
 #include "l1_hal/de1soc_buttons.h"
+#include "l2_drivers/button_manager.h"
 
 #define NUM_BUTTONS 2
 
@@ -27,6 +28,7 @@ typedef struct
 {
     uint32_t* base_address_ptr;
     PushButtonContext_t* push_button_context_ptr[NUM_BUTTONS];
+    ButtonManager_t button_manager;
     
 } ButtonTask_t;
 

@@ -136,16 +136,21 @@ void ButtonTask_start(void* task_context_ptr, void* data_context_ptr)
     ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
 
+    ButtonContext_t* button_context_ptr[NUM_BUTTONS];
+
     for (uint8_t i = 0; i < NUM_BUTTONS; i++)
     {
         PushButtonContext_initialise(&button_task_ptr->push_button_context_ptr[i],
                                      button_task_ptr->base_address_ptr,
                                      i + 1); // Button 1 = index 0, Button 2 = index 1
 
-        ButtonContext_setFunctionContext(&button_task_ptr->push_button_context_ptr[i]->button_context,
+        button_context_ptr[i] = &button_task_ptr->push_button_context_ptr[i]->button_context;
+        ButtonContext_setFunctionContext(button_context_ptr[i],
                                          button_task_ptr);
     }
-
+    ButtonManager_initialise(&button_task_ptr->button_manager,
+                            NUM_BUTTONS,
+                            button_context_ptr);
 }
 
 void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)
