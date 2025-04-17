@@ -14,7 +14,7 @@
  *
 */
 
-#define MAX_BUTTONS 4
+#define MAX_PUSH_BUTTONS 4
 #define PUSH_BUTTON_BASE_LOAD_OFFSET 0x00/sizeof(uint32_t)
 
 #include "Util/bit_helpers.h"
@@ -31,7 +31,7 @@ void _PushButton_initialise(PushButton_t* push_button_ptr, volatile uint32_t* ba
 bool _PushButton_configure(PushButton_t* push_button_ptr, uint32_t button_select)
 {
     bool success = true;
-    if(button_select <= MAX_BUTTONS)
+    if(button_select <= MAX_PUSH_BUTTONS)
     {
         push_button_ptr->shift = button_select-1; //shift by 0 for button 1
         push_button_ptr->state = BUTTON_STATE_RELEASED;

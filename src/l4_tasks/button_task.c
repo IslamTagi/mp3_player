@@ -18,8 +18,6 @@
 #include "l4_tasks/button_task.h"
 #include "l5_application/data_model.h"
 
-#define NUM_BUTTONS 3
-
 typedef struct
 {
     SystemState_t system_state;
@@ -86,9 +84,29 @@ ButtonFunctions_t _button_functions_list[] =
            (ButtonGenericFunction_t)&_ButtonTask_switchState
     }
 };
+ButtonFunctions_t _button2_functions_list[] =
+{
+    {SYSTEM_STATE_VOLUME,
+            (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection,
+            (ButtonGenericFunction_t)NULL,
+            (ButtonGenericFunction_t)&_ButtonTask_switchState},
+    {SYSTEM_STATE_TEST,
+           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+           (ButtonGenericFunction_t)&_ButtonTask_clearLeds,
+           (ButtonGenericFunction_t)&_ButtonTask_switchState
+    }
+};
+
+ButtonFunctions_t* button_functions_table[NUM_BUTTONS] = 
+{
+    _button_functions_list,
+    _button2_functions_list
+};
+
 
 _Static_assert(
-    sizeof(_button_functions_list) / sizeof(_button_functions_list[0]) == SYSTEM_STATE_COUNT,
+    sizeof(_button_functions_list) / sizeof(_button_functions_list[0]) == SYSTEM_STATE_COUNT
+    && sizeof(_button2_functions_list) / sizeof(_button2_functions_list[0]) == SYSTEM_STATE_COUNT,
     "Mismatch between SystemState_t enum and _button_functions_list entries"
 );
 
@@ -118,12 +136,15 @@ void ButtonTask_start(void* task_context_ptr, void* data_context_ptr)
     ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
 
-    PushButton_t* push_button_ptr = &button_task_ptr->push_button_context_ptr->push_button;
-    PushButtonContext_initialise(&button_task_ptr->push_button_context_ptr,
-                                button_task_ptr->base_address_ptr, 2);
-    
-    ButtonContext_setFunctionContext(&button_task_ptr->push_button_context_ptr->button_context,
-                                    button_task_ptr);
+    for (uint8_t i = 0; i < NUM_BUTTONS; i++)
+    {
+        PushButtonContext_initialise(&button_task_ptr->push_button_context_ptr[i],
+                                     button_task_ptr->base_address_ptr,
+                                     i + 1); // Button 1 = index 0, Button 2 = index 1
+
+        ButtonContext_setFunctionContext(&button_task_ptr->push_button_context_ptr[i]->button_context,
+                                         button_task_ptr);
+    }
 
 }
 
@@ -135,20 +156,21 @@ void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)
     SystemState_t system_state = data_model_ptr->system_state;
     ButtonState_t button_state;
 
-    ButtonContext_setOnPress(&button_task_ptr->push_button_context_ptr->button_context,
-        data_model_ptr,
-        _button_functions_list[system_state].press_funcptr);
-    ButtonContext_setOnRelease(&button_task_ptr->push_button_context_ptr->button_context,
-        data_model_ptr,
-        _button_functions_list[system_state].release_funcptr);
-    ButtonContext_setOnHold(&button_task_ptr->push_button_context_ptr->button_context,
-        data_model_ptr,
-        _button_functions_list[system_state].hold_funcptr);
-
-    ButtonContext_getState(&button_task_ptr->push_button_context_ptr->button_context,
-                            data_model_ptr->time.current,
-                            &button_state);
-    
+    for (uint8_t i = 0; i < NUM_BUTTONS; i++)
+    {
+        ButtonContext_setOnPress(&button_task_ptr->push_button_context_ptr[i]->button_context,
+            data_model_ptr,
+            button_functions_table[i][system_state].press_funcptr);
+        ButtonContext_setOnRelease(&button_task_ptr->push_button_context_ptr[i]->button_context,
+            data_model_ptr,
+            button_functions_table[i][system_state].release_funcptr);
+        ButtonContext_setOnHold(&button_task_ptr->push_button_context_ptr[i]->button_context,
+            data_model_ptr,
+            button_functions_table[i][system_state].hold_funcptr);
+        ButtonContext_getState(&button_task_ptr->push_button_context_ptr[i]->button_context,
+                                data_model_ptr->time.current,
+                                &button_state);
+    }
 }
 
 void ButtonTask_stop(void* task_context_ptr, void* data_context_ptr)
