@@ -46,7 +46,7 @@ void ButtonManager_initialise(ButtonManager_t* button_manager_ptr,
 void ButtonManager_setAllFunctionContext(ButtonManager_t* button_manager_ptr, void* function_context_ptr);
 
 void ButtonManager_initialiseButtonFunctionList(ButtonManager_t* button_manager_ptr,
-                                        uint32_t button_id, ButtonFunctions_t* button_functions[]);
+                                        uint32_t button_id, ButtonFunctions_t* button_functions);
 
 void ButtonManager_setCurrentState(ButtonManager_t* button_manager_ptr, uint32_t* current_state_ptr);
 

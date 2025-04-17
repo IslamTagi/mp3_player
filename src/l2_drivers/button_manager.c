@@ -75,11 +75,11 @@ void ButtonManager_setAllFunctionContext(ButtonManager_t* button_manager_ptr, vo
 }
 
 void ButtonManager_initialiseButtonFunctionList(ButtonManager_t* button_manager_ptr,
-                    uint32_t button_id, ButtonFunctions_t* button_functions[])
+                    uint32_t button_id, ButtonFunctions_t* button_functions)
 {
     for(size_t i=0; i<_ButtonManager_getNumberStates(*button_manager_ptr);i++)
     {
-        _ButtonManager_setButtonStateFunction(button_manager_ptr, button_id, i, button_functions[i]);
+        _ButtonManager_setButtonStateFunction(button_manager_ptr, button_id, i, &button_functions[i]);
     }
 }
 
@@ -107,7 +107,7 @@ void ButtonManager_updateButtonFunctions(ButtonManager_t* button_manager_ptr, vo
             button_manager_ptr->button_functions[i][system_state]->hold_funcptr);
         ButtonContext_getState(button_context_ptr,
             current_time,
-            button_state);
+            button_state); //TODO (IT): get state outside to handle errors --> individual button state
             
     }
 }

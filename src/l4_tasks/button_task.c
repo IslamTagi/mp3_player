@@ -65,16 +65,18 @@ HpsErr_t _ButtonTask_fillLeds(ButtonTask_t* button_task_ptr, void* data_context_
     return ERR_SUCCESS;
 }
 
+void _void_func(void* param1, void* param2){return;}
+
 // functions of one button
 ButtonFunctions_t _button_functions_list[] =
 {
     {SYSTEM_STATE_VOLUME,
             (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection,
-            (ButtonGenericFunction_t)NULL,
+            (ButtonGenericFunction_t)&_void_func, //TODO (IT): find out why can't be NULL
             (ButtonGenericFunction_t)&_ButtonTask_switchState},
     {SYSTEM_STATE_TEST,
            (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-           (ButtonGenericFunction_t)&_ButtonTask_clearLeds,
+           (ButtonGenericFunction_t)&_void_func,
            (ButtonGenericFunction_t)&_ButtonTask_switchState
     }
 };
@@ -82,21 +84,20 @@ ButtonFunctions_t _button2_functions_list[] =
 {
     {SYSTEM_STATE_VOLUME,
             (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection,
-            (ButtonGenericFunction_t)NULL,
+            (ButtonGenericFunction_t)&_void_func,
             (ButtonGenericFunction_t)&_ButtonTask_switchState},
     {SYSTEM_STATE_TEST,
-           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+           (ButtonGenericFunction_t)&_void_func,
            (ButtonGenericFunction_t)&_ButtonTask_clearLeds,
            (ButtonGenericFunction_t)&_ButtonTask_switchState
     }
 };
 
-ButtonFunctions_t* button_functions_table[NUM_BUTTONS] = 
+ButtonFunctions_t* _button_functions_table[NUM_BUTTONS] = 
 {
-    _button2_functions_list,
-    _button_functions_list
+    _button_functions_list,
+    _button2_functions_list
 };
-
 
 _Static_assert(
     sizeof(_button_functions_list) / sizeof(_button_functions_list[0]) == SYSTEM_STATE_COUNT
@@ -145,8 +146,8 @@ void ButtonTask_start(void* task_context_ptr, void* data_context_ptr)
                             SYSTEM_STATE_COUNT,
                             button_context_ptr);
     ButtonManager_setAllFunctionContext(&button_task_ptr->button_manager, button_task_ptr);
-    ButtonManager_initialiseButtonFunctionList(&button_task_ptr->button_manager, 0, &button_functions_table[0]);
-    ButtonManager_initialiseButtonFunctionList(&button_task_ptr->button_manager, 1, &button_functions_table[1]);
+    ButtonManager_initialiseButtonFunctionList(&button_task_ptr->button_manager, 0, _button_functions_table[0]);
+    ButtonManager_initialiseButtonFunctionList(&button_task_ptr->button_manager, 1, _button_functions_table[1]);
 }
 
 void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)
@@ -159,23 +160,7 @@ void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)
     SystemState_t system_state = data_model_ptr->system_state;
 
     ButtonManager_setCurrentState(button_manager_ptr, &data_model_ptr->system_state);
-    for (uint8_t i = 0; i < NUM_BUTTONS; i++)
-    {
-        ButtonContext_setOnPress(&button_task_ptr->push_button_context_ptr[i]->button_context,
-            data_model_ptr,
-            button_functions_table[i][system_state].press_funcptr);
-        ButtonContext_setOnRelease(&button_task_ptr->push_button_context_ptr[i]->button_context,
-            data_model_ptr,
-            button_functions_table[i][system_state].release_funcptr);
-        ButtonContext_setOnHold(&button_task_ptr->push_button_context_ptr[i]->button_context,
-            data_model_ptr,
-            button_functions_table[i][system_state].hold_funcptr);
-        ButtonContext_getState(&button_task_ptr->push_button_context_ptr[i]->button_context,
-                                data_model_ptr->time.current,
-                                &button_state);
-    }
-
-    // ButtonManager_updateButtonFunctions(button_manager_ptr, data_model_ptr, data_model_ptr->time.current, &button_state);
+    ButtonManager_updateButtonFunctions(button_manager_ptr, data_model_ptr, data_model_ptr->time.current, &button_state);
 
 
 }
