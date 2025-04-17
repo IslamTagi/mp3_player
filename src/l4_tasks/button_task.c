@@ -18,6 +18,37 @@
 #include "l4_tasks/button_task.h"
 #include "l5_application/data_model.h"
 
+#define NUM_BUTTONS 3
+
+typedef struct
+{
+    SystemState_t system_state;
+    ButtonGenericFunction_t press_func;
+    ButtonGenericFunction_t release_func;
+    ButtonGenericFunction_t hold_func;
+} ButtonFunctions_t;
+
+typedef enum
+{
+    BUTTON_FUNC_PRESS = 1,
+    BUTTON_FUNC_RELEASE,
+    BUTTON_FUNC_HOLD,
+} ButtonFunctionPos_t;
+
+
+HpsErr_t _ButtonTask_switchState(ButtonTask_t* button_task_ptr, void* data_context_ptr)
+{
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+    SystemState_t system_state = SYSTEM_STATE_VOLUME;
+    if(SYSTEM_STATE_VOLUME == data_model_ptr->system_state)
+    {
+        system_state = SYSTEM_STATE_TEST;
+    }
+    data_model_ptr->system_state = system_state;
+
+    return ERR_SUCCESS;
+}
+
 HpsErr_t _ButtonTask_toggleLedDirection(ButtonTask_t* button_task_ptr, void* data_context_ptr)
 {
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
@@ -30,6 +61,38 @@ HpsErr_t _ButtonTask_toggleLedDirection(ButtonTask_t* button_task_ptr, void* dat
 
     return ERR_SUCCESS;
 }
+
+HpsErr_t _ButtonTask_clearLeds(ButtonTask_t* button_task_ptr, void* data_context_ptr)
+{
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+    data_model_ptr->led.fill_leds = false;
+    data_model_ptr->led.clear_leds = true;
+    
+    return ERR_SUCCESS;
+}
+
+HpsErr_t _ButtonTask_fillLeds(ButtonTask_t* button_task_ptr, void* data_context_ptr)
+{
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+    LEDShift_t led_direction = LED_SHIFT_LEFT;
+    data_model_ptr->led.fill_leds = true;
+    data_model_ptr->led.clear_leds = false;
+
+    return ERR_SUCCESS;
+}
+
+ButtonFunctions_t _button_functions_list[SYSTEM_STATE_COUNT] =
+{
+    {SYSTEM_STATE_TEST,
+            (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection,
+            (ButtonGenericFunction_t)NULL,
+            (ButtonGenericFunction_t)&_ButtonTask_switchState},
+    {SYSTEM_STATE_TEST,
+           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+           (ButtonGenericFunction_t)&_ButtonTask_clearLeds,
+           (ButtonGenericFunction_t)&_ButtonTask_switchState
+    }
+};
 
 void ButtonTask_start(void* task_context_ptr, void* data_context_ptr)
 {
@@ -44,30 +107,37 @@ void ButtonTask_start(void* task_context_ptr, void* data_context_ptr)
     ButtonContext_setFunctionContext(&button_task_ptr->push_button_context_ptr->button_context,
                                     button_task_ptr);
 
-    ButtonContext_setOnHold(&button_task_ptr->push_button_context_ptr->button_context,
-                            data_model_ptr,
-                            (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection);
 }
 
 void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)
 {
     ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
-
+    SystemState_t system_state = data_model_ptr->system_state;
     ButtonState_t button_state;
+
+    ButtonContext_setOnPress(&button_task_ptr->push_button_context_ptr->button_context,
+        data_model_ptr,
+        _button_functions_list[system_state].press_func);
+    ButtonContext_setOnRelease(&button_task_ptr->push_button_context_ptr->button_context,
+        data_model_ptr,
+        _button_functions_list[system_state].release_func);
+    ButtonContext_setOnHold(&button_task_ptr->push_button_context_ptr->button_context,
+        data_model_ptr,
+        _button_functions_list[system_state].hold_func);
+
     ButtonContext_getState(&button_task_ptr->push_button_context_ptr->button_context,
                             data_model_ptr->time.current,
                             &button_state);
     
-    data_model_ptr->button_state = button_state;
 }
 
 void ButtonTask_stop(void* task_context_ptr, void* data_context_ptr)
 {
-
+    //TODO (IT): Implement 
 }
 
 void ButtonTask_cleanup(void* task_context_ptr, void* data_context_ptr)
 {
-
+    //TODO (IT): Implement 
 }

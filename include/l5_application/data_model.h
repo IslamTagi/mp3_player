@@ -27,6 +27,13 @@
 #include <stddef.h>
 #include "l5_application/application_context.h"
 
+typedef enum
+{
+    SYSTEM_STATE_VOLUME,
+    SYSTEM_STATE_TEST,
+    SYSTEM_STATE_COUNT
+} SystemState_t;
+
 // breaking coding conventions to match xmacro requirements
 typedef struct
 {
@@ -37,10 +44,11 @@ typedef struct
     struct
     {
         LEDShift_t* direction;
+        bool clear_leds;
+        bool fill_leds;
     } led;
+    SystemState_t system_state;
 
-    ButtonState_t button_state;
-    
 } DataModel_t;
 
 #endif /*L5_APPLICATION__DATA_MODEL_H_*/
