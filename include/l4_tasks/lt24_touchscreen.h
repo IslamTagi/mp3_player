@@ -14,3 +14,32 @@
  *
 */
 
+#ifndef TOUCHSCREEN_H
+#define TOUCHSCREEN_H
+
+#include <stdint.h>
+#include <stdbool.h>
+
+#define TOUCHSCREEN_BASE 0xFF200060
+#define TOUCHSCREEN_DIR  0xFF200064 // ADC direction bits
+
+
+/* LCD PIO interface is 32-bits, bits 24-31 relate to the touchscreen
+* 31-30: empty
+* 29: ADC_PEMIRQOn
+* 28: ADC_DOUT
+* 27: ADC_BUSY
+* 26: ADC_DIN
+* 25: ADC_CSn
+* 24: ADC_DCLK
+*/
+
+#define ADC_PENIRQN_BIT  29
+
+#define TOUCHSCREEN_REG (*(volatile uint32_t*)TOUCHSCREEN_BASE)
+#define TOUCHSCREEN_DIR_REG (*(volatile uint32_t*)TOUCHSCREEN_DIR)
+
+void Touchscreen_init(void);
+bool Touchscreen_isPressed(void);
+
+#endif

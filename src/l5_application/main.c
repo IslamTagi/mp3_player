@@ -16,10 +16,14 @@
 
 #include "l2_drivers/sine_generator.h"
 
+#include "l4_tasks/lt24_touchscreen.h"
+
 //Include our images and the image layering files
 #include "resources/images.h"
 #include "l2_drivers/lt24_control.h"
 #include "FPGA_PIO/FPGA_PIO.h"
+
+#include <stdio.h>
 
 
 //Main Function
@@ -66,6 +70,9 @@ int main(void)
 
     LEDTask_setDirection(task_list.task_ptr[TASK_TYPES_LED].task_context_ptr, LED_SHIFT_RIGHT);
 
+    // initialise touchscreen
+    Touchscreen_init();
+
     /* Main Run Loop */
 
     while(1)
@@ -74,6 +81,9 @@ int main(void)
         Timer_getTime(&private_timer_context_ptr->timer_context, &current_time_value);
         // Check if it is time to run each task
 
+        if (Touchscreen_isPressed()) {
+            printf("Touch detected!\n");
+        }
         TaskManager_execute(&task_list, current_time_value);
 
         // Make sure we clear the private timer interrupt flag if it is set
