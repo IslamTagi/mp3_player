@@ -162,7 +162,6 @@ void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)
     ButtonManager_setCurrentState(button_manager_ptr, &data_model_ptr->system_state);
     ButtonManager_updateButtonFunctions(button_manager_ptr, data_model_ptr, data_model_ptr->time.current, &button_state);
 
-
 }
 
 void ButtonTask_stop(void* task_context_ptr, void* data_context_ptr)

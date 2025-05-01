@@ -34,7 +34,6 @@ typedef enum
     SYSTEM_STATE_COUNT
 } SystemState_t;
 
-// breaking coding conventions to match xmacro requirements
 typedef struct
 {
     struct
