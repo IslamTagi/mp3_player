@@ -14,7 +14,7 @@
  *
  */
 
-#include "l2_drivers/lt24_control.h"
+#include "l2_drivers/sprite_manager.h"
 
 #include "Util/watchdog.h"
 #include "Util/delay.h"
@@ -25,7 +25,7 @@
 #include <string.h>
 #include <stdio.h>
 
-unsigned short framebuffer[WIDTH * HEIGHT];
+unsigned short framebuffer[SCREEN_WIDTH * SCREEN_HEIGHT];
 LayeredImage_t layered_images[LAYER_LEVEL_MAX];
 unsigned int image_number = 0;
 
@@ -50,25 +50,18 @@ void LayeredImage_rotate90(LayeredImage_t* original_image)
     original_image->height = rotated_height;
 }
 
-void LT24Control_startDisplay(LT24Control_t* lt24_control_ptr)
+void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, uint8_t* gpio_address_ptr, uint32_t* screen_address_ptr, uint8_t max_layers)
 {
-    //Initialise the GPIO1 port
-    FPGA_PIO_initialise(LSC_BASE_GPIO_JP1, LSC_CONFIG_GPIO, &lt24_control_ptr->gpio_ctx);
-
-    // Check that it succeeded
-    if (lt24_control_ptr->gpio_ctx == NULL)
+    FPGA_PIO_initialise(gpio_address_ptr, LSC_CONFIG_GPIO, &sprite_manager_ptr->gpio_ctx);
+    if (sprite_manager_ptr->gpio_ctx != NULL)
     {
-        printf("ERROR: gpio_ptr is NULL!\n");
-        while (1);
+        //Initialise the LCD Display.
+        LT24_initialise(&sprite_manager_ptr->gpio_ctx->gpio, screen_address_ptr, &sprite_manager_ptr->lt24_ctx);
+        LT24_clearDisplay(sprite_manager_ptr->lt24_ctx, LT24_MAGENTA);
+        sprite_manager_ptr->maximum_layers = max_layers;
     }
-
-    //Initialise the LCD Display.
-    LT24_initialise(&lt24_control_ptr->gpio_ctx->gpio, LSC_BASE_LT24HWDATA, &lt24_control_ptr->lt24_ctx);
-
-    // Clear screen - BLUE BACKGROUND
-    LT24_clearDisplay(lt24_control_ptr->lt24_ctx, LT24_BLUE);
-    usleep(500000);
 }
+
 
 //TODO (SLR): Pass as a layered image
 
@@ -86,7 +79,7 @@ void LT24Control_initialiseImage(const unsigned short* image_ptr, LayerLevel_t i
  image_number++;
 }
 
-void LT24Control_executeDisplay(LT24Control_t* lt24_control_ptr, int sleep_us)
+void LT24Control_executeDisplay(SpriteManager_t* sprite_manager_ptr, int sleep_us)
 {
     memset(framebuffer, 0, sizeof(framebuffer));
     for (int layer_level = LAYER_LEVEL_BACKGROUND; layer_level < LAYER_LEVEL_MAX; layer_level++)
@@ -99,7 +92,7 @@ void LT24Control_executeDisplay(LT24Control_t* lt24_control_ptr, int sleep_us)
                 {
                     for (int x_position = 0; x_position < layered_images[image_counter].width; x_position++)
                     {
-                        int framebuffer_index = (layered_images[image_counter].y + y_position) * WIDTH
+                        int framebuffer_index = (layered_images[image_counter].y + y_position) * SCREEN_WIDTH
                                                  + (layered_images[image_counter].x + x_position);
      
                         int image_index = y_position * layered_images[image_counter].width + x_position;
@@ -111,13 +104,13 @@ void LT24Control_executeDisplay(LT24Control_t* lt24_control_ptr, int sleep_us)
         }
     }
 
-LT24_copyFrameBuffer(lt24_control_ptr->lt24_ctx, framebuffer, 0, 0, WIDTH, HEIGHT);
-usleep(sleep_us);
+    LT24_copyFrameBuffer(sprite_manager_ptr->lt24_ctx, framebuffer, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+    usleep(sleep_us);
 }
 
-void LT24Control_clearAll(LT24Control_t* lt24_control_ptr) 
+void LT24Control_clearAll(SpriteManager_t* sprite_manager_ptr) 
 {
-    LT24_clearDisplay(lt24_control_ptr->lt24_ctx, LT24_BLACK);
+    LT24_clearDisplay(sprite_manager_ptr->lt24_ctx, LT24_BLACK);
     memset(layered_images, 0, sizeof(layered_images));
     image_number = 0;
 }

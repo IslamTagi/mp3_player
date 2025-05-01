@@ -1,36 +1,30 @@
 /* 
- * ImageLayering.h
+ * Sprite Manager
  * ------------------------------
  * Description: 
  * Header file with the necessary functions to perform image layering
  *
- * Author: Sergio Lopez Rubio
+ * Authors: Sergio Lopez Rubio, Islam Mohamed
  *
  * Change Log:
  *
  * Date       | Changes
  * -----------+----------------------------------------
+ * 01.05.2025 | Abstracted layering information into task
  * 13.04.2025 | Adjusted function names to follow wiki
  *
  */
 
-#ifndef L2_DRIVERS__LT24_CONTROL_H_
-#define L2_DRIVERS__LT24_CONTROL_H_
+#ifndef L2_DRIVERS__SPRITE_MANAGER_H_
+#define L2_DRIVERS__SPRITE_MANAGER_H_
 
 #include "DE1SoC_LT24/DE1SoC_LT24.h"
 #include "FPGA_PIO/FPGA_PIO.h"
+#include "l2_drivers/sprite.h"
 
 // Dimensions for the LCD screen
-#define WIDTH 240
-#define HEIGHT 320
-
-//Make a new type LT24Control_t that saves the driver context 
-//  information as opposed to passing it into every function.
-typedef struct 
-{
-    FPGAPIOCtx_t* gpio_ctx;
-    LT24Ctx_t* lt24_ctx;
-} LT24Control_t;
+#define SCREEN_WIDTH 240
+#define SCREEN_HEIGHT 320
  
 typedef enum
 {
@@ -51,16 +45,24 @@ typedef struct
 } LayeredImage_t;
  
 // Declare framebuffer externally if needed elsewhere
-extern unsigned short framebuffer[WIDTH * HEIGHT];
+extern unsigned short framebuffer[SCREEN_WIDTH * SCREEN_HEIGHT];
 extern LayeredImage_t layered_images[LAYER_LEVEL_MAX];
 extern unsigned int image_number;
 
-// Function prototypes
-void LayeredImage_rotate90(LayeredImage_t* original_image);
-void LT24Control_startDisplay(LT24Control_t* control_ptr);
-void LT24Control_initialiseImage(const unsigned short* image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-void LT24Control_executeDisplay(LT24Control_t* control_ptr, int sleep_us);
-void LT24Control_clearAll(LT24Control_t* control_ptr);
+typedef struct 
+{
+    LT24Ctx_t* lt24_ctx;
+    uint8_t screen_buffer[SCREEN_WIDTH * SCREEN_HEIGHT]; // used to store all layered info before updating screen (reduced interaction with driver)
+    uint8_t maximum_layers;
+} SpriteManager_t;
 
-#endif /*L2_DRIVERS__LT24_CONTROL_H_*/
+void LayeredImage_rotate90(LayeredImage_t* original_image);
+void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, 
+                            uint8_t* gpio_address_ptr, uint32_t* screen_address_ptr
+                            , uint8_t max_layers);
+void LT24Control_initialiseImage(const unsigned short* image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+void LT24Control_executeDisplay(SpriteManager_t* sprite_manager_ptr, int sleep_us);
+void LT24Control_clearAll(SpriteManager_t* sprite_manager_ptr);
+
+#endif /*L2_DRIVERS__SPRITE_MANAGER_H_*/
  

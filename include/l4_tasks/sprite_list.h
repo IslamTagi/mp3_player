@@ -18,6 +18,7 @@
 #define L4_TASKS__SPRITE_LIST_H_
 
 #include "Util/bit_helpers.h"
+#include "l2_drivers/sprite.h"
 
 
 #define SPRITE_TYPES(X) \
@@ -33,15 +34,6 @@ typedef enum
     SPRITE_TYPES(GENERATE_SPRITE_ENUM)
     SPRITE_TYPES_COUNT
 } SpriteTypes_t;
-
-typedef struct
-{
-    const uint16_t* pixel_ptr;
-    uint32_t x_pos;
-    uint32_t y_pos;
-    uint32_t width;
-    uint32_t height;
-} Sprite_t;
 
 typedef struct
 {

@@ -19,12 +19,21 @@
 
 #include "Util/bit_helpers.h"
 #include "Util/error.h"
-#include "l2_drivers/lt24_control.h"
+#include "l2_drivers/sprite_manager.h"
+
+// typedef enum
+// {
+//     LAYER_LEVEL_BACKGROUND,
+//     LAYER_LEVEL_MIDDLE,
+//     LAYER_LEVEL_FRONT,
+//     LAYER_LEVEL_MAX
+// } LayerLevel_t;
 
 typedef struct
 {
-    uint32_t* base_address_ptr;
-    
+    uint8_t* gpio_address_ptr;
+    uint32_t* screen_address_ptr;
+    SpriteManager_t* sprite_manager_ptr;
 } DisplayTask_t;
 
 void DisplayTask_start(void* task_context_ptr, void* data_context_ptr);

@@ -45,10 +45,10 @@ static ButtonTask_t ApplicationContext_Button =
 
 };
 
-static ButtonTask_t ApplicationContext_Display =
+static DisplayTask_t ApplicationContext_Display =
 {
-    .base_address_ptr = (uint32_t*)LSC_BASE_KEYS,
-
+    .gpio_address_ptr = (uint8_t*)LSC_BASE_GPIO_JP1,
+    .screen_address_ptr = (uint32_t*)LSC_BASE_LT24HWDATA,
 };
 
 #endif /*L5_APPLICATION__APPLICATION_CONTEXT_H_*/
