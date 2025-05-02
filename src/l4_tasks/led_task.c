@@ -51,35 +51,40 @@ void LEDTask_execute(void* task_context_ptr, void* data_context_ptr)
     LEDTask_t* led_task_ptr = (LEDTask_t*)task_context_ptr;
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
     uint8_t shift_amount;
+    uint32_t led_value = *led_task_ptr->led_ptr;
 
     switch(data_model_ptr->system_state)
     {
-        case SYSTEM_STATE_VOLUME:
+        case SYSTEM_STATE_IDLE:
             shift_amount = _LEDTask_getShift(led_task_ptr->iteration - 1,
                                                     led_task_ptr->shift_direction);
-            *led_task_ptr->led_ptr &= ~(1u << shift_amount); // reset previous position
+            led_value &= ~(1u << shift_amount); // reset previous position
 
             shift_amount = _LEDTask_getShift(led_task_ptr->iteration,
                                             led_task_ptr->shift_direction);
-            *led_task_ptr->led_ptr |= 1u << shift_amount; // non-interfering method of turning on
+            led_value |= 1u << shift_amount; // non-interfering method of turning on
 
             led_task_ptr->iteration++;
             break;
-        case SYSTEM_STATE_TEST:
+        case SYSTEM_STATE_MODIFY:
             if(true == data_model_ptr->led.fill_leds)
             {
-                *led_task_ptr->led_ptr = UINT32_MAX;
+                led_value = UINT32_MAX;
             }
             else if(true == data_model_ptr->led.clear_leds)
             {
-                *led_task_ptr->led_ptr = 0u;
+                led_value = 0u;
             }
+            break;
+        case SYSTEM_STATE_LIBRARY:
+            led_value = 0u;
+            led_value += data_model_ptr->display.layers_shown;
             break;
         default:
             break;
     }
 
-    
+    *led_task_ptr->led_ptr = led_value;
 }
 
 void LEDTask_stop(void* task_context_ptr, void* data_context_ptr)
