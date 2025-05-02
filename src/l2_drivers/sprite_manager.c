@@ -83,6 +83,14 @@ void _SpriteManager_mergeSprite(SpriteManager_t* sprite_manager_ptr, Sprite_t sp
     }
 }
 
+void SpriteManager_clearLayer(SpriteManager_t* sprite_manager_ptr, uint8_t layer)
+{
+    if (layer < DEFAULT_MAX_LAYERS)
+    {
+        memset(sprite_manager_ptr->screen_buffer[layer], 0, SCREEN_WIDTH * SCREEN_HEIGHT * sizeof(uint16_t));
+    }
+}
+
 // adjusts layers before they are shown so that can allow for pre-processing
 void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** sprite_list,
                              size_t number_sprites, uint8_t layer)
@@ -90,10 +98,9 @@ void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** s
     if(layer < DEFAULT_MAX_LAYERS)
     {
         // number of sprites either sprites in layer or max sprites per layer
-
+        number_sprites = number_sprites > MAX_SPRITES_PER_LAYER ? MAX_SPRITES_PER_LAYER: number_sprites;
         for(size_t sprite_index = 0; sprite_index < number_sprites; sprite_index++)
         {
-            printf("Printing sprite: %d\n", sprite_index);
             _SpriteManager_mergeSprite(sprite_manager_ptr, *sprite_list[sprite_index], layer);
         };
     }

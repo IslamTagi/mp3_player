@@ -18,8 +18,6 @@
 #include "l4_tasks/sprite_list.h"
 #include "l5_application/data_model.h"
 
-
-
 void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
 {
     DisplayTask_t* display_task_ptr = (DisplayTask_t*)task_context_ptr;
@@ -34,13 +32,17 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
                             LAYER_LEVEL_MAX);
     
     Sprite_t* layer_1 [] = {&sprite_list.sprite_ptr[SPRITE_TYPES_mono], &sprite_list.sprite_ptr[SPRITE_TYPES_karim]};
-
-    SpriteManager_appendLayer(sprite_manager_ptr, layer_1, sizeof(layer_1)/sizeof(layer_1[0]), 0);
     SpriteManager_setLayersShown(sprite_manager_ptr, 1);
+    
+    SpriteManager_appendLayer(sprite_manager_ptr, layer_1, sizeof(layer_1)/sizeof(layer_1[0]), 0);
+    LT24Control_executeDisplay(sprite_manager_ptr, 1000000);
+    Sprite_t* layer_2 [] = {&sprite_list.sprite_ptr[SPRITE_TYPES_karim]};
+    SpriteManager_clearLayer(sprite_manager_ptr, 0);
+    SpriteManager_appendLayer(sprite_manager_ptr, layer_2, sizeof(layer_2)/sizeof(layer_2[0]), 0);
+    LT24Control_executeDisplay(sprite_manager_ptr, 1000000);
     // LayeredImage_rotate90(&layered_images[image_number - 1]);
     // LT24Control_initialiseImage(trio, LAYER_LEVEL_FRONT, 0, 0, 135, 240);
     // LT24Control_initialiseImage(islamAndMe, LAYER_LEVEL_MIDDLE, 0, 0, 143, 320);
-    LT24Control_executeDisplay(sprite_manager_ptr, 1000000);
 
     // LT24Control_clearAll(&display_ctrl);
     // LT24Control_initialiseImage(karim, LAYER_LEVEL_BACKGROUND, 0, 0, 277, 240);
@@ -52,7 +54,6 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
     // LT24Control_initialiseImage(mono, LAYER_LEVEL_BACKGROUND, 0, 320-250, 185, 250);
     // LayeredImage_rotate90(&layered_images[image_number - 1]);
     // LT24Control_executeDisplay(&display_ctrl, 1000000);
-
     // LT24Control_clearAll(&display_ctrl);
 }
 
