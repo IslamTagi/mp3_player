@@ -26,6 +26,8 @@
 #include <stdio.h>
 
 #define EMPTY_PIXEL 0u
+#define BASE_LAYER 0u
+#define NUM_PARTITIONS 2u
 
 uint16_t framebuffer[SCREEN_WIDTH * SCREEN_HEIGHT];
 LayeredImage_t layered_images[LAYER_MAX];
@@ -62,6 +64,7 @@ void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, uint8_t* gpio
         LT24_clearDisplay(sprite_manager_ptr->lt24_ctx, LT24_MAGENTA);
         sprite_manager_ptr->maximum_layers = max_layers;
         sprite_manager_ptr->layers_shown = max_layers;
+        sprite_manager_ptr->pixel_index = 0;
         SpriteManager_clearAll(sprite_manager_ptr);
     }
 }
@@ -131,24 +134,34 @@ void LT24Control_initialiseImage(const unsigned short* image_ptr, Layer_t image_
 
 void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr)
 {
-    memset(framebuffer, 0, sizeof(framebuffer));
-    for (size_t i = 0; i < SCREEN_HEIGHT * SCREEN_WIDTH; i++)
-    {
-        framebuffer[i] = EMPTY_PIXEL;  // Start with transparent/empty
+    // setting partitions so that not entire screen updated per task (faster processing for other tasks)
+    size_t partition_start = sprite_manager_ptr->pixel_index;
+    size_t partition_size = ((SCREEN_HEIGHT * SCREEN_WIDTH)/NUM_PARTITIONS);
+    size_t partition_end = sprite_manager_ptr->pixel_index + partition_size;
 
-        for (uint8_t layer = sprite_manager_ptr->layers_shown; layer >= 0; layer--)
+    for (size_t i = partition_start; i < partition_end; i++)
+    {
+        // starting at top level as only that sprite needs to be shown
+        for (int8_t layer = sprite_manager_ptr->layers_shown; layer >= (int8_t)BASE_LAYER; layer--)
         {
             uint16_t pixel = sprite_manager_ptr->screen_buffer[layer][i];
-
             if (pixel != EMPTY_PIXEL)
             {
                 framebuffer[i] = pixel;
                 break;  // Topmost non-empty pixel found
             }
+            else if (BASE_LAYER == layer)
+            {
+                framebuffer[i] = EMPTY_PIXEL;
+            }
         }
     }
+    sprite_manager_ptr->pixel_index =partition_end%(SCREEN_HEIGHT * SCREEN_WIDTH); // running part of while loop
 
-    LT24_copyFrameBuffer(sprite_manager_ptr->lt24_ctx, framebuffer, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+    int start_x = partition_start % SCREEN_WIDTH;
+    int start_y = partition_start / SCREEN_WIDTH;
+    int height = partition_size / SCREEN_WIDTH;
+    LT24_copyFrameBuffer(sprite_manager_ptr->lt24_ctx, &framebuffer[partition_start], start_x, start_y, SCREEN_WIDTH, height);
 }
 
 void LT24Control_clearAll(SpriteManager_t* sprite_manager_ptr) 

@@ -24,8 +24,7 @@ HpsErr_t _ButtonTask_switchState(ButtonTask_t* button_task_ptr, void* data_conte
     
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
     SystemState_t system_state = data_model_ptr->system_state;
-    system_state = ++system_state%SYSTEM_STATE_COUNT;
-    data_model_ptr->system_state = system_state;
+    data_model_ptr->system_state = (++system_state)%SYSTEM_STATE_COUNT;
     return ERR_SUCCESS;
 }
 
@@ -221,7 +220,6 @@ void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)
 
     ButtonManager_setCurrentState(button_manager_ptr, &data_model_ptr->system_state);
     ButtonManager_updateButtonFunctions(button_manager_ptr, data_model_ptr, data_model_ptr->time.current, &button_state);
-
 }
 
 void ButtonTask_stop(void* task_context_ptr, void* data_context_ptr)
