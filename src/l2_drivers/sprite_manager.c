@@ -25,8 +25,8 @@
 #include <string.h>
 #include <stdio.h>
 
-unsigned short framebuffer[SCREEN_WIDTH * SCREEN_HEIGHT];
-LayeredImage_t layered_images[LAYER_LEVEL_MAX];
+uint16_t framebuffer[SCREEN_WIDTH * SCREEN_HEIGHT];
+LayeredImage_t layered_images[LAYER_MAX];
 unsigned int image_number = 0;
 
 //This should be LayeredImage_rotate90(LayeredImage_t* original_image);
@@ -59,13 +59,48 @@ void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, uint8_t* gpio
         LT24_initialise(&sprite_manager_ptr->gpio_ctx->gpio, screen_address_ptr, &sprite_manager_ptr->lt24_ctx);
         LT24_clearDisplay(sprite_manager_ptr->lt24_ctx, LT24_MAGENTA);
         sprite_manager_ptr->maximum_layers = max_layers;
+        sprite_manager_ptr->layers_shown = max_layers;
+        memset(sprite_manager_ptr->screen_buffer, 0, sizeof(sprite_manager_ptr->screen_buffer));
     }
 }
 
+void SpriteManager_setLayersShown(SpriteManager_t* sprite_manager_ptr, uint8_t layers_shown)
+{
+    sprite_manager_ptr->layers_shown = layers_shown;
+}
+
+void _SpriteManager_mergeSprite(SpriteManager_t* sprite_manager_ptr, Sprite_t sprite, uint8_t layer)
+{
+    //TODO (IT): Add bounds
+    for(size_t y = 0; y < sprite.height; y++)
+    {
+        for(size_t x = 0; x < +sprite.width; x++)
+        {
+            uint16_t sprite_pixel = sprite.pixel_ptr[(y*sprite.width) + x];
+            size_t index = ((y+sprite.y_pos)*SCREEN_WIDTH) + (x+sprite.x_pos);
+            sprite_manager_ptr->screen_buffer[layer][index] |= sprite_pixel;
+        }
+    }
+}
+
+// adjusts layers before they are shown so that can allow for pre-processing
+void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** sprite_list, uint8_t layer)
+{
+    if(layer < DEFAULT_MAX_LAYERS)
+    {
+        // number of sprites either sprites in layer or max sprites per layer
+        size_t number_sprites = sizeof(sprite_list)/sizeof(sprite_list[0]) > MAX_SPRITES_PER_LAYER ? MAX_SPRITES_PER_LAYER : sizeof(sprite_list)/sizeof(sprite_list[0]);
+        for(size_t sprite_index = 0; sprite_index < number_sprites; sprite_index++)
+        {
+            // sprite_manager_ptr->screen_buffer[layer][]
+            _SpriteManager_mergeSprite(sprite_manager_ptr, *sprite_list[sprite_index], layer);
+        };
+    }
+}
 
 //TODO (SLR): Pass as a layered image
 
-void LT24Control_initialiseImage(const unsigned short* image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height) 
+void LT24Control_initialiseImage(const unsigned short* image_ptr, Layer_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height) 
 {
     layered_images[image_number] = (LayeredImage_t)
     {
@@ -82,25 +117,33 @@ void LT24Control_initialiseImage(const unsigned short* image_ptr, LayerLevel_t i
 void LT24Control_executeDisplay(SpriteManager_t* sprite_manager_ptr, int sleep_us)
 {
     memset(framebuffer, 0, sizeof(framebuffer));
-    for (int layer_level = LAYER_LEVEL_BACKGROUND; layer_level < LAYER_LEVEL_MAX; layer_level++)
+    // for (int layer_level = LAYER_BACKGROUND; layer_level < LAYER_MAX; layer_level++)
+    // {
+    //     for (int image_counter = 0; image_counter < image_number; image_counter++)
+    //     {
+    //         if (layer_level == layered_images[image_counter].current_layer)
+    //         {
+    //             for (int y_position = 0; y_position < layered_images[image_counter].height; y_position++)
+    //             {
+    //                 for (int x_position = 0; x_position < layered_images[image_counter].width; x_position++)
+    //                 {
+    //                     int framebuffer_index = (layered_images[image_counter].y + y_position) * SCREEN_WIDTH
+    //                                              + (layered_images[image_counter].x + x_position);
+     
+    //                     int image_index = y_position * layered_images[image_counter].width + x_position;
+     
+    //                     framebuffer[framebuffer_index] = layered_images[image_counter].image_ptr[image_index];
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
+
+    for(size_t i = 0; i < SCREEN_HEIGHT*SCREEN_WIDTH; i++)
     {
-        for (int image_counter = 0; image_counter < image_number; image_counter++)
+        for(size_t layer = 0; layer < sprite_manager_ptr->layers_shown; layer++)
         {
-            if (layer_level == layered_images[image_counter].current_layer)
-            {
-                for (int y_position = 0; y_position < layered_images[image_counter].height; y_position++)
-                {
-                    for (int x_position = 0; x_position < layered_images[image_counter].width; x_position++)
-                    {
-                        int framebuffer_index = (layered_images[image_counter].y + y_position) * SCREEN_WIDTH
-                                                 + (layered_images[image_counter].x + x_position);
-     
-                        int image_index = y_position * layered_images[image_counter].width + x_position;
-     
-                        framebuffer[framebuffer_index] = layered_images[image_counter].image_ptr[image_index];
-                    }
-                }
-            }
+            framebuffer[i] = sprite_manager_ptr->screen_buffer[layer][i];
         }
     }
 

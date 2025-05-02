@@ -25,19 +25,22 @@
 // Dimensions for the LCD screen
 #define SCREEN_WIDTH 240
 #define SCREEN_HEIGHT 320
+
+#define MAX_SPRITES_PER_LAYER 5u
+#define DEFAULT_MAX_LAYERS 10u
  
 typedef enum
 {
-    LAYER_LEVEL_BACKGROUND,
-    LAYER_LEVEL_MIDDLE,
-    LAYER_LEVEL_FRONT,
-    LAYER_LEVEL_MAX
-} LayerLevel_t;
+    LAYER_BACKGROUND,
+    LAYER_MIDDLE,
+    LAYER_FRONT,
+    LAYER_MAX
+} Layer_t;
  
 typedef struct
 {
     const unsigned short* image_ptr;
-    LayerLevel_t current_layer;
+    Layer_t current_layer;
     unsigned int x;
     unsigned int y;
     unsigned int width;
@@ -46,21 +49,29 @@ typedef struct
  
 // Declare framebuffer externally if needed elsewhere
 extern unsigned short framebuffer[SCREEN_WIDTH * SCREEN_HEIGHT];
-extern LayeredImage_t layered_images[LAYER_LEVEL_MAX];
+extern LayeredImage_t layered_images[LAYER_MAX];
 extern unsigned int image_number;
 
 typedef struct 
 {
+    FPGAPIOCtx_t* gpio_ctx;
     LT24Ctx_t* lt24_ctx;
-    uint8_t screen_buffer[SCREEN_WIDTH * SCREEN_HEIGHT]; // used to store all layered info before updating screen (reduced interaction with driver)
+
     uint8_t maximum_layers;
+    uint8_t layers_shown;
+
+    uint8_t layer_sizes[MAX_SPRITES_PER_LAYER]; // used to store number of sprites per layer
+    uint16_t screen_buffer[DEFAULT_MAX_LAYERS][SCREEN_WIDTH * SCREEN_HEIGHT]; // used to store all layered info before updating screen (reduced interaction with driver)
+    
 } SpriteManager_t;
 
 void LayeredImage_rotate90(LayeredImage_t* original_image);
 void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, 
                             uint8_t* gpio_address_ptr, uint32_t* screen_address_ptr
                             , uint8_t max_layers);
-void LT24Control_initialiseImage(const unsigned short* image_ptr, LayerLevel_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+void SpriteManager_setLayersShown(SpriteManager_t* sprite_manager_ptr, uint8_t layers_shown);
+void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** sprite_list, uint8_t layer);
+void LT24Control_initialiseImage(const unsigned short* image_ptr, Layer_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 void LT24Control_executeDisplay(SpriteManager_t* sprite_manager_ptr, int sleep_us);
 void LT24Control_clearAll(SpriteManager_t* sprite_manager_ptr);
 

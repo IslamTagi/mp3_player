@@ -22,7 +22,7 @@
 
 
 #define SPRITE_TYPES(X) \
-    X(karim, 0, 0, 277, 240) \
+    X(karim, 30, 30, 277, 240) \
     X(mono, 0, 320-250, 185, 250) \
     X(trio, 0, 0, 135, 240) \
     X(islamAndMe, 0, 0, 143, 320) \
