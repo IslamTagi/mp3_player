@@ -84,15 +84,16 @@ void _SpriteManager_mergeSprite(SpriteManager_t* sprite_manager_ptr, Sprite_t sp
 }
 
 // adjusts layers before they are shown so that can allow for pre-processing
-void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** sprite_list, uint8_t layer)
+void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** sprite_list,
+                             size_t number_sprites, uint8_t layer)
 {
     if(layer < DEFAULT_MAX_LAYERS)
     {
         // number of sprites either sprites in layer or max sprites per layer
-        size_t number_sprites = sizeof(sprite_list)/sizeof(sprite_list[0]) > MAX_SPRITES_PER_LAYER ? MAX_SPRITES_PER_LAYER : sizeof(sprite_list)/sizeof(sprite_list[0]);
+
         for(size_t sprite_index = 0; sprite_index < number_sprites; sprite_index++)
         {
-            // sprite_manager_ptr->screen_buffer[layer][]
+            printf("Printing sprite: %d\n", sprite_index);
             _SpriteManager_mergeSprite(sprite_manager_ptr, *sprite_list[sprite_index], layer);
         };
     }
@@ -117,28 +118,6 @@ void LT24Control_initialiseImage(const unsigned short* image_ptr, Layer_t image_
 void LT24Control_executeDisplay(SpriteManager_t* sprite_manager_ptr, int sleep_us)
 {
     memset(framebuffer, 0, sizeof(framebuffer));
-    // for (int layer_level = LAYER_BACKGROUND; layer_level < LAYER_MAX; layer_level++)
-    // {
-    //     for (int image_counter = 0; image_counter < image_number; image_counter++)
-    //     {
-    //         if (layer_level == layered_images[image_counter].current_layer)
-    //         {
-    //             for (int y_position = 0; y_position < layered_images[image_counter].height; y_position++)
-    //             {
-    //                 for (int x_position = 0; x_position < layered_images[image_counter].width; x_position++)
-    //                 {
-    //                     int framebuffer_index = (layered_images[image_counter].y + y_position) * SCREEN_WIDTH
-    //                                              + (layered_images[image_counter].x + x_position);
-     
-    //                     int image_index = y_position * layered_images[image_counter].width + x_position;
-     
-    //                     framebuffer[framebuffer_index] = layered_images[image_counter].image_ptr[image_index];
-    //                 }
-    //             }
-    //         }
-    //     }
-    // }
-
     for(size_t i = 0; i < SCREEN_HEIGHT*SCREEN_WIDTH; i++)
     {
         for(size_t layer = 0; layer < sprite_manager_ptr->layers_shown; layer++)
