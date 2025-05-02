@@ -65,6 +65,35 @@ HpsErr_t _ButtonTask_fillLeds(ButtonTask_t* button_task_ptr, void* data_context_
     return ERR_SUCCESS;
 }
 
+HpsErr_t _ButtonTask_IncrementLayers(ButtonTask_t* button_task_ptr, void* data_context_ptr)
+{
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+    if(false == data_model_ptr->display.increment_direction)
+    {
+        data_model_ptr->display.layers_shown++;
+    }
+    else if (data_model_ptr->display.layers_shown >= 1)
+    {
+        data_model_ptr->display.layers_shown--;
+    }
+
+    return ERR_SUCCESS;
+}
+
+HpsErr_t _ButtonTask_ToggletLayerIncrementDirection(void* task_context_ptr, void* data_context_ptr)
+{
+    ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+    bool direction = true;
+    if(true == data_model_ptr->display.increment_direction)
+    {
+        direction = false;
+    }
+    data_model_ptr->display.increment_direction = direction;
+
+    return ERR_SUCCESS;
+}
+
 void _void_func(void* param1, void* param2){return;}
 
 // functions of one button
@@ -92,16 +121,30 @@ ButtonFunctions_t _button2_functions_list[] =
            (ButtonGenericFunction_t)&_ButtonTask_switchState
     }
 };
+ButtonFunctions_t _button3_functions_list[] =
+{
+    {SYSTEM_STATE_VOLUME,
+            (ButtonGenericFunction_t)&_ButtonTask_IncrementLayers,
+            (ButtonGenericFunction_t)&_void_func,
+            (ButtonGenericFunction_t)&_ButtonTask_ToggletLayerIncrementDirection},
+    {SYSTEM_STATE_TEST,
+        (ButtonGenericFunction_t)&_ButtonTask_IncrementLayers,
+        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_ButtonTask_ToggletLayerIncrementDirection
+    }
+};
 
 ButtonFunctions_t* _button_functions_table[NUM_BUTTONS] = 
 {
     _button_functions_list,
-    _button2_functions_list
+    _button2_functions_list,
+    _button3_functions_list
 };
 
 _Static_assert(
     sizeof(_button_functions_list) / sizeof(_button_functions_list[0]) == SYSTEM_STATE_COUNT
-    && sizeof(_button2_functions_list) / sizeof(_button2_functions_list[0]) == SYSTEM_STATE_COUNT,
+    && sizeof(_button2_functions_list) / sizeof(_button2_functions_list[0]) == SYSTEM_STATE_COUNT
+    && sizeof(_button3_functions_list) / sizeof(_button3_functions_list[0]) == SYSTEM_STATE_COUNT,
     "Mismatch between SystemState_t enum and _button_functions_list entries"
 );
 
@@ -146,8 +189,10 @@ void ButtonTask_start(void* task_context_ptr, void* data_context_ptr)
                             SYSTEM_STATE_COUNT,
                             button_context_ptr);
     ButtonManager_setAllFunctionContext(&button_task_ptr->button_manager, button_task_ptr);
-    ButtonManager_initialiseButtonFunctionList(&button_task_ptr->button_manager, 0, _button_functions_table[0]);
-    ButtonManager_initialiseButtonFunctionList(&button_task_ptr->button_manager, 1, _button_functions_table[1]);
+    for(uint8_t i=0; i<NUM_BUTTONS; i++)
+    {
+        ButtonManager_initialiseButtonFunctionList(&button_task_ptr->button_manager, i, _button_functions_table[i]);
+    }
 }
 
 void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)

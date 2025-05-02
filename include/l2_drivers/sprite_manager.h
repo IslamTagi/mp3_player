@@ -71,12 +71,12 @@ void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr,
                             , uint8_t max_layers);
 void SpriteManager_setLayersShown(SpriteManager_t* sprite_manager_ptr, uint8_t layers_shown);
 void SpriteManager_clearLayer(SpriteManager_t* sprite_manager_ptr, uint8_t layer);
+void SpriteManager_clearAll(SpriteManager_t* sprite_manager_ptr);
 void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** sprite_list,
                                 size_t number_sprites, uint8_t layer);
+void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr);
 
 void LT24Control_initialiseImage(const unsigned short* image_ptr, Layer_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
-void LT24Control_executeDisplay(SpriteManager_t* sprite_manager_ptr, int sleep_us);
-void LT24Control_clearAll(SpriteManager_t* sprite_manager_ptr);
 
 #endif /*L2_DRIVERS__SPRITE_MANAGER_H_*/
  

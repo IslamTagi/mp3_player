@@ -25,6 +25,8 @@
 #include <string.h>
 #include <stdio.h>
 
+#define EMPTY_PIXEL 0u
+
 uint16_t framebuffer[SCREEN_WIDTH * SCREEN_HEIGHT];
 LayeredImage_t layered_images[LAYER_MAX];
 unsigned int image_number = 0;
@@ -60,7 +62,7 @@ void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, uint8_t* gpio
         LT24_clearDisplay(sprite_manager_ptr->lt24_ctx, LT24_MAGENTA);
         sprite_manager_ptr->maximum_layers = max_layers;
         sprite_manager_ptr->layers_shown = max_layers;
-        memset(sprite_manager_ptr->screen_buffer, 0, sizeof(sprite_manager_ptr->screen_buffer));
+        SpriteManager_clearAll(sprite_manager_ptr);
     }
 }
 
@@ -87,8 +89,13 @@ void SpriteManager_clearLayer(SpriteManager_t* sprite_manager_ptr, uint8_t layer
 {
     if (layer < DEFAULT_MAX_LAYERS)
     {
-        memset(sprite_manager_ptr->screen_buffer[layer], 0, SCREEN_WIDTH * SCREEN_HEIGHT * sizeof(uint16_t));
+        memset(sprite_manager_ptr->screen_buffer[layer], EMPTY_PIXEL, SCREEN_WIDTH * SCREEN_HEIGHT * sizeof(uint16_t));
     }
+}
+
+void SpriteManager_clearAll(SpriteManager_t* sprite_manager_ptr)
+{
+    memset(sprite_manager_ptr->screen_buffer, EMPTY_PIXEL, sizeof(sprite_manager_ptr->screen_buffer));
 }
 
 // adjusts layers before they are shown so that can allow for pre-processing
@@ -122,19 +129,26 @@ void LT24Control_initialiseImage(const unsigned short* image_ptr, Layer_t image_
  image_number++;
 }
 
-void LT24Control_executeDisplay(SpriteManager_t* sprite_manager_ptr, int sleep_us)
+void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr)
 {
     memset(framebuffer, 0, sizeof(framebuffer));
-    for(size_t i = 0; i < SCREEN_HEIGHT*SCREEN_WIDTH; i++)
+    for (size_t i = 0; i < SCREEN_HEIGHT * SCREEN_WIDTH; i++)
     {
-        for(size_t layer = 0; layer < sprite_manager_ptr->layers_shown; layer++)
+        framebuffer[i] = EMPTY_PIXEL;  // Start with transparent/empty
+
+        for (uint8_t layer = sprite_manager_ptr->layers_shown; layer >= 0; layer--)
         {
-            framebuffer[i] = sprite_manager_ptr->screen_buffer[layer][i];
+            uint16_t pixel = sprite_manager_ptr->screen_buffer[layer][i];
+
+            if (pixel != EMPTY_PIXEL)
+            {
+                framebuffer[i] = pixel;
+                break;  // Topmost non-empty pixel found
+            }
         }
     }
 
     LT24_copyFrameBuffer(sprite_manager_ptr->lt24_ctx, framebuffer, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
-    usleep(sleep_us);
 }
 
 void LT24Control_clearAll(SpriteManager_t* sprite_manager_ptr) 

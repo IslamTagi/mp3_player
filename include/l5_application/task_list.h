@@ -21,7 +21,7 @@
 #include "l5_application/application_context.h"
 
 #define TASK_LIST(X) \
-    X(Button, 10000) \
+    X(Button, 2000) \
     X(LED, 10000000) \
     X(Display, 10000) \
     // X(Audio, 1000) \

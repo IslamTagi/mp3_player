@@ -46,6 +46,11 @@ typedef struct
         bool clear_leds;
         bool fill_leds;
     } led;
+    struct
+    {
+        bool increment_direction;
+        uint8_t layers_shown;
+    } display;
     SystemState_t system_state;
 
 } DataModel_t;
