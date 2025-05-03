@@ -35,11 +35,7 @@
 typedef struct
 {
     volatile uint32_t* base_address_ptr;
-    WM8731Ctx_t*  audio;
-    HPSGPIOCtx_t* gpio;
-    HPSI2CCtx_t*  hpsi2c;
-    SineTone_t* sine_tone;
-    
+    MP3Player_t* mp3_player_ptr;
 } AudioTask_t;
 
 void AudioTask_start(void* task_context_ptr, void* data_context_ptr);

@@ -25,11 +25,26 @@
 #include "Util/error.h"
 #include "DE1SoC_Addresses/DE1SoC_Addresses.h"
 
+typedef struct 
+{
+    bool     play;
+    uint32_t step_size;
+    uint32_t current_step; 
+    uint32_t size;
+    uint23_t* data_ptr;
+} SongPlayer_t;
+
 typedef struct {
-    WM8731Ctx_t* audio;
+    WM8731Ctx_t* audio_driver;
+    SongPlayer_t* song_player;
 } MP3Player_t;
 
 //Initialise MP3 Player
 HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, void* base);
+
+HpsErr_t MP3Player_play(MP3Player_t* context_ptr);
+HpsErr_t MP3Player_setStepSize(MP3Player_t* context_ptr);
+HpsErr_t MP3Player_setSong(MP3Player_t* context_ptr);
+HpsErr_t MP3Player_executeSong(MP3Player_t* context_ptr, bool* song_finished);
 
 #endif /*L2_DRIVERS__MP3_PLAYER_H_*/

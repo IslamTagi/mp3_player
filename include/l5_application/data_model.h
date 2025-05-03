@@ -32,7 +32,12 @@ typedef struct
     {
         uint32_t current;
     } time;
-    
+    struct
+    {
+        SongPlayer_t player;
+        uint8_t selected;
+    } song;
+
 } DataModel_t;
 
 static DataModel_t data_model;
