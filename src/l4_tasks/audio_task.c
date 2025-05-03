@@ -35,6 +35,8 @@ void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
     HPS_I2C_initialise(LSC_BASE_I2C_GENERAL, I2C_SPEED_STANDARD, &context_ptr->hpsi2c);
     WM8731_initialise(LSC_BASE_AUDIOCODEC, &context_ptr->hpsi2c->i2c, &context_ptr->audio);
 
+
+    status = WM8731_writeRegister(context_ptr->audio, WM8731_REG_DGTLPATHCNTRL, 0x04); // Change to 44.1kHz sample rate to match MP3
     status = WM8731_clearFIFO(context_ptr->audio, true,true); // Clear both FIFOs
     status = WM8731_getSampleRate(context_ptr->audio, &sampleRate);
 
@@ -69,6 +71,15 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
     unsigned int fifo_space_available;
     status = WM8731_getFIFOSpace(context_ptr->audio, &fifo_space_available);
 
+    if (fifo_space_available) {
+    	unsigned int idx = tone->samples_index;
+
+		WM8731_writeSample(context_ptr->audio,*tone->audio_samples[idx], *tone->audio_samples[idx]);
+
+		tone->samples_index = (tone->samples_index + 1) % tone->samples_size;
+    }
+
+    /*
     do{
         unsigned int idx = tone->samples_index;
 
@@ -79,7 +90,7 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
         WM8731_getFIFOSpace(context_ptr->audio, &fifo_space_available);
 
 
-    } while (fifo_space_available > 0);
+    } while (fifo_space_available > 0); */
 }
 
 void AudioTask_stop(void* task_context_ptr, void* data_context_ptr)
