@@ -24,6 +24,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
+#include "l2_drivers/mp3_player.h"
 
 // breaking coding conventions to match xmacro requirements
 typedef struct

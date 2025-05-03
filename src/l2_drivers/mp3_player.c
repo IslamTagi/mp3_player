@@ -43,11 +43,11 @@
  	//  Initialising IP core audio driver
  	status = WM8731_initialise(base, &hpsi2c->i2c, &((*context_dptr)->audio_driver));
     status = WM8731_writeRegister(context->audio_driver, WM8731_REG_DGTLPATHCNTRL, 0x04); // Change to 44.1kHz sample rate to match MP3
- 	if (ERR_IS_ERROR(status)) return status;
+    if (ERR_IS_ERROR(status)) return status;
  
  
  	//  Clearing FIFO for further reading
- 	status = WM8731_clearFIFO((*context_dptr)->audio, true,true);
+// 	status = WM8731_clearFIFO((*context_dptr)->audio, true,true);
  	if (ERR_IS_ERROR(status)) return status;
  
  	return ERR_SUCCESS;

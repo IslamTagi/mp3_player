@@ -31,7 +31,7 @@ typedef struct
     uint32_t step_size;
     uint32_t current_step; 
     uint32_t size;
-    uint23_t* data_ptr;
+    uint32_t* data_ptr;
 } SongPlayer_t;
 
 typedef struct {
@@ -41,7 +41,6 @@ typedef struct {
 
 //Initialise MP3 Player
 HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, void* base);
-
 HpsErr_t MP3Player_play(MP3Player_t* context_ptr);
 HpsErr_t MP3Player_setStepSize(MP3Player_t* context_ptr);
 HpsErr_t MP3Player_setSong(MP3Player_t* context_ptr);
