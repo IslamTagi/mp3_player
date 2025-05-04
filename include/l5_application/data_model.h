@@ -63,7 +63,29 @@ typedef struct
 
 } DataModel_t;
 
-void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
 SystemState_t DataModel_getSystemState(DataModel_t data_model);
+void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
+
+// interact with volume
+void DataModel_incrementVolume(DataModel_t* data_model_ptr);
+void DataModel_decrementVolume(DataModel_t* data_model_ptr);
+void DataModel_multiIncrementVolume(DataModel_t* data_model_ptr);
+void DataModel_multiDecrementVolume(DataModel_t* data_model_ptr);
+void DataModel_setVolume(DataModel_t* data_model_ptr);
+
+// interact with songs
+void DataModel_pauseSong(DataModel_t* data_model_ptr);
+void DataModel_playSong(DataModel_t* data_model_ptr);
+bool DataModel_getSongPlaying(DataModel_t* data_model_ptr);
+void DataModel_skipSong(DataModel_t* data_model_ptr);
+void DataModel_restartSong(DataModel_t* data_model_ptr);
+void DataModel_forwardJump(DataModel_t* data_model_ptr);
+void DataModel_backwardJump(DataModel_t* data_model_ptr);
+
+// interact with menus - MODIFY & LIBRARY
+SystemState_t DataModel_getMenuOption(DataModel_t* data_model_ptr);
+void DataModel_setMenuOption(DataModel_t* data_model_ptr);
+void DataModel_nextMenuOption(DataModel_t* data_model_ptr);
+void DataModel_previousMenuOption(DataModel_t* data_model_ptr);
 
 #endif /*L5_APPLICATION__DATA_MODEL_H_*/

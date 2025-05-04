@@ -24,14 +24,79 @@
 #include "l5_application/data_model.h"
 
 
+SystemState_t DataModel_getSystemState(DataModel_t data_model)
+{
+    return data_model.system_state;
+}
+
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state)
 {
     data_model_ptr->system_state = system_state;
 }
 
-SystemState_t DataModel_getSystemState(DataModel_t data_model)
+void DataModel_singleIncrementVolume(DataModel_t* data_model_ptr)
 {
-    return data_model.system_state;
+    if (data_model_ptr->song.player.volume < 100)
+    {
+        data_model_ptr->song.player.volume += 1;
+    }
+    else
+    {
+        data_model_ptr->song.player.volume = 100; // Default to 100 if the volume exceeds the limit
+    }
+}
+
+void DataModel_singleDecrementVolume(DataModel_t* data_model_ptr)
+{
+    if (data_model_ptr->song.player.volume > 0)
+    {
+        data_model_ptr->song.player.volume -= 1;
+    }
+    else
+    {
+        data_model_ptr->song.player.volume = 0; // Default to 0 if the volume goes below the limit
+    }
+}
+
+void DataModel_multiIncrementVolume(DataModel_t* data_model_ptr)
+{
+    // TODO: implement logic
+}
+
+void DataModel_multiDecrementVolume(DataModel_t* data_model_ptr)
+{
+    // TODO: implement logic
+}
+
+void DataModel_setVolume(DataModel_t* data_model_ptr, uint8_t volume)
+{
+    data_model_ptr->song.player.volume = volume;
+}
+void DataModel_pauseSong(DataModel_t* data_model_ptr)
+{
+    // TODO: pending approval
+    data_model_ptr->song.player.play = false;
+}
+
+void DataModel_playSong(DataModel_t* data_model_ptr)
+{
+    // TODO: pending approval
+    data_model_ptr->song.player.play = true;
+}
+
+bool DataModel_getSongPlaying(DataModel_t* data_model_ptr)
+{
+    return data_model_ptr->song.player.play;
+}
+
+void DataModel_skipSong(DataModel_t* data_model_ptr)
+{
+    // TODO: implement logic
+}
+
+void DataModel_restartSong(DataModel_t* data_model_ptr)
+{
+    // TODO: implement logic
 }
 
 void DataModel_forwardJump(DataModel_t* data_model_ptr)
@@ -46,26 +111,31 @@ void DataModel_backwardJump(DataModel_t* data_model_ptr)
     //  TODO: add error handling for overflow
 }
 
-void DataModel_incrementVolume(DataModel_t* data_model_ptr)
+SystemState_t DataModel_getMenuOption(DataModel_t* data_model)
 {
-    if (data_model_ptr->song.player.volume < 100)
-    {
-        data_model_ptr->song.player.volume += 1;
-    }
-    else
-    {
-        data_model_ptr->song.player.volume = 100; // Default to 100 if the volume exceeds the limit
-    }
+    // TODO: implement logic
 }
 
-void DataModel_decrementVolume(DataModel_t* data_model_ptr) 
+void DataModel_setMenuOption(DataModel_t* data_model_ptr)
 {
-    if (data_model_ptr->song.player.volume > 0)
-    {
-        data_model_ptr->song.player.volume -= 1;
-    }
-    else
-    {
-        data_model_ptr->song.player.volume = 0; // Default to 0 if the volume goes below the limit
-    }
+    // TODO: implement logic
+}
+
+void DataModel_nextMenuOption(DataModel_t* data_model_ptr)
+{
+    // TODO: implement logic
+}
+
+void DataModel_previousMenuOption(DataModel_t* data_model_ptr)
+{
+    // TODO: implement logic
+}
+void DataModel_continuousNextMenuOption(DataModel_t* data_model_ptr)
+{
+    // TODO: implement logic
+}
+
+void DataModel_continuousPreviousMenuOption(DataModel_t* data_model_ptr)
+{
+    // TODO: implement logic
 }

@@ -120,6 +120,23 @@ HpsErr_t _ButtonTask_setSystemStateLibrary(void* task_context_ptr, void* data_co
     return ERR_SUCCESS;
 }
 
+HpsErr_t _ButtonTask_togglePausePlayState(void* task_context_ptr, void* data_context_ptr)
+{
+    ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
+    if(true == DataModel_getSongPlaying(data_model_ptr))
+    {
+        DataModel_pauseSong(data_model_ptr);
+    }
+    else
+    {
+        DataModel_playSong(data_model_ptr);
+    }
+
+    return ERR_SUCCESS;
+}
+
 void _void_func(void* param1, void* param2){return;}
 
 // functions of one button
@@ -127,7 +144,7 @@ ButtonFunctions_t _button_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
         (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): pause/play icon is depressed, otherwise void
-        (ButtonGenericFunction_t)&_void_func,                       // TODO (IT): find out why can't be NULL // TODO (AD): toggle pause/play
+        (ButtonGenericFunction_t)&_ButtonTask_togglePausePlayState, // TODO (IT): find out why can't be NULL
         (ButtonGenericFunction_t)&_ButtonTask_setSystemStateLibrary
     },
     {SYSTEM_STATE_MODIFY,
@@ -173,7 +190,7 @@ ButtonFunctions_t _button3_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
         (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): backward 10 seconds and pause
-        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): play
+        (ButtonGenericFunction_t)&_ButtonTask_togglePausePlayState, // TODO (AD): play
         (ButtonGenericFunction_t)&_void_func                        // TODO (AD): restart song
     },
     {SYSTEM_STATE_MODIFY,
