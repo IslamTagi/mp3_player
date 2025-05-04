@@ -15,7 +15,7 @@
 */
 
 #include "l5_application/task_list.h"
-#include "l5_application/data_model.h"
+#include "l5_application/data_model_definition.h"
 
 #define DEFINE_TASK(PascalName, period) \
 { \

@@ -15,6 +15,8 @@
 */
 
 #include "l4_tasks/audio_task.h"
+#include "l5_application/data_model.h"
+
 
 // Global Variables
 HpsErr_t status;

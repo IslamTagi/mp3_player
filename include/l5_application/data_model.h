@@ -14,6 +14,7 @@
  *
  * Date       | Changes
  * -----------+----------------------------------
+ * 15.04.2025 | Isolated Data model definition
  * 12.04.2025 | Creation of Data Model
  *
 */
@@ -25,8 +26,17 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include "l2_drivers/mp3_player.h"
+#include "l5_application/application_context.h"
 
-// breaking coding conventions to match xmacro requirements
+typedef enum
+{
+    SYSTEM_STATE_IDLE,
+    SYSTEM_STATE_MODIFY,
+    SYSTEM_STATE_LIBRARY,
+    SYSTEM_STATE_VOLUME,
+    SYSTEM_STATE_COUNT
+} SystemState_t;
+
 typedef struct
 {
     struct
@@ -38,10 +48,22 @@ typedef struct
         SongPlayer_t player;
         uint8_t selected;
     } song;
+    struct
+    {
+        LEDShift_t* direction;
+        bool clear_leds;
+        bool fill_leds;
+    } led;
+    struct
+    {
+        bool increment_direction;
+        uint8_t layers_shown;
+    } display;
+    SystemState_t system_state;
 
 } DataModel_t;
 
-static DataModel_t data_model;
-
+void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
+SystemState_t DataModel_getSystemState(DataModel_t data_model);
 
 #endif /*L5_APPLICATION__DATA_MODEL_H_*/
