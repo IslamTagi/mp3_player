@@ -126,93 +126,93 @@ void _void_func(void* param1, void* param2){return;}
 ButtonFunctions_t _button_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
-        (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection,
-        (ButtonGenericFunction_t)&_void_func, //TODO (IT): find out why can't be NULL
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): pause/play icon is depressed, otherwise void
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (IT): find out why can't be NULL // TODO (AD): toggle pause/play
         (ButtonGenericFunction_t)&_ButtonTask_setSystemStateLibrary
     },
     {SYSTEM_STATE_MODIFY,
-        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): select option
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): transition to one of the states (VOLUME, BRIGHTNESS, etc.)
         (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
     },
     {SYSTEM_STATE_LIBRARY,
-        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): select option
+        (ButtonGenericFunction_t)&_ButtonTask_setSystemStateIdle,
         (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
     },
     {SYSTEM_STATE_VOLUME,
-        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-        (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): MAYBE volume+ icon is depressed, otherwise void
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): volume is incremented by 1
+        (ButtonGenericFunction_t)&_void_func                        // TODO (AD): MAYBE continual increment, otherwise void
     }
 };
 ButtonFunctions_t _button2_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
-        (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection,
-        (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): forward 10 seconds and pause
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): play
+        (ButtonGenericFunction_t)&_void_func                        // TODO (AD): skip song
     },
     {SYSTEM_STATE_MODIFY,
-        (ButtonGenericFunction_t)&_ButtonTask_clearLeds,
-        (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): scroll down by 1
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): stop scrolling
+        (ButtonGenericFunction_t)&_void_func                        // TODO (AD): MAYBE continual scroll down, otherwise void
     },
     {SYSTEM_STATE_LIBRARY,
-        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-        (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): scroll down by 1
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): stop scrolling
+        (ButtonGenericFunction_t)&_void_func                        // TODO (AD): MAYBE continual scroll down, otherwise void
     },
     {SYSTEM_STATE_VOLUME,
-        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-        (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): MAYBE volume+ icon is depressed, otherwise void
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): volume is decremented by 1
+        (ButtonGenericFunction_t)&_void_func                        // TODO (AD): MAYBE continual decrement, otherwise void
     }
 };
 ButtonFunctions_t _button3_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
-        (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection,
-        (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): backward 10 seconds and pause
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): play
+        (ButtonGenericFunction_t)&_void_func                        // TODO (AD): restart song
     },
     {SYSTEM_STATE_MODIFY,
-        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-        (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): scroll up by 1
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): stop scrolling
+        (ButtonGenericFunction_t)&_void_func                        // TODO (AD): MAYBE continual scroll up, otherwise void
     },
     {SYSTEM_STATE_LIBRARY,
-        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-        (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): scroll up by 1
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): stop scrolling
+        (ButtonGenericFunction_t)&_void_func                        // TODO (AD): MAYBE continual scroll up, otherwise void
     },
     {SYSTEM_STATE_VOLUME,
-        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): MAYBE return (I) icon is depressed, otherwise void
         (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_void_func
     }
 };
 ButtonFunctions_t _button4_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
-        (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection,
+        (ButtonGenericFunction_t)&_void_func,                        // TODO (AD): MAYBE MODIFY (M) button is depressed, otherwise void
         (ButtonGenericFunction_t)&_ButtonTask_setSystemStateModify,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_void_func
     },
     {SYSTEM_STATE_MODIFY,
-        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_void_func,                        // TODO (AD): MAYBE return (I) button is depressed, otherwise void
         (ButtonGenericFunction_t)&_ButtonTask_setSystemStateIdle,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_void_func
     },
     {SYSTEM_STATE_LIBRARY,
-        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_void_func,                        // TODO (AD): MAYBE return (I) button is depressed, otherwise void
         (ButtonGenericFunction_t)&_ButtonTask_setSystemStateIdle,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_void_func
     },
     {SYSTEM_STATE_VOLUME,
-        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
         (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_void_func
     }
 };
 
