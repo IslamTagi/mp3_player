@@ -47,10 +47,9 @@
  
  
  	//  Clearing FIFO for further reading
- 	status = WM8731_clearFIFO((*context_dptr)->audio, true,true);
+ 	status = WM8731_clearFIFO((*context_dptr)->audio_driver, true,true);
  	if (ERR_IS_ERROR(status)) return status;
  
  	return ERR_SUCCESS;
  }
- 
  
