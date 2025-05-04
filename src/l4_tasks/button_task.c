@@ -126,24 +126,24 @@ void _void_func(void* param1, void* param2){return;}
 ButtonFunctions_t _button_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
-            (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection,
-            (ButtonGenericFunction_t)&_void_func, //TODO (IT): find out why can't be NULL
-            (ButtonGenericFunction_t)&_ButtonTask_setSystemStateLibrary
+        (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection,
+        (ButtonGenericFunction_t)&_void_func, //TODO (IT): find out why can't be NULL
+        (ButtonGenericFunction_t)&_ButtonTask_setSystemStateLibrary
     },
     {SYSTEM_STATE_MODIFY,
-           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-           (ButtonGenericFunction_t)&_void_func,
-           (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_ButtonTask_switchState
     },
     {SYSTEM_STATE_LIBRARY,
-           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-           (ButtonGenericFunction_t)&_void_func,
-           (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_ButtonTask_switchState
     },
     {SYSTEM_STATE_VOLUME,
-           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-           (ButtonGenericFunction_t)&_void_func,
-           (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_ButtonTask_switchState
     }
 };
 ButtonFunctions_t _button2_functions_list[] =
@@ -159,14 +159,14 @@ ButtonFunctions_t _button2_functions_list[] =
         (ButtonGenericFunction_t)&_ButtonTask_switchState
     },
     {SYSTEM_STATE_LIBRARY,
-           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-           (ButtonGenericFunction_t)&_void_func,
-           (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_ButtonTask_switchState
     },
     {SYSTEM_STATE_VOLUME,
-           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-           (ButtonGenericFunction_t)&_void_func,
-           (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_ButtonTask_switchState
     }
 };
 ButtonFunctions_t _button3_functions_list[] =
@@ -182,14 +182,14 @@ ButtonFunctions_t _button3_functions_list[] =
         (ButtonGenericFunction_t)&_ButtonTask_switchState
     },
     {SYSTEM_STATE_LIBRARY,
-           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-           (ButtonGenericFunction_t)&_void_func,
-           (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_ButtonTask_switchState
     },
     {SYSTEM_STATE_VOLUME,
-           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-           (ButtonGenericFunction_t)&_void_func,
-           (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_ButtonTask_switchState
     }
 };
 ButtonFunctions_t _button4_functions_list[] =
@@ -205,14 +205,14 @@ ButtonFunctions_t _button4_functions_list[] =
         (ButtonGenericFunction_t)&_ButtonTask_switchState
     },
     {SYSTEM_STATE_LIBRARY,
-           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-           (ButtonGenericFunction_t)&_void_func,
-           (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_ButtonTask_setSystemStateIdle,
+        (ButtonGenericFunction_t)&_ButtonTask_switchState
     },
     {SYSTEM_STATE_VOLUME,
-           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
-           (ButtonGenericFunction_t)&_void_func,
-           (ButtonGenericFunction_t)&_ButtonTask_switchState
+        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_ButtonTask_switchState
     }
 };
 
