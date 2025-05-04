@@ -40,7 +40,6 @@ typedef struct {
 typedef struct {
 	double frequency;
 	double amplitude;
-
 } SineWave_t;
 
 //  inc:   step size of NCO
@@ -49,8 +48,9 @@ typedef struct {
 	SineWave_t* waveform;
 	double inc;
 	double phase;
-	TransportControl_t* tranport_control;
-
+	int32_t samples_index;
+	int32_t samples_size;
+    signed int* audio_samples[1000];
 } SineTone_t;
 
 typedef struct {

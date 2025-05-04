@@ -24,6 +24,7 @@
 #include "l4_tasks/led_task.h"
 #include "l4_tasks/audio_task.h"
 #include "l4_tasks/button_task.h"
+#include "l4_tasks/display_task.h"
 
 // breaking coding conventions to match xmacro requirements
 static LEDTask_t ApplicationContext_LED =
@@ -42,6 +43,12 @@ static ButtonTask_t ApplicationContext_Button =
 {
     .base_address_ptr = (uint32_t*)LSC_BASE_KEYS,
 
+};
+
+static DisplayTask_t ApplicationContext_Display =
+{
+    .gpio_address_ptr = (uint8_t*)LSC_BASE_GPIO_JP1,
+    .screen_address_ptr = (uint32_t*)LSC_BASE_LT24HWDATA,
 };
 
 #endif /*L5_APPLICATION__APPLICATION_CONTEXT_H_*/

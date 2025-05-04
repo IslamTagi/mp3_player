@@ -22,7 +22,7 @@
 #include "l1_hal/de1soc_buttons.h"
 #include "l2_drivers/button_manager.h"
 
-#define NUM_BUTTONS 2
+#define NUM_BUTTONS 4
 
 typedef struct
 {

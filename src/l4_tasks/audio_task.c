@@ -14,72 +14,62 @@
  *
 */
 
-#include "Util/bit_helpers.h"
 #include "l4_tasks/audio_task.h"
 #include "l5_application/data_model.h"
 
 
-#define TOTAL_NUMBER_OF_HARMONICS	2
-
-float harmonics[][2] = 
-{
-    {1800.0, 10}
-};
-
-TransportControl_t PLAY_LEFT = 
-{
-    .play = ON,
-    .right_speaker = OFF,
-    .left_speaker = ON
-};
-
-TransportControl_t PLAY_RIGHT = 
-{
-    .play = ON,
-    .right_speaker = ON,
-    .left_speaker = OFF
-};
-
-TransportControl_t PLAY_STEREO = 
-{
-    .play = ON,
-    .right_speaker = ON,
-    .left_speaker = ON
-};
-
-TransportControl_t TURN_OFF = 
-{
-    .play = OFF,
-    .right_speaker = OFF,
-    .left_speaker = OFF
-};
-
+// Global Variables
 HpsErr_t status;
 _Bool fifo_space_available;
-SineGenerator_t*  sine_generator_ptr;
+unsigned int sampleRate;
+double inc;
+double ampl;
+double phase;
 
-
+//Drivers
 
 void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
 {
-    SineGenerator_initialise(&sine_generator_ptr, LSC_BASE_AUDIOCODEC, sizeof(harmonics)/sizeof(harmonics[0]));
-    
-    status = SineGenerator_createNotes(sine_generator_ptr, harmonics);
-    SineGenerator_editNote(sine_generator_ptr, 1200.0, PLAY_STEREO);
-    SineGenerator_editNote(sine_generator_ptr, 1800.0, PLAY_STEREO);
+    /*
+    AudioTask_t* context_ptr = (AudioTask_t*)task_context_ptr;
+
+    //Initialise Drivers
+    status = MP3Player_initialise(&(context_ptr->mp3_player_ptr), context_ptr->base_address_ptr);
+    //status = WM8731_getSampleRate(context_ptr->audio, &sampleRate); */
+
 }
 
 void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
 {
-    status = SineGenerator_isFifoSpaceAvailable(sine_generator_ptr, &fifo_space_available);
+    /*
+    AudioTask_t* context_ptr = (AudioTask_t*)task_context_ptr;
+    //SineTone_t* tone = context_ptr->sine_tone;
+    //WM8731Ctx_t* audio_driver = context_ptr->audio;
 
-    //If there is space in the write FIFO for both channels:
-    if (fifo_space_available)
-    {
-        SineGenerator_play(sine_generator_ptr);
+    // Check if the FIFO is empty
+    unsigned int fifo_space_available;
+    status = WM8731_getFIFOSpace(audio_driver, &fifo_space_available);
+
+    if (fifo_space_available) {
+    	unsigned int idx = tone->samples_index;
+
+		//WM8731_writeSample(context_ptr->audio,*tone->audio_samples[idx], *tone->audio_samples[idx]);
+
+		tone->samples_index = (tone->samples_index + 1) % tone->samples_size;
     }
 
+    /*
+    do{
+        unsigned int idx = tone->samples_index;
 
+        WM8731_writeSample(context_ptr->audio,*tone->audio_samples[idx], *tone->audio_samples[idx]);
+        
+        tone->samples_index = (tone->samples_index + 1) % tone->samples_size;
+
+        WM8731_getFIFOSpace(context_ptr->audio, &fifo_space_available);
+
+
+    } while (fifo_space_available > 0); */
 }
 
 void AudioTask_stop(void* task_context_ptr, void* data_context_ptr)
