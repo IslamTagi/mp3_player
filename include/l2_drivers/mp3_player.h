@@ -30,8 +30,9 @@ typedef struct
     bool     play;
     uint32_t step_size;
     uint32_t current_step; 
-    uint32_t size;
+    uint32_t  size;
     uint32_t* data_ptr;
+    uint8_t  volume;
 } SongPlayer_t;
 
 typedef struct {

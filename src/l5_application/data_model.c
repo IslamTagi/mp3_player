@@ -34,3 +34,38 @@ SystemState_t DataModel_getSystemState(DataModel_t data_model)
     return data_model.system_state;
 }
 
+void DataModel_forwardJump(DataModel_t* data_model_ptr)
+{
+    data_model_ptr->song.player.current_step += 410000;
+    //  TODO: add error handling for overflow
+}
+
+void DataModel_backwardJump(DataModel_t* data_model_ptr)
+{
+    data_model_ptr->song.player.current_step -= 410000;
+    //  TODO: add error handling for overflow
+}
+
+void DataModel_incrementVolume(DataModel_t* data_model_ptr)
+{
+    if (data_model_ptr->song.player.volume < 100)
+    {
+        data_model_ptr->song.player.volume += 1;
+    }
+    else
+    {
+        data_model_ptr->song.player.volume = 100; // Default to 100 if the volume exceeds the limit
+    }
+}
+
+void DataModel_decrementVolume(DataModel_t* data_model_ptr) 
+{
+    if (data_model_ptr->song.player.volume > 0)
+    {
+        data_model_ptr->song.player.volume -= 1;
+    }
+    else
+    {
+        data_model_ptr->song.player.volume = 0; // Default to 0 if the volume goes below the limit
+    }
+}
