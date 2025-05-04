@@ -32,6 +32,7 @@ typedef enum
     SYSTEM_STATE_IDLE,
     SYSTEM_STATE_MODIFY,
     SYSTEM_STATE_LIBRARY,
+    SYSTEM_STATE_VOLUME,
     SYSTEM_STATE_COUNT
 } SystemState_t;
 
@@ -55,5 +56,8 @@ typedef struct
     SystemState_t system_state;
 
 } DataModel_t;
+
+void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
+SystemState_t DataModel_getSystemState(DataModel_t data_model);
 
 #endif /*L5_APPLICATION__DATA_MODEL_H_*/

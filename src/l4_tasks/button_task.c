@@ -90,6 +90,36 @@ HpsErr_t _ButtonTask_ToggletLayerIncrementDirection(void* task_context_ptr, void
     return ERR_SUCCESS;
 }
 
+HpsErr_t _ButtonTask_setSystemStateIdle(void* task_context_ptr, void* data_context_ptr)
+{
+    ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
+    DataModel_setSystemState(data_model_ptr, SYSTEM_STATE_IDLE);
+
+    return ERR_SUCCESS;
+}
+
+HpsErr_t _ButtonTask_setSystemStateModify(void* task_context_ptr, void* data_context_ptr)
+{
+    ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
+    DataModel_setSystemState(data_model_ptr, SYSTEM_STATE_MODIFY);
+
+    return ERR_SUCCESS;
+}
+
+HpsErr_t _ButtonTask_setSystemStateLibrary(void* task_context_ptr, void* data_context_ptr)
+{
+    ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
+    DataModel_setSystemState(data_model_ptr, SYSTEM_STATE_LIBRARY);
+
+    return ERR_SUCCESS;
+}
+
 void _void_func(void* param1, void* param2){return;}
 
 // functions of one button
@@ -98,7 +128,7 @@ ButtonFunctions_t _button_functions_list[] =
     {SYSTEM_STATE_IDLE,
             (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection,
             (ButtonGenericFunction_t)&_void_func, //TODO (IT): find out why can't be NULL
-            (ButtonGenericFunction_t)&_ButtonTask_switchState
+            (ButtonGenericFunction_t)&_ButtonTask_setSystemStateLibrary
     },
     {SYSTEM_STATE_MODIFY,
            (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
@@ -106,6 +136,11 @@ ButtonFunctions_t _button_functions_list[] =
            (ButtonGenericFunction_t)&_ButtonTask_switchState
     },
     {SYSTEM_STATE_LIBRARY,
+           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+           (ButtonGenericFunction_t)&_void_func,
+           (ButtonGenericFunction_t)&_ButtonTask_switchState
+    },
+    {SYSTEM_STATE_VOLUME,
            (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
            (ButtonGenericFunction_t)&_void_func,
            (ButtonGenericFunction_t)&_ButtonTask_switchState
@@ -124,16 +159,21 @@ ButtonFunctions_t _button2_functions_list[] =
         (ButtonGenericFunction_t)&_ButtonTask_switchState
     },
     {SYSTEM_STATE_LIBRARY,
-        (ButtonGenericFunction_t)&_ButtonTask_IncrementLayers,
-        (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_switchState
+           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+           (ButtonGenericFunction_t)&_void_func,
+           (ButtonGenericFunction_t)&_ButtonTask_switchState
+    },
+    {SYSTEM_STATE_VOLUME,
+           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+           (ButtonGenericFunction_t)&_void_func,
+           (ButtonGenericFunction_t)&_ButtonTask_switchState
     }
 };
 ButtonFunctions_t _button3_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
         (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection,
-        (ButtonGenericFunction_t)&_void_func, //TODO (IT): find out why can't be NULL
+        (ButtonGenericFunction_t)&_void_func,
         (ButtonGenericFunction_t)&_ButtonTask_switchState
     },
     {SYSTEM_STATE_MODIFY,
@@ -142,9 +182,37 @@ ButtonFunctions_t _button3_functions_list[] =
         (ButtonGenericFunction_t)&_ButtonTask_switchState
     },
     {SYSTEM_STATE_LIBRARY,
-        (ButtonGenericFunction_t)&_ButtonTask_ToggletLayerIncrementDirection,
-        (ButtonGenericFunction_t)&_void_func,
+           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+           (ButtonGenericFunction_t)&_void_func,
+           (ButtonGenericFunction_t)&_ButtonTask_switchState
+    },
+    {SYSTEM_STATE_VOLUME,
+           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+           (ButtonGenericFunction_t)&_void_func,
+           (ButtonGenericFunction_t)&_ButtonTask_switchState
+    }
+};
+ButtonFunctions_t _button4_functions_list[] =
+{
+    {SYSTEM_STATE_IDLE,
+        (ButtonGenericFunction_t)&_ButtonTask_toggleLedDirection,
+        (ButtonGenericFunction_t)&_ButtonTask_setSystemStateModify,
         (ButtonGenericFunction_t)&_ButtonTask_switchState
+    },
+    {SYSTEM_STATE_MODIFY,
+        (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+        (ButtonGenericFunction_t)&_ButtonTask_setSystemStateIdle,
+        (ButtonGenericFunction_t)&_ButtonTask_switchState
+    },
+    {SYSTEM_STATE_LIBRARY,
+           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+           (ButtonGenericFunction_t)&_void_func,
+           (ButtonGenericFunction_t)&_ButtonTask_switchState
+    },
+    {SYSTEM_STATE_VOLUME,
+           (ButtonGenericFunction_t)&_ButtonTask_fillLeds,
+           (ButtonGenericFunction_t)&_void_func,
+           (ButtonGenericFunction_t)&_ButtonTask_switchState
     }
 };
 
@@ -152,13 +220,15 @@ ButtonFunctions_t* _button_functions_table[NUM_BUTTONS] =
 {
     _button_functions_list,
     _button2_functions_list,
-    _button3_functions_list
+    _button3_functions_list,
+    _button4_functions_list
 };
 
 _Static_assert(
     sizeof(_button_functions_list) / sizeof(_button_functions_list[0]) == SYSTEM_STATE_COUNT
     && sizeof(_button2_functions_list) / sizeof(_button2_functions_list[0]) == SYSTEM_STATE_COUNT
-    && sizeof(_button3_functions_list) / sizeof(_button3_functions_list[0]) == SYSTEM_STATE_COUNT,
+    && sizeof(_button3_functions_list) / sizeof(_button3_functions_list[0]) == SYSTEM_STATE_COUNT
+    && sizeof(_button4_functions_list) / sizeof(_button4_functions_list[0]) == SYSTEM_STATE_COUNT,
     "Mismatch between SystemState_t enum and _button_functions_list entries"
 );
 
