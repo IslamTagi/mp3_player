@@ -62,9 +62,6 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
     uint32_t fifo_space_available;
     status = WM8731_getFIFOSpace(context_ptr->mp3_player_ptr->audio_driver, &fifo_space_available);
 
-    uint32_t breakpoint = 0;
-
-    /*
     if (fifo_space_available) {
 
     	unsigned int idx = context_ptr->mp3_player_ptr->song_player->current_step;
@@ -81,36 +78,15 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
 
 		    WM8731_writeSample(context_ptr->mp3_player_ptr->audio_driver, left_sample, right_sample);
 
-            idx += step_size;
+            if data_model_ptr->song.step_size == 10 {
+                idx += 480000;
+            }
+
+            
 
             context_ptr->mp3_player_ptr->song_player->current_step = idx % context_ptr->mp3_player_ptr->song_player->size;
         }
-        */
-    /*
-	while (1) {
-
-		unsigned int idx = context_ptr->mp3_player_ptr->song_player->current_step;
-		unsigned int step_size = context_ptr->mp3_player_ptr->song_player->step_size;
-
-		uint32_t fifo_space_available;
-		status = WM8731_getFIFOSpace(context_ptr->mp3_player_ptr->audio_driver, &fifo_space_available);
-
-		if (fifo_space_available) {
-
-			for (unsigned int i = 0; i < fifo_space_available; i++) {
-
-				unsigned int left_sample = song_arcade[idx][0];
-				unsigned int right_sample = song_arcade[idx][1];
-
-				WM8731_writeSample(context_ptr->mp3_player_ptr->audio_driver, left_sample, right_sample);
-
-				idx += step_size;
-
-				context_ptr->mp3_player_ptr->song_player->current_step = idx % context_ptr->mp3_player_ptr->song_player->size;
-				ResetWDT();
-			}
-		}
-	} */
+        
 }
 
 void AudioTask_stop(void* task_context_ptr, void* data_context_ptr)
