@@ -58,7 +58,6 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
 		tone->samples_index = (tone->samples_index + 1) % tone->samples_size;
     }
 
-    /*
     do{
         unsigned int idx = tone->samples_index;
 
