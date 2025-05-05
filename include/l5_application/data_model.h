@@ -71,7 +71,7 @@ void DataModel_incrementVolume(DataModel_t* data_model_ptr);
 void DataModel_decrementVolume(DataModel_t* data_model_ptr);
 void DataModel_multiIncrementVolume(DataModel_t* data_model_ptr);
 void DataModel_multiDecrementVolume(DataModel_t* data_model_ptr);
-void DataModel_setVolume(DataModel_t* data_model_ptr);
+void DataModel_setVolume(DataModel_t* data_model_ptr, uint8_t volume);
 
 // interact with songs
 void DataModel_pauseSong(DataModel_t* data_model_ptr);
