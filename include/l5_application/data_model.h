@@ -43,23 +43,27 @@ typedef struct
     {
         uint32_t current;
     } time;
+
     struct
     {
         SongPlayer_t player;
         uint8_t selected;
-        bool volume_should_increment
+        bool volume_should_increment;
     } song;
+
     struct
     {
         LEDShift_t* direction;
         bool clear_leds;
         bool fill_leds;
     } led;
+
     struct
     {
         bool increment_direction;
         uint8_t layers_shown;
     } display;
+
     SystemState_t system_state;
 
 } DataModel_t;
@@ -68,11 +72,7 @@ SystemState_t DataModel_getSystemState(DataModel_t data_model);
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
 
 // interact with volume
-void DataModel_incrementVolume(DataModel_t* data_model_ptr);
-void DataModel_decrementVolume(DataModel_t* data_model_ptr);
-void DataModel_multiIncrementVolume(DataModel_t* data_model_ptr);
-void DataModel_multiDecrementVolume(DataModel_t* data_model_ptr);
-void DataModel_setVolume(DataModel_t* data_model_ptr, uint8_t volume);
+void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume);
 
 // interact with songs
 void DataModel_pauseSong(DataModel_t* data_model_ptr);

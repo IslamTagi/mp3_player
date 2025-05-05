@@ -34,44 +34,12 @@ void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_
     data_model_ptr->system_state = system_state;
 }
 
-void DataModel_singleIncrementVolume(DataModel_t* data_model_ptr)
+void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 {
-    if (data_model_ptr->song.player.volume < 100)
-    {
-        data_model_ptr->song.player.volume += 1;
-    }
-    else
-    {
-        data_model_ptr->song.player.volume = 100; // Default to 100 if the volume exceeds the limit
-    }
-}
-
-void DataModel_singleDecrementVolume(DataModel_t* data_model_ptr)
-{
-    if (data_model_ptr->song.player.volume > 0)
-    {
-        data_model_ptr->song.player.volume -= 1;
-    }
-    else
-    {
-        data_model_ptr->song.player.volume = 0; // Default to 0 if the volume goes below the limit
-    }
-}
-
-void DataModel_multiIncrementVolume(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
-
-void DataModel_multiDecrementVolume(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
-
-void DataModel_setVolume(DataModel_t* data_model_ptr, uint8_t volume)
-{
+    // TODO: implement logic of changing volume
     data_model_ptr->song.player.volume = volume;
 }
+
 void DataModel_pauseSong(DataModel_t* data_model_ptr)
 {
     // TODO: pending approval
