@@ -27,9 +27,10 @@
 
 SystemState_t modify_options[MODIFY_LIST_SIZE] = {SYSTEM_STATE_VOLUME, SYSTEM_STATE_AUDIO_MODE};
 
-SystemState_t DataModel_getSystemState(DataModel_t data_model)
+SystemState_t DataModel_getSystemState(DataModel_t* data_model_ptr)
 {
-    return data_model.system_state.current_state;
+
+    return data_model_ptr->system_state.current_state;
 }
 
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state)
@@ -62,6 +63,11 @@ void DataModel_restartSong(DataModel_t* data_model_ptr)
     // TODO: implement logic
 }
 
+void DataModel_setSong(DataModel_t* data_model_ptr)
+{
+    // TODO: implement logic
+}
+
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 {
     data_model_ptr->song.volume += volume;
@@ -74,31 +80,3 @@ void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second)
     //  TODO: add error handling for overflow
 }
 
-SystemState_t DataModel_getMenuOption(DataModel_t* data_model)
-{
-    // TODO: implement logic
-}
-
-void DataModel_setMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
-
-void DataModel_nextMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
-
-void DataModel_previousMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
-void DataModel_continuousNextMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
-
-void DataModel_continuousPreviousMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
