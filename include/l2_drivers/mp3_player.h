@@ -41,15 +41,13 @@ typedef struct {
     WM8731Ctx_t*    audio_driver;
     uint32_t        array_step_size;
     uint32_t        array_total_size;
-    uint32_t        current_step; 
+    uint32_t        current_step;
+    uint8_t         previous_volume;
     uint32_t        (*data_ptr)[2];
 } MP3Player_t;
 
 //Initialise MP3 Player
 HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base);
-HpsErr_t MP3Player_play(MP3Player_t* context_ptr);
-HpsErr_t MP3Player_setStepSize(MP3Player_t* context_ptr);
-HpsErr_t MP3Player_setSong(MP3Player_t* context_ptr);
-HpsErr_t MP3Player_executeSong(MP3Player_t* context_ptr, bool* song_finished);
+HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr);
 
 #endif /*L2_DRIVERS__MP3_PLAYER_H_*/

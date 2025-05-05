@@ -70,8 +70,20 @@ void DataModel_setSong(DataModel_t* data_model_ptr)
 
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 {
-    data_model_ptr->song.volume += volume;
-    // TODO: add error handling for overflow
+    signed int new_volume = (signed int)data_model_ptr->song.volume + volume;
+
+    if (new_volume < 0)
+    {
+        data_model_ptr->song.volume = 0;
+    }
+    else if (new_volume > 100)
+    {
+        data_model_ptr->song.volume = 100;
+    }
+    else
+    {
+        data_model_ptr->song.volume = new_volume;
+    }
 }
 
 void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second)
