@@ -41,13 +41,11 @@ void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 
 void DataModel_pauseSong(DataModel_t* data_model_ptr)
 {
-    // TODO: pending approval
     data_model_ptr->song.player.play = false;
 }
 
 void DataModel_playSong(DataModel_t* data_model_ptr)
 {
-    // TODO: pending approval
     data_model_ptr->song.player.play = true;
 }
 
