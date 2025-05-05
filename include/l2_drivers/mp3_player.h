@@ -22,26 +22,28 @@
 #include "HPS_GPIO/HPS_GPIO.h"
 #include "DE1SoC_WM8731/DE1SoC_WM8731.h"
 #include "HPS_I2C/HPS_I2C.h"
+#include "FPGA_PIO/FPGA_PIO.h"
 #include "Util/error.h"
 #include "DE1SoC_Addresses/DE1SoC_Addresses.h"
+#include "resources/songs/8bit_arcade.h"
 
 typedef struct 
 {
-    bool     play;
-    uint32_t step_size;
-    uint32_t current_step; 
-    uint32_t  size;
-    uint32_t* data_ptr;
-    uint8_t  volume;
+    bool        play;
+    uint32_t    step_size;
+    uint32_t    current_step; 
+    uint32_t    size;
+    uint32_t   (*data_ptr)[2];
+    uint8_t     volume;
 } SongPlayer_t;
 
 typedef struct {
-    WM8731Ctx_t* audio_driver;
-    SongPlayer_t* song_player;
+    WM8731Ctx_t*    audio_driver;
+    SongPlayer_t*   song_player;
 } MP3Player_t;
 
 //Initialise MP3 Player
-HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, void* base);
+HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base);
 HpsErr_t MP3Player_play(MP3Player_t* context_ptr);
 HpsErr_t MP3Player_setStepSize(MP3Player_t* context_ptr);
 HpsErr_t MP3Player_setSong(MP3Player_t* context_ptr);

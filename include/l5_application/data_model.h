@@ -66,4 +66,9 @@ typedef struct
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
 SystemState_t DataModel_getSystemState(DataModel_t data_model);
 
+void DataModel_forwardJump(DataModel_t* data_model_ptr);
+void DataModel_backwardJump(DataModel_t* data_model_ptr);
+void DataModel_incrementVolume(DataModel_t* data_model_ptr);
+void DataModel_decrementVolume(DataModel_t* data_model_ptr);
+
 #endif /*L5_APPLICATION__DATA_MODEL_H_*/

@@ -6,7 +6,6 @@
  * This program shows how to create a function pointer
  * It also shows how to use an array of pointers to build a simple task scheduler.
  */
-#include "Util/watchdog.h"
 #include "DE1SoC_Addresses/DE1SoC_Addresses.h"
 #include "Util/driver_timer.h"
 
@@ -49,7 +48,7 @@ int main(void)
         // reset timer overflow
         Timer_checkOverflow(&private_timer_context_ptr->timer_context, true);
 
-        ResetWDT();
+
     }
 
     TaskManager_stopAll(&task_list);
