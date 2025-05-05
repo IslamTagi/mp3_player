@@ -47,6 +47,7 @@ typedef struct
     {
         SongPlayer_t player;
         uint8_t selected;
+        bool volume_should_increment
     } song;
     struct
     {
