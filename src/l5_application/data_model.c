@@ -36,8 +36,7 @@ void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_
 
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 {
-    // TODO: implement logic of changing volume
-    data_model_ptr->song.player.volume = volume;
+    data_model_ptr->song.player.volume += volume;
 }
 
 void DataModel_pauseSong(DataModel_t* data_model_ptr)
