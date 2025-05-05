@@ -76,3 +76,15 @@
 		context_ptr->current_step = idx;
 	}
  }
+
+
+ HpsErr_t MP3Player_setVolume(MP3Player_t* context_ptr, uint8_t volume) {
+
+	uint32_t scaled_volume = 47 + (uint32_t)volume * 5;
+
+	WM8731_writeRegister(context_ptr->audio_driver, WM8731_REG_LEFTOUTCNTRL, scaled_volume);
+	WM8731_writeRegister(context_ptr->audio_driver, WM8731_REG_RIGHTOUTCNTRL, scaled_volume);
+	
+	return ERR_SUCCESS;
+
+ }

@@ -49,7 +49,7 @@ void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
 	data_model_ptr->song.volume = context_ptr->mp3_player_ptr->previous_volume;
     data_model_ptr->song.selected = 0;
 
-    
+
 
     // TODO set the pointer to the song data
     // context_ptr->mp3_player_ptr->(*data_ptr)[2];
@@ -66,6 +66,13 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
 
     if (data_model_ptr->song.play) {
         status = MP3Player_playSong(audio_task_ptr->mp3_player_ptr);
+    }
+
+    if (audio_task_ptr->mp3_player_ptr->previous_volume != data_model_ptr->song.volume) {
+        
+        status = MP3Player_setVolume(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.volume);
+
+        audio_task_ptr->mp3_player_ptr->previous_volume = data_model_ptr->song.volume;
     }
     
 }

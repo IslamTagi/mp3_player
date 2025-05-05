@@ -76,9 +76,9 @@ void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
     {
         data_model_ptr->song.volume = 0;
     }
-    else if (new_volume > 100)
+    else if (new_volume > 10)
     {
-        data_model_ptr->song.volume = 100;
+        data_model_ptr->song.volume = 10;
     }
     else
     {

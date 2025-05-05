@@ -49,5 +49,6 @@ typedef struct {
 //Initialise MP3 Player
 HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base);
 HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr);
+HpsErr_t MP3Player_setVolume(MP3Player_t* context_ptr, uint8_t volume);
 
 #endif /*L2_DRIVERS__MP3_PLAYER_H_*/
