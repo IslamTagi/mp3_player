@@ -55,7 +55,8 @@ HpsErr_t _ButtonTask_selectLibraryOption(ButtonTask_t* button_task_ptr, void* da
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
     uint8_t index = data_model_ptr->system_state.library_options_index;
 
-    // TODO: implement logic
+    // TODO: implement logic - DataModel_setSong
+    DataModel_setSong(data_model_ptr, library_options[index]);
     return ERR_SUCCESS;
 }
 
@@ -225,7 +226,7 @@ ButtonFunctions_t _button_functions_list[] =
     },
     {SYSTEM_STATE_LIBRARY,
         (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): select option
-        (ButtonGenericFunction_t)&_ButtonTask_setSystemStateIdle,
+        (ButtonGenericFunction_t)&_ButtonTask_selectLibraryOption,
         (ButtonGenericFunction_t)&_void_func,
     },
     {SYSTEM_STATE_VOLUME,
@@ -252,7 +253,7 @@ ButtonFunctions_t _button2_functions_list[] =
         (ButtonGenericFunction_t)&_void_func
     },
     {SYSTEM_STATE_LIBRARY,
-        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): next LIBRARY state
+        (ButtonGenericFunction_t)&_ButtonTask_switchNextLibraryOption,                       // TODO (AD): next LIBRARY state
         (ButtonGenericFunction_t)&_void_func,
         (ButtonGenericFunction_t)&_void_func
     },
@@ -280,7 +281,7 @@ ButtonFunctions_t _button3_functions_list[] =
         (ButtonGenericFunction_t)&_void_func                        // TODO (AD): MAYBE continual scroll up, otherwise void
     },
     {SYSTEM_STATE_LIBRARY,
-        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): scroll up by 1
+        (ButtonGenericFunction_t)&_ButtonTask_switchNextLibraryOption,// TODO (AD): scroll up by 1
         (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): stop scrolling
         (ButtonGenericFunction_t)&_void_func                        // TODO (AD): MAYBE continual scroll up, otherwise void
     },
