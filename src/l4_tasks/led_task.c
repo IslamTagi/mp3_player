@@ -85,7 +85,7 @@ void LEDTask_execute(void* task_context_ptr, void* data_context_ptr)
             break;
     }
     */
-    led_value = (uint32_t)DataModel_getSystemState(*data_model_ptr);
+    led_value = (uint32_t)DataModel_getSystemState(data_model_ptr);
 
     *led_task_ptr->led_ptr = led_value;
 }

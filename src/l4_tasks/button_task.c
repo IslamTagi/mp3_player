@@ -374,7 +374,7 @@ void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)
 
     ButtonState_t button_state;
     ButtonManager_t* button_manager_ptr = &button_task_ptr->button_manager;
-    SystemState_t system_state = data_model_ptr->system_state.current_state;
+    SystemState_t system_state = DataModel_getSystemState(data_model_ptr);
 
     ButtonManager_setCurrentState(button_manager_ptr, &data_model_ptr->system_state);
     ButtonManager_updateButtonFunctions(button_manager_ptr, data_model_ptr, data_model_ptr->time.current, &button_state);

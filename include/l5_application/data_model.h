@@ -82,7 +82,7 @@ typedef struct
 
 } DataModel_t;
 
-SystemState_t DataModel_getSystemState(DataModel_t data_model);
+SystemState_t DataModel_getSystemState(DataModel_t* data_model_ptr);
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
 
 // interact with song
