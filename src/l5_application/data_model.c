@@ -65,6 +65,11 @@ void DataModel_restartSong(DataModel_t* data_model_ptr)
     // TODO: implement logic
 }
 
+void DataModel_setSong(DataModel_t* data_model_ptr)
+{
+    // TODO: implement logic
+}
+
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 {
     data_model_ptr->song.volume += volume;
