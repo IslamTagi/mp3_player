@@ -30,6 +30,7 @@
 #define VOLUME_SINGLE_STEP 1
 #define VOLUME_LARGE_STEP 10
 #define MODIFY_LIST_SIZE 2
+#define LIBRARY_LIST_SIZE 2
 
 typedef enum
 {
@@ -42,6 +43,7 @@ typedef enum
 } SystemState_t;
 
 extern SystemState_t modify_options[MODIFY_LIST_SIZE];
+extern SystemState_t library_options[LIBRARY_LIST_SIZE];
 
 typedef struct
 {
@@ -76,7 +78,8 @@ typedef struct
     struct
     {
         uint32_t modify_options_index;
-        SystemState_t previous_state;
+        uint32_t library_options_index;
+SystemState_t previous_state;
         SystemState_t current_state;
     } system_state;
 
@@ -93,11 +96,5 @@ void DataModel_skipSong(DataModel_t* data_model_ptr);
 void DataModel_restartSong(DataModel_t* data_model_ptr);
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume);
 void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second);
-
-// interact with menus - MODIFY & LIBRARY
-SystemState_t DataModel_getMenuOption(DataModel_t* data_model_ptr);
-void DataModel_setMenuOption(DataModel_t* data_model_ptr);
-void DataModel_nextMenuOption(DataModel_t* data_model_ptr);
-void DataModel_previousMenuOption(DataModel_t* data_model_ptr);
 
 #endif /*L5_APPLICATION__DATA_MODEL_H_*/

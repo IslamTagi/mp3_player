@@ -39,6 +39,26 @@ HpsErr_t _ButtonTask_selectModifyOption(ButtonTask_t* button_task_ptr, void* dat
     return ERR_SUCCESS;
 }
 
+HpsErr_t _ButtonTask_switchNextLibraryOption(ButtonTask_t* button_task_ptr, void* data_context_ptr)
+{
+
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+    uint8_t index = data_model_ptr->system_state.library_options_index;
+
+    data_model_ptr->system_state.library_options_index = (++index)%(sizeof(library_options)/sizeof(library_options[0]));
+    return ERR_SUCCESS;
+}
+
+HpsErr_t _ButtonTask_selectLibraryOption(ButtonTask_t* button_task_ptr, void* data_context_ptr)
+{
+
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+    uint8_t index = data_model_ptr->system_state.library_options_index;
+
+    // TODO: implement logic
+    return ERR_SUCCESS;
+}
+
 HpsErr_t _ButtonTask_toggleLedDirection(void* task_context_ptr, void* data_context_ptr)
 {
     ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
