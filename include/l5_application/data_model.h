@@ -52,13 +52,13 @@ typedef struct
 
     struct
     {
-        bool        play;
-        bool        stereo;
-        uint32_t    step_size;
-        uint32_t    current_second;
-        uint32_t    total_seconds;
-        uint8_t     volume;
-        uint8_t     selected;
+        bool        play;               //  bool (true or false):       if true play song; else pause song
+        bool        stereo;             //  bool (true or false):       if true play song in stereo; else mono
+        uint32_t    step_size;          //  int (-10 or -1 or 1 or 10): step size and direction of song; |1| is normal, |10| is 10 seconds
+        uint32_t    current_second;     //  int (0, 1, 2, ...):         current second of song
+        uint32_t    total_seconds;      //  int (0, 1, 2, ...):         total seconds of song
+        uint8_t     volume;             //  int (0 - 100):              volume percentage of song
+        uint8_t     selected;           //  int (0, 1, 2, ...):         index of selected song in the library
     } song;
 
     struct

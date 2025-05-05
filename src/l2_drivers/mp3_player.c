@@ -19,16 +19,13 @@
 
 
  //Initialise MP3 Player
- HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, void* base) {
- 
- 	if (context_dptr == NULL) return ERR_NULLPTR;
- 	*context_dptr = calloc(1, sizeof(MP3Player_t));
- 	if (*context_dptr == NULL) return ERR_ALLOCFAIL;
- 
+ HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base)
+ {
+
  	// Error checking base
  	if (!pointerIsAligned(base, sizeof(unsigned int))) return ERR_ALIGNMENT;
  
- 	MP3Player_t* context = *context_dptr;
+ 	MP3Player_t* context_ptr = *context_dptr;
  
  	//  Initialising GPIO for i2c communications
  	HPSGPIOCtx_t* gpio;
@@ -39,17 +36,15 @@
  	HPSI2CCtx_t*  hpsi2c;
  	status = HPS_I2C_initialise(LSC_BASE_I2C_GENERAL, I2C_SPEED_STANDARD, &hpsi2c);
  	if (ERR_IS_ERROR(status)) return status;
- 
+
  	//  Initialising IP core audio driver
- 	status = WM8731_initialise(base, &hpsi2c->i2c, &((*context_dptr)->audio_driver));
-    status = WM8731_writeRegister(context->audio_driver, WM8731_REG_DGTLPATHCNTRL, 0x04); // Change to 44.1kHz sample rate to match MP3
+ 	status = WM8731_initialise(base, &hpsi2c->i2c, &context_ptr->audio_driver);
     if (ERR_IS_ERROR(status)) return status;
- 
- 
+
  	//  Clearing FIFO for further reading
- 	status = WM8731_clearFIFO((*context_dptr)->audio_driver, true,true);
+ 	status = WM8731_clearFIFO(context_ptr->audio_driver, true,true);
  	if (ERR_IS_ERROR(status)) return status;
- 
+
  	return ERR_SUCCESS;
  }
  
