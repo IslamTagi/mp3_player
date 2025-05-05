@@ -23,15 +23,18 @@
 #include <stddef.h>
 #include "l5_application/data_model.h"
 
+#define MODIFY_LIST_SIZE 2
+
+SystemState_t modify_options[MODIFY_LIST_SIZE] = {SYSTEM_STATE_VOLUME, SYSTEM_STATE_AUDIO_MODE};
 
 SystemState_t DataModel_getSystemState(DataModel_t data_model)
 {
-    return data_model.system_state;
+    return data_model.system_state.current_state;
 }
 
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state)
 {
-    data_model_ptr->system_state = system_state;
+    data_model_ptr->system_state.current_state = system_state;
 }
 
 void DataModel_pauseSong(DataModel_t* data_model_ptr)

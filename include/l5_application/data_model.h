@@ -9,7 +9,6 @@
  * Would not share button state for pause/play, but would share audio state of PAUSED, PLAYING
  * 
  * Author: Islam Mohamed
- *
  * Change Log:
  *
  * Date       | Changes
@@ -28,14 +27,21 @@
 #include "l2_drivers/mp3_player.h"
 #include "l5_application/application_context.h"
 
+#define VOLUME_SINGLE_STEP 1
+#define VOLUME_LARGE_STEP 10
+#define MODIFY_LIST_SIZE 2
+
 typedef enum
 {
     SYSTEM_STATE_IDLE,
     SYSTEM_STATE_MODIFY,
     SYSTEM_STATE_LIBRARY,
     SYSTEM_STATE_VOLUME,
+    SYSTEM_STATE_AUDIO_MODE,
     SYSTEM_STATE_COUNT
 } SystemState_t;
+
+extern SystemState_t modify_options[MODIFY_LIST_SIZE];
 
 typedef struct
 {
@@ -62,8 +68,12 @@ typedef struct
         bool increment_direction;
         uint8_t layers_shown;
     } display;
-
-    SystemState_t system_state;
+    struct
+    {
+        uint32_t modify_options_index;
+        SystemState_t previous_state;
+        SystemState_t current_state;
+    } system_state;
 
 } DataModel_t;
 
