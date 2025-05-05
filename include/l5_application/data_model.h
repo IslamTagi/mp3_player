@@ -47,8 +47,8 @@ typedef struct
     {
         SongPlayer_t player;
         uint8_t selected;
-        unint32_t current_second;
-        unint32_t total_seconds;
+        uint32_t current_second;
+        uint32_t total_seconds;
         
     } song;
     struct
