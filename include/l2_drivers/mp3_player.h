@@ -39,7 +39,8 @@ typedef struct
 
 typedef struct {
     WM8731Ctx_t*    audio_driver;
-    uint32_t        size;
+    uint32_t        array_step_size;
+    uint32_t        array_total_size;
     uint32_t        current_step; 
     uint32_t        (*data_ptr)[2];
 } MP3Player_t;

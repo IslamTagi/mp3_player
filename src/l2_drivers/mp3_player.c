@@ -45,13 +45,6 @@
  	status = WM8731_clearFIFO(context_ptr->audio_driver, true,true);
  	if (ERR_IS_ERROR(status)) return status;
 
-	 context_ptr->song_player->play = true;
-	 context_ptr->song_player->step_size = 1;
-	 context_ptr->song_player->current_step = 0;
-	 context_ptr->song_player->size = song_arcade_size;
-	 context_ptr->song_player->data_ptr = song_arcade;
-	 context_ptr->song_player->volume = 50;
-
  	return ERR_SUCCESS;
  }
  
