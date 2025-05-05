@@ -50,29 +50,29 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
 
     Sprite_t* layer_volume_background []    = {&sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_BACKGROUND]};
 
-    Sprite_t* layer_list_background []    = {&sprite_list.sprite_ptr[SPRITE_TYPES_MODE_BACKGROUND]};
-    Sprite_t* layer_list []               = {&sprite_list.sprite_ptr[SPRITE_TYPES_LIST_BACKGROUND]};
+    Sprite_t* layer_list_background []    = {&sprite_list.sprite_ptr[SPRITE_TYPES_LIST_BACKGROUND]};
+    Sprite_t* layer_list []               = {&sprite_list.sprite_ptr[SPRITE_TYPES_SONG_LIST_SPRTE]};
 
-    Sprite_t* layer_selector []               = {&sprite_list.sprite_ptr[SPRITE_TYPES_SELECTOR_SPRITE]};
+    Sprite_t* layer_selector []           = {&sprite_list.sprite_ptr[SPRITE_TYPES_SELECTOR_SPRITE]};
 
 
     // sprite_list.sprite_ptr[SPRITE_TYPES_trio].x_pos;
     
-    SpriteManager_appendLayer(sprite_manager_ptr, layer_idle_background, sizeof(layer_idle_background)/sizeof(layer_idle_background[0]), 0);
-    SpriteManager_appendLayer(sprite_manager_ptr, layer_idle_song, sizeof(layer_idle_song)/sizeof(layer_idle_song[0]), 1);
+    // SpriteManager_appendLayer(sprite_manager_ptr, layer_idle_background, sizeof(layer_idle_background)/sizeof(layer_idle_background[0]), 0);
+    // SpriteManager_appendLayer(sprite_manager_ptr, layer_idle_song, sizeof(layer_idle_song)/sizeof(layer_idle_song[0]), 1);
 
-    SpriteManager_appendLayer(sprite_manager_ptr, layer_modify_background, sizeof(layer_modify_background)/sizeof(layer_modify_background[0]), 2);
-    SpriteManager_appendLayer(sprite_manager_ptr, layer_modify, sizeof(layer_modify)/sizeof(layer_modify[0]), 3);
+    // SpriteManager_appendLayer(sprite_manager_ptr, layer_modify_background, sizeof(layer_modify_background)/sizeof(layer_modify_background[0]), 2);
+    // SpriteManager_appendLayer(sprite_manager_ptr, layer_modify, sizeof(layer_modify)/sizeof(layer_modify[0]), 3);
 
-    SpriteManager_appendLayer(sprite_manager_ptr, layer_mode_background, sizeof(layer_mode_background)/sizeof(layer_mode_background[0]), 4);
-    SpriteManager_appendLayer(sprite_manager_ptr, layer_mode, sizeof(layer_mode)/sizeof(layer_mode[0]), 5);
+    // SpriteManager_appendLayer(sprite_manager_ptr, layer_mode_background, sizeof(layer_mode_background)/sizeof(layer_mode_background[0]), 4);
+    // SpriteManager_appendLayer(sprite_manager_ptr, layer_mode, sizeof(layer_mode)/sizeof(layer_mode[0]), 5);
 
-    SpriteManager_appendLayer(sprite_manager_ptr, layer_volume_background, sizeof(layer_volume_background)/sizeof(layer_volume_background[0]), 6);
+    // SpriteManager_appendLayer(sprite_manager_ptr, layer_volume_background, sizeof(layer_volume_background)/sizeof(layer_volume_background[0]), 6);
 
     SpriteManager_appendLayer(sprite_manager_ptr, layer_list_background, sizeof(layer_list_background)/sizeof(layer_list_background[0]), 7);
     SpriteManager_appendLayer(sprite_manager_ptr, layer_list, sizeof(layer_list)/sizeof(layer_list[0]), 8);
 
-    SpriteManager_appendLayer(sprite_manager_ptr, layer_volume_background, sizeof(layer_volume_background)/sizeof(layer_volume_background[0]), 6);
+    SpriteManager_appendLayer(sprite_manager_ptr, layer_selector, sizeof(layer_selector)/sizeof(layer_selector[0]), 9);
 
     //change num to set the layers shown
     SpriteManager_setLayersShown(sprite_manager_ptr, 8);
@@ -86,8 +86,8 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     // sprite_list.sprite_ptr[SPRITE_TYPES_base_song + data_model_ptr->song.player.selected]
     SpriteManager_t* sprite_manager_ptr = display_task_ptr->sprite_manager_ptr;
 
+
     // uses a number to set how many layers
-    
     SpriteManager_executeDisplay(sprite_manager_ptr);
 }
 

@@ -36,6 +36,7 @@
     X(MODES_SPRITE,             44,                  72,                  106, 60) \
     X(MODIFY_SPRITE,            44,                  72,                  116, 60) \
     X(SONG_LIST_SPRTE,          44,                  72,                  140, 92) \
+    X(SELECTOR_SPRITE,          44,                  72,                  140, 92) \
 
 /* 
     X(TEN_S_BACK_SPRITE,        20,                  SCREEN_HEIGHT-40-20,  50, 40) \
