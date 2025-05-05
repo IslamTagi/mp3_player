@@ -31,15 +31,17 @@ typedef struct
 {
     bool        play;
     uint32_t    step_size;
-    uint32_t    current_step; 
-    uint32_t    size;
-    uint32_t   (*data_ptr)[2];
+    uint32_t    current_second;
+    uint32_t    total_seconds;
     uint8_t     volume;
+    uint8_t     selected;
 } SongPlayer_t;
 
 typedef struct {
     WM8731Ctx_t*    audio_driver;
-    SongPlayer_t*   song_player;
+    uint32_t        size;
+    uint32_t        current_step; 
+    uint32_t        (*data_ptr)[2];
 } MP3Player_t;
 
 //Initialise MP3 Player

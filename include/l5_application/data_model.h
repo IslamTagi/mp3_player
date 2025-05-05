@@ -28,6 +28,7 @@
 #include "l2_drivers/mp3_player.h"
 #include "l5_application/application_context.h"
 
+
 typedef enum
 {
     SYSTEM_STATE_IDLE,
@@ -45,8 +46,13 @@ typedef struct
     } time;
     struct
     {
-        SongPlayer_t player;
-        uint8_t selected;
+        bool        play;
+        bool        stereo;
+        uint32_t    step_size;
+        uint32_t    current_second;
+        uint32_t    total_seconds;
+        uint8_t     volume;
+        uint8_t     selected;
     } song;
     struct
     {
@@ -56,9 +62,11 @@ typedef struct
     } led;
     struct
     {
+        //  TODO: ask Islam about this
         bool increment_direction;
         uint8_t layers_shown;
     } display;
+
     SystemState_t system_state;
 
 } DataModel_t;

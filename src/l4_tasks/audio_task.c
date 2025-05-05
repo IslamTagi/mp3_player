@@ -40,6 +40,8 @@ void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
 	uint32_t fifo_space_available;
 	status = WM8731_getFIFOSpace(context_ptr->mp3_player_ptr->audio_driver, &fifo_space_available);
 
+    // TODO: Initialise songplayer in datamodel
+
 	uint32_t breakpoint = 0;
 
 }
@@ -49,7 +51,9 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
 
 	HpsErr_t status;
 
-    AudioTask_t* context_ptr = (AudioTask_t*)task_context_ptr;
+    AudioTask_t* context_ptr = (AudioTask_t*)task_context_ptr; 
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
 
     bool mp3_type_initialised = !(context_ptr->mp3_player_ptr == NULL);
     bool audio_driver_initialised = !(context_ptr->mp3_player_ptr->audio_driver == NULL);
@@ -82,7 +86,7 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
             context_ptr->mp3_player_ptr->song_player->current_step = idx % context_ptr->mp3_player_ptr->song_player->size;
         }
         */
-        
+    /*
 	while (1) {
 
 		unsigned int idx = context_ptr->mp3_player_ptr->song_player->current_step;
@@ -106,7 +110,7 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
 				ResetWDT();
 			}
 		}
-	}
+	} */
 }
 
 void AudioTask_stop(void* task_context_ptr, void* data_context_ptr)
