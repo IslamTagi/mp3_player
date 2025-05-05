@@ -20,12 +20,26 @@
 #include "Util/bit_helpers.h"
 #include "l2_drivers/sprite.h"
 
+// Dimensions for the LCD screen
+#define SCREEN_WIDTH 240
+#define SCREEN_HEIGHT 320
 
+// image_name, x_pos, y_pos, width, height
 #define SPRITE_TYPES(X) \
-    X(karim, 0, 0, 277, 240) \
-    X(mono, 0, 320-185, 250, 185) \
-    X(trio, 0, 0, 135, 240) \
-    X(islamAndMe, 0, 0, 143, 320) \
+    X(TEN_S_BACK_SPRITE,        20,                  SCREEN_HEIGHT-40-20, 50, 40) \
+    X(TEN_S_FORWARD_SPRITE,     SCREEN_WIDTH-50-20,  SCREEN_HEIGHT-40-20, 50, 40) \
+    X(PLAY_SONG_SPRITE,         SCREEN_WIDTH/2-20-5, SCREEN_HEIGHT-45-20, 50, 50) \
+    X(SONG_BAR_SPRITE_2,        20,                  SCREEN_HEIGHT-40-50, 200, 15) \
+    X(SUPER_MARIO_SONG_SPRITE,  45,                  45,                  150, 150) \
+
+    // X(SONG_BAR_SPRITE,          20,                  SCREEN_HEIGHT-40-40, 200, 10) \
+
+
+    // X(karim, 0, 0, 277, 240) \
+    // X(mono, 0, 320-185, 250, 185) \
+    // X(trio, 0, 0, 135, 240) \
+    // X(islamAndMe, 0, 0, 143, 320) \
+    
 
 #define GENERATE_SPRITE_ENUM(PascalName, x_pos, y_pos, width, height) SPRITE_TYPES_##PascalName,
 

@@ -26,7 +26,7 @@
 #define SCREEN_WIDTH 240
 #define SCREEN_HEIGHT 320
 
-#define MAX_SPRITES_PER_LAYER 5u
+#define MAX_SPRITES_PER_LAYER 10u
 #define DEFAULT_MAX_LAYERS 10u
  
 typedef enum

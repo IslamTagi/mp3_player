@@ -83,7 +83,7 @@ void _SpriteManager_mergeSprite(SpriteManager_t* sprite_manager_ptr, Sprite_t sp
         {
             uint16_t sprite_pixel = sprite.pixel_ptr[(y*sprite.width) + x];
             size_t index = ((y+sprite.y_pos)*SCREEN_WIDTH) + (x+sprite.x_pos);
-            sprite_manager_ptr->screen_buffer[layer][index] |= sprite_pixel;
+            sprite_manager_ptr->screen_buffer[layer][index] = sprite_pixel;
         }
     }
 }
@@ -105,7 +105,7 @@ void SpriteManager_clearAll(SpriteManager_t* sprite_manager_ptr)
 void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** sprite_list,
                              size_t number_sprites, uint8_t layer)
 {
-    if(layer < DEFAULT_MAX_LAYERS)
+    if(layer < sprite_manager_ptr->maximum_layers)
     {
         // number of sprites either sprites in layer or max sprites per layer
         number_sprites = number_sprites > MAX_SPRITES_PER_LAYER ? MAX_SPRITES_PER_LAYER: number_sprites;
