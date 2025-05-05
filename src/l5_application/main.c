@@ -42,7 +42,7 @@ int main(void)
     {
         Timer_getTime(&private_timer_context_ptr->timer_context, &current_time_value);
         data_model.time.current = current_time_value;
-        
+
         TaskManager_execute(&task_list, current_time_value);
 
         // reset timer overflow
