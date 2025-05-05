@@ -24,13 +24,25 @@
 #include "l5_application/data_model.h"
 
 #define MODIFY_LIST_SIZE 2
+#define LIBRARY_LIST_SIZE 3
 
 SystemState_t modify_options[MODIFY_LIST_SIZE] = {SYSTEM_STATE_VOLUME, SYSTEM_STATE_AUDIO_MODE};
+LibraryState_t library_options[LIBRARY_LIST_SIZE] = {LIBRARY_STATE_SONG_1, LIBRARY_STATE_SONG_2, LIBRARY_STATE_SONG_3};
 
 SystemState_t DataModel_getSystemState(DataModel_t* data_model_ptr)
 {
 
     return data_model_ptr->system_state.current_state;
+}
+
+SystemState_t DataModel_getModifyStateIndex(DataModel_t* data_model_ptr)
+{
+    return data_model_ptr->system_state.modify_options_index;
+}
+
+SystemState_t DataModel_getLibraryStateIndex(DataModel_t* data_model_ptr)
+{
+    return data_model_ptr->system_state.library_options_index;
 }
 
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state)
@@ -68,6 +80,12 @@ void DataModel_setSong(DataModel_t* data_model_ptr)
     // TODO: implement logic
 }
 
+void DataModel_setSong(DataModel_t* data_model_ptr, SystemState_t song)
+{
+    // TODO: approve
+    data_model_ptr->song.selected = song;
+}
+
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 {
     signed int new_volume = (signed int)data_model_ptr->song.volume + volume;
@@ -91,4 +109,3 @@ void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second)
     data_model_ptr->song.current_second += second * 48000;
     //  TODO: add error handling for overflow
 }
-
