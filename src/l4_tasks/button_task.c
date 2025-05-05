@@ -120,6 +120,63 @@ HpsErr_t _ButtonTask_setSystemStateLibrary(void* task_context_ptr, void* data_co
     return ERR_SUCCESS;
 }
 
+HpsErr_t _ButtonTask_togglePausePlayState(void* task_context_ptr, void* data_context_ptr)
+{
+    ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
+    if(true == DataModel_getSongPlaying(data_model_ptr))
+    {
+        DataModel_pauseSong(data_model_ptr);
+    }
+    else
+    {
+        DataModel_playSong(data_model_ptr);
+    }
+
+    return ERR_SUCCESS;
+}
+
+HpsErr_t _ButtonTask_singleIncrementVolume(void* task_context_ptr, void* data_context_ptr)
+{
+    ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
+    // TODO: Review once DataModel_changeVolume is implemented
+    DataModel_changeVolume(data_model_ptr, 1);
+    return ERR_SUCCESS;
+}
+
+HpsErr_t _ButtonTask_multiIncrementVolume(void* task_context_ptr, void* data_context_ptr)
+{
+    ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
+    // TODO: Review once DataModel_changeVolume is implemented
+    DataModel_changeVolume(data_model_ptr, 10);
+    return ERR_SUCCESS;
+}
+
+HpsErr_t _ButtonTask_singleDecrementVolume(void* task_context_ptr, void* data_context_ptr)
+{
+    ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
+    // TODO: Review once DataModel_changeVolume is implemented
+    DataModel_changeVolume(data_model_ptr, -1);
+    return ERR_SUCCESS;
+}
+
+HpsErr_t _ButtonTask_multiDecrementVolume(void* task_context_ptr, void* data_context_ptr)
+{
+    ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
+    // TODO: Review once DataModel_changeVolume is implemented
+    DataModel_changeVolume(data_model_ptr, -10);
+    return ERR_SUCCESS;
+}
+
 void _void_func(void* param1, void* param2){return;}
 
 // functions of one button
@@ -127,7 +184,7 @@ ButtonFunctions_t _button_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
         (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): pause/play icon is depressed, otherwise void
-        (ButtonGenericFunction_t)&_void_func,                       // TODO (IT): find out why can't be NULL // TODO (AD): toggle pause/play
+        (ButtonGenericFunction_t)&_ButtonTask_togglePausePlayState, // TODO (IT): find out why can't be NULL
         (ButtonGenericFunction_t)&_ButtonTask_setSystemStateLibrary
     },
     {SYSTEM_STATE_MODIFY,
@@ -141,9 +198,9 @@ ButtonFunctions_t _button_functions_list[] =
         (ButtonGenericFunction_t)&_void_func,
     },
     {SYSTEM_STATE_VOLUME,
-        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): MAYBE volume+ icon is depressed, otherwise void
-        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): volume is incremented by 1
-        (ButtonGenericFunction_t)&_void_func                        // TODO (AD): MAYBE continual increment, otherwise void
+        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_ButtonTask_singleIncrementVolume,
+        (ButtonGenericFunction_t)&_ButtonTask_multiIncrementVolume                        // TODO (AD): MAYBE continual increment, otherwise void
     }
 };
 ButtonFunctions_t _button2_functions_list[] =
@@ -164,16 +221,16 @@ ButtonFunctions_t _button2_functions_list[] =
         (ButtonGenericFunction_t)&_void_func                        // TODO (AD): MAYBE continual scroll down, otherwise void
     },
     {SYSTEM_STATE_VOLUME,
-        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): MAYBE volume+ icon is depressed, otherwise void
-        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): volume is decremented by 1
-        (ButtonGenericFunction_t)&_void_func                        // TODO (AD): MAYBE continual decrement, otherwise void
+        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_ButtonTask_singleDecrementVolume,
+        (ButtonGenericFunction_t)&_ButtonTask_multiDecrementVolume                        // TODO (AD): MAYBE continual decrement, otherwise void
     }
 };
 ButtonFunctions_t _button3_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
         (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): backward 10 seconds and pause
-        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): play
+        (ButtonGenericFunction_t)&_ButtonTask_togglePausePlayState, // TODO (AD): play
         (ButtonGenericFunction_t)&_void_func                        // TODO (AD): restart song
     },
     {SYSTEM_STATE_MODIFY,
@@ -188,7 +245,7 @@ ButtonFunctions_t _button3_functions_list[] =
     },
     {SYSTEM_STATE_VOLUME,
         (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): MAYBE return (I) icon is depressed, otherwise void
-        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_ButtonTask_setSystemStateIdle,
         (ButtonGenericFunction_t)&_void_func
     }
 };

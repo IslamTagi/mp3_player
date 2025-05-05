@@ -43,6 +43,7 @@ typedef struct
     {
         uint32_t current;
     } time;
+
     struct
     {
         SongPlayer_t player;
@@ -51,22 +52,40 @@ typedef struct
         uint32_t total_seconds;
         
     } song;
+
     struct
     {
         LEDShift_t* direction;
         bool clear_leds;
         bool fill_leds;
     } led;
+
     struct
     {
         bool increment_direction;
         uint8_t layers_shown;
     } display;
+
     SystemState_t system_state;
 
 } DataModel_t;
 
-void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
 SystemState_t DataModel_getSystemState(DataModel_t data_model);
+void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
+
+// interact with song
+void DataModel_pauseSong(DataModel_t* data_model_ptr);
+void DataModel_playSong(DataModel_t* data_model_ptr);
+bool DataModel_getSongPlaying(DataModel_t* data_model_ptr);
+void DataModel_skipSong(DataModel_t* data_model_ptr);
+void DataModel_restartSong(DataModel_t* data_model_ptr);
+void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume);
+void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second);
+
+// interact with menus - MODIFY & LIBRARY
+SystemState_t DataModel_getMenuOption(DataModel_t* data_model_ptr);
+void DataModel_setMenuOption(DataModel_t* data_model_ptr);
+void DataModel_nextMenuOption(DataModel_t* data_model_ptr);
+void DataModel_previousMenuOption(DataModel_t* data_model_ptr);
 
 #endif /*L5_APPLICATION__DATA_MODEL_H_*/
