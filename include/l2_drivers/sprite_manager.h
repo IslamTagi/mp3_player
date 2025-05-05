@@ -63,7 +63,6 @@ typedef struct
 
     uint8_t layer_sizes[MAX_SPRITES_PER_LAYER]; // used to store number of sprites per layer
     uint16_t screen_buffer[DEFAULT_MAX_LAYERS][SCREEN_WIDTH * SCREEN_HEIGHT]; // used to store all layered info before updating screen (reduced interaction with driver)
-    
 } SpriteManager_t;
 
 void LayeredImage_rotate90(LayeredImage_t* original_image);

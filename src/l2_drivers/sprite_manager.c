@@ -1,5 +1,5 @@
 /* 
- * LT24_Control.c
+ * sprite_manager.c
  * ------------------------------
  * Description: 
  * Source file with the necessary functions to perform image layering

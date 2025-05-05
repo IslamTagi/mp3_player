@@ -26,20 +26,29 @@
 
 // image_name, x_pos, y_pos, width, height
 #define SPRITE_TYPES(X) \
-    X(TEN_S_BACK_SPRITE,        20,                  SCREEN_HEIGHT-40-20, 50, 40) \
-    X(TEN_S_FORWARD_SPRITE,     SCREEN_WIDTH-50-20,  SCREEN_HEIGHT-40-20, 50, 40) \
-    X(PLAY_SONG_SPRITE,         SCREEN_WIDTH/2-20-5, SCREEN_HEIGHT-45-20, 50, 50) \
+    X(IDLE_BACKGROUND,          0,                   0,                  240, 320) \
+    X(MARIO_COVER_SPRITE,       56,                  45,                 130, 160) \
     X(SONG_BAR_SPRITE_2,        20,                  SCREEN_HEIGHT-40-50, 200, 15) \
-    X(SUPER_MARIO_SONG_SPRITE,  45,                  45,                  150, 150) \
+    X(MODIFY_BACKGROUND,        0,                   0,                  240, 320) \
+    X(LIST_BACKGROUND,          0,                   0,                  240, 320) \
+    X(MODE_BACKGROUND,          0,                   0,                  240, 320) \
+    X(VOLUME_BACKGROUND,        0,                   0,                  240, 320) \
+    X(MODES_SPRITE,             44,                  72,                  106, 60) \
+    X(MODIFY_SPRITE,            44,                  72,                  116, 60) \
+    X(SONG_LIST_SPRTE,          44,                  72,                  140, 92) \
 
-    // X(SONG_BAR_SPRITE,          20,                  SCREEN_HEIGHT-40-40, 200, 10) \
-
-
-    // X(karim, 0, 0, 277, 240) \
-    // X(mono, 0, 320-185, 250, 185) \
-    // X(trio, 0, 0, 135, 240) \
-    // X(islamAndMe, 0, 0, 143, 320) \
-    
+/* 
+    X(TEN_S_BACK_SPRITE,        20,                  SCREEN_HEIGHT-40-20,  50, 40) \
+    X(TEN_S_FORWARD_SPRITE,     SCREEN_WIDTH-50-20,  SCREEN_HEIGHT-40-20,  50, 40) \
+    X(PLAY_SONG_SPRITE,         SCREEN_WIDTH/2-20-5, SCREEN_HEIGHT-45-20,  50, 50) \
+    X(SONG_BAR_SPRITE_2,        20,                  SCREEN_HEIGHT-40-50, 200, 15) \
+    X(SUPER_MARIO_SONG_SPRITE,  45,                  45,                 150, 150) \
+    X(SONG_BAR_SPRITE,          20,                  SCREEN_HEIGHT-40-40, 200, 10) \
+    X(karim, 0, 0, 277, 240) \
+    X(mono, 0, 320-185, 250, 185) \
+    X(trio, 0, 0, 135, 240) \
+    X(islamAndMe, 0, 0, 143, 320) \
+*/
 
 #define GENERATE_SPRITE_ENUM(PascalName, x_pos, y_pos, width, height) SPRITE_TYPES_##PascalName,
 
