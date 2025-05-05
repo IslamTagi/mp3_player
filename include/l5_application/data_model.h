@@ -79,7 +79,7 @@ typedef struct
     {
         uint32_t modify_options_index;
         uint32_t library_options_index;
-SystemState_t previous_state;
+        SystemState_t previous_state;
         SystemState_t current_state;
     } system_state;
 
