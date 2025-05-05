@@ -75,31 +75,3 @@ void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second)
     //  TODO: add error handling for overflow
 }
 
-SystemState_t DataModel_getMenuOption(DataModel_t* data_model)
-{
-    // TODO: implement logic
-}
-
-void DataModel_setMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
-
-void DataModel_nextMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
-
-void DataModel_previousMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
-void DataModel_continuousNextMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
-
-void DataModel_continuousPreviousMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
