@@ -23,30 +23,34 @@
 #include <stddef.h>
 #include "l5_application/data_model.h"
 
+#define MODIFY_LIST_SIZE 2
 
-SystemState_t DataModel_getSystemState(DataModel_t data_model)
+SystemState_t modify_options[MODIFY_LIST_SIZE] = {SYSTEM_STATE_VOLUME, SYSTEM_STATE_AUDIO_MODE};
+
+SystemState_t DataModel_getSystemState(DataModel_t* data_model_ptr)
 {
-    return data_model.system_state;
+
+    return data_model_ptr->system_state.current_state;
 }
 
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state)
 {
-    data_model_ptr->system_state = system_state;
+    data_model_ptr->system_state.current_state = system_state;
 }
 
 void DataModel_pauseSong(DataModel_t* data_model_ptr)
 {
-    data_model_ptr->song.player.play = false;
+    data_model_ptr->song.play = false;
 }
 
 void DataModel_playSong(DataModel_t* data_model_ptr)
 {
-    data_model_ptr->song.player.play = true;
+    data_model_ptr->song.play = true;
 }
 
 bool DataModel_getSongPlaying(DataModel_t* data_model_ptr)
 {
-    return data_model_ptr->song.player.play;
+    return data_model_ptr->song.play;
 }
 
 void DataModel_skipSong(DataModel_t* data_model_ptr)
@@ -59,43 +63,20 @@ void DataModel_restartSong(DataModel_t* data_model_ptr)
     // TODO: implement logic
 }
 
+void DataModel_setSong(DataModel_t* data_model_ptr)
+{
+    // TODO: implement logic
+}
+
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 {
-    data_model_ptr->song.player.volume += volume;
+    data_model_ptr->song.volume += volume;
     // TODO: add error handling for overflow
 }
 
 void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second)
 {
-    data_model_ptr->song.player.current_step += second * 48000;
+    data_model_ptr->song.current_second += second * 48000;
     //  TODO: add error handling for overflow
 }
 
-SystemState_t DataModel_getMenuOption(DataModel_t* data_model)
-{
-    // TODO: implement logic
-}
-
-void DataModel_setMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
-
-void DataModel_nextMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
-
-void DataModel_previousMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
-void DataModel_continuousNextMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
-
-void DataModel_continuousPreviousMenuOption(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}

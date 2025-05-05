@@ -35,7 +35,7 @@
 
 typedef struct
 {
-    volatile uint32_t* base_address_ptr;
+    uint32_t* base_address_ptr;
     MP3Player_t* mp3_player_ptr;
 } AudioTask_t;
 
