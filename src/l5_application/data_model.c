@@ -39,17 +39,17 @@ void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_
 
 void DataModel_pauseSong(DataModel_t* data_model_ptr)
 {
-    data_model_ptr->song.player.play = false;
+    data_model_ptr->song.play = false;
 }
 
 void DataModel_playSong(DataModel_t* data_model_ptr)
 {
-    data_model_ptr->song.player.play = true;
+    data_model_ptr->song.play = true;
 }
 
 bool DataModel_getSongPlaying(DataModel_t* data_model_ptr)
 {
-    return data_model_ptr->song.player.play;
+    return data_model_ptr->song.play;
 }
 
 void DataModel_skipSong(DataModel_t* data_model_ptr)
@@ -64,13 +64,13 @@ void DataModel_restartSong(DataModel_t* data_model_ptr)
 
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 {
-    data_model_ptr->song.player.volume += volume;
+    data_model_ptr->song.volume += volume;
     // TODO: add error handling for overflow
 }
 
 void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second)
 {
-    data_model_ptr->song.player.current_step += second * 48000;
+    data_model_ptr->song.current_second += second * 48000;
     //  TODO: add error handling for overflow
 }
 

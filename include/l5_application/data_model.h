@@ -52,8 +52,13 @@ typedef struct
 
     struct
     {
-        SongPlayer_t player;
-        uint8_t selected;
+        bool        play;
+        bool        stereo;
+        uint32_t    step_size;
+        uint32_t    current_second;
+        uint32_t    total_seconds;
+        uint8_t     volume;
+        uint8_t     selected;
     } song;
 
     struct
