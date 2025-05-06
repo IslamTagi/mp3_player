@@ -16,59 +16,65 @@
 
 #include "l4_tasks/audio_task.h"
 #include "l5_application/data_model.h"
+#include "resources/songs/8bit_arcade.h"
 
-
-// Global Variables
-HpsErr_t status;
-_Bool fifo_space_available;
-unsigned int sampleRate;
-double inc;
-double ampl;
-double phase;
 
 //Drivers
 
 void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
 {
-    /*
-    AudioTask_t* context_ptr = (AudioTask_t*)task_context_ptr;
 
-    //Initialise Drivers
+	HpsErr_t status;
+
+    AudioTask_t* context_ptr = (AudioTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+    context_ptr->mp3_player_ptr = (MP3Player_t*)calloc(1, sizeof(MP3Player_t));
+
     status = MP3Player_initialise(&(context_ptr->mp3_player_ptr), context_ptr->base_address_ptr);
-    //status = WM8731_getSampleRate(context_ptr->audio, &sampleRate); */
+
+    bool mp3_type_initialised = !(context_ptr->mp3_player_ptr == NULL);
+	bool audio_driver_initialised = !(context_ptr->mp3_player_ptr->audio_driver == NULL);
+
+	// Check if the FIFO is empty
+	uint32_t fifo_space_available;
+	status = WM8731_getFIFOSpace(context_ptr->mp3_player_ptr->audio_driver, &fifo_space_available);
+
+	uint32_t sample_rate;
+    status = WM8731_getSampleRate(context_ptr->mp3_player_ptr->audio_driver, &sample_rate);
+
+	data_model_ptr->song.play = true;
+	data_model_ptr->song.step_size = 1;
+	data_model_ptr->song.current_second = 0;
+	data_model_ptr->song.total_seconds = context_ptr->mp3_player_ptr->array_total_size/sample_rate;
+	data_model_ptr->song.volume = context_ptr->mp3_player_ptr->previous_volume;
+    data_model_ptr->song.selected = 0;
+
+
+
+    // TODO set the pointer to the song data
+    // context_ptr->mp3_player_ptr->(*data_ptr)[2];
 
 }
 
 void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
 {
-    /*
-    AudioTask_t* context_ptr = (AudioTask_t*)task_context_ptr;
-    //SineTone_t* tone = context_ptr->sine_tone;
-    //WM8731Ctx_t* audio_driver = context_ptr->audio;
+    
+	HpsErr_t status;
 
-    // Check if the FIFO is empty
-    unsigned int fifo_space_available;
-    status = WM8731_getFIFOSpace(audio_driver, &fifo_space_available);
+    AudioTask_t* audio_task_ptr = (AudioTask_t*)task_context_ptr; 
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
 
-    if (fifo_space_available) {
-    	unsigned int idx = tone->samples_index;
-
-		//WM8731_writeSample(context_ptr->audio,*tone->audio_samples[idx], *tone->audio_samples[idx]);
-
-		tone->samples_index = (tone->samples_index + 1) % tone->samples_size;
+    if (data_model_ptr->song.play) {
+        status = MP3Player_playSong(audio_task_ptr->mp3_player_ptr);
     }
 
-    do{
-        unsigned int idx = tone->samples_index;
-
-        WM8731_writeSample(context_ptr->audio,*tone->audio_samples[idx], *tone->audio_samples[idx]);
+    if (audio_task_ptr->mp3_player_ptr->previous_volume != data_model_ptr->song.volume) {
         
-        tone->samples_index = (tone->samples_index + 1) % tone->samples_size;
+        status = MP3Player_setVolume(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.volume);
 
-        WM8731_getFIFOSpace(context_ptr->audio, &fifo_space_available);
-
-
-    } while (fifo_space_available > 0); */
+        audio_task_ptr->mp3_player_ptr->previous_volume = data_model_ptr->song.volume;
+    }
+    
 }
 
 void AudioTask_stop(void* task_context_ptr, void* data_context_ptr)

@@ -23,9 +23,9 @@ HpsErr_t _ButtonTask_switchNextModifyState(ButtonTask_t* button_task_ptr, void* 
 {
     
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
-    uint8_t index = data_model_ptr->system_state.modify_options_index;
+    uint8_t index = DataModel_getModifyStateIndex(*data_model_ptr);
 
-    data_model_ptr->system_state.modify_options_index = (++index)%(sizeof(modify_options)/sizeof(modify_options[0]));
+    DataModel_setModifyStateIndex(data_model_ptr, (++index)%(sizeof(modify_options)/sizeof(modify_options[0])));
     return ERR_SUCCESS;
 }
 
@@ -33,7 +33,7 @@ HpsErr_t _ButtonTask_selectModifyOption(ButtonTask_t* button_task_ptr, void* dat
 {
 
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
-    uint8_t index = data_model_ptr->system_state.modify_options_index;
+    uint8_t index = DataModel_getModifyStateIndex(*data_model_ptr);
 
     DataModel_setSystemState(data_model_ptr, modify_options[index]);
     return ERR_SUCCESS;
@@ -319,12 +319,12 @@ ButtonFunctions_t _button3_functions_list[] =
     },
     {SYSTEM_STATE_VOLUME,
         (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): MAYBE return (I) icon is depressed, otherwise void
-        (ButtonGenericFunction_t)&_ButtonTask_setSystemStateIdle,
+        (ButtonGenericFunction_t)&_ButtonTask_setSystemStateModify,
         (ButtonGenericFunction_t)&_void_func
     },
     {SYSTEM_STATE_AUDIO_MODE,
         (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_ButtonTask_setSystemStateModify,
         (ButtonGenericFunction_t)&_void_func
     }
 };
@@ -418,6 +418,7 @@ void ButtonTask_start(void* task_context_ptr, void* data_context_ptr)
     {
         ButtonManager_initialiseButtonFunctionList(&button_task_ptr->button_manager, i, _button_functions_table[i]);
     }
+
 }
 
 void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)
@@ -427,9 +428,9 @@ void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)
 
     ButtonState_t button_state;
     ButtonManager_t* button_manager_ptr = &button_task_ptr->button_manager;
-    SystemState_t system_state = DataModel_getSystemState(data_model_ptr);
+    SystemState_t system_state = DataModel_getSystemState(*data_model_ptr);
 
-    ButtonManager_setCurrentState(button_manager_ptr, &data_model_ptr->system_state);
+    ButtonManager_setCurrentState(button_manager_ptr, &system_state);
     ButtonManager_updateButtonFunctions(button_manager_ptr, data_model_ptr, data_model_ptr->time.current, &button_state);
 }
 

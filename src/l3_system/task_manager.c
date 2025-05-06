@@ -16,6 +16,8 @@
 */
 
 #include "l3_system/task_manager.h"
+#include "Util/watchdog.h"
+
 
 #define TASK_MANAGER_MAX_TASKS 10u
 
@@ -24,6 +26,7 @@ void TaskManager_initialise(TaskList_t* task_list_ptr)
     for(size_t i=0; i<task_list_ptr->task_count; i++)
     {
         Task_start(&task_list_ptr->task_ptr[i]);
+        ResetWDT();
     }
 }
 
@@ -34,6 +37,7 @@ void TaskManager_execute(TaskList_t* task_list_ptr, uint32_t current_time)
         if(Task_isReady(&task_list_ptr->task_ptr[i], current_time))
         {
             Task_execute(&task_list_ptr->task_ptr[i]);
+            ResetWDT();
         }
     }
 }
