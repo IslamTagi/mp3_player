@@ -28,71 +28,71 @@
  HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base)
  {
 
- 	// Error checking base
- 	if (!pointerIsAligned(base, sizeof(unsigned int))) return ERR_ALIGNMENT;
+     // Error checking base
+     if (!pointerIsAligned(base, sizeof(unsigned int))) return ERR_ALIGNMENT;
  
- 	MP3Player_t* context_ptr = *context_dptr;
+     MP3Player_t* context_ptr = *context_dptr;
  
- 	//  Initialising GPIO for i2c communications
- 	HPSGPIOCtx_t* gpio;
- 	HpsErr_t status = HPS_GPIO_initialise(LSC_BASE_ARM_GPIO, ARM_GPIO_DIR, ARM_GPIO_I2C_GENERAL_MUX, 0, &gpio);
- 	if(ERR_IS_ERROR(status)) return status;
+     //  Initialising GPIO for i2c communications
+     HPSGPIOCtx_t* gpio;
+     HpsErr_t status = HPS_GPIO_initialise(LSC_BASE_ARM_GPIO, ARM_GPIO_DIR, ARM_GPIO_I2C_GENERAL_MUX, 0, &gpio);
+     if(ERR_IS_ERROR(status)) return status;
  
- 	//  Initialising i2c protocol to configure external audio driver
- 	HPSI2CCtx_t*  hpsi2c;
- 	status = HPS_I2C_initialise(LSC_BASE_I2C_GENERAL, I2C_SPEED_STANDARD, &hpsi2c);
- 	if (ERR_IS_ERROR(status)) return status;
+     //  Initialising i2c protocol to configure external audio driver
+     HPSI2CCtx_t*  hpsi2c;
+     status = HPS_I2C_initialise(LSC_BASE_I2C_GENERAL, I2C_SPEED_STANDARD, &hpsi2c);
+     if (ERR_IS_ERROR(status)) return status;
 
- 	//  Initialising IP core audio driver
- 	status = WM8731_initialise(base, &hpsi2c->i2c, &context_ptr->audio_driver);
+     //  Initialising IP core audio driver
+     status = WM8731_initialise(base, &hpsi2c->i2c, &context_ptr->audio_driver);
     if (ERR_IS_ERROR(status)) return status;
 
- 	//  Clearing FIFO for further reading
- 	status = WM8731_clearFIFO(context_ptr->audio_driver, true,true);
- 	if (ERR_IS_ERROR(status)) return status;
+     //  Clearing FIFO for further reading
+     status = WM8731_clearFIFO(context_ptr->audio_driver, true,true);
+     if (ERR_IS_ERROR(status)) return status;
 
-	 context_ptr->array_step_size = 1;
-	 context_ptr->array_total_size = MARIO_SIZE;
-	 context_ptr->current_step = 0;
-	 context_ptr->previous_volume = MAX_DATA_MODEL_VOLUME / 2;
+     context_ptr->array_step_size = 1;
+     context_ptr->array_total_size = MARIO_SIZE;
+     context_ptr->current_step = 0;
+     context_ptr->previous_volume = MAX_DATA_MODEL_VOLUME / 2;
 
- 	return ERR_SUCCESS;
+     return ERR_SUCCESS;
  }
  
  HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr) {
 
-	HpsErr_t status;
+    HpsErr_t status;
 
-	 // Check if the FIFO is empty
-	 uint32_t fifo_space_available;
-	 status = WM8731_getFIFOSpace(context_ptr->audio_driver, &fifo_space_available);
+     // Check if the FIFO is empty
+     uint32_t fifo_space_available;
+     status = WM8731_getFIFOSpace(context_ptr->audio_driver, &fifo_space_available);
 
-	if (fifo_space_available) {
+    if (fifo_space_available) {
 
-		unsigned int idx = context_ptr->current_step;
+        unsigned int idx = context_ptr->current_step;
 
-		for (unsigned int i = 0; i < fifo_space_available; i++) {
+        for (unsigned int i = 0; i < fifo_space_available; i++) {
 
-			unsigned int right_sample = mario_song[idx][0];
-			unsigned int left_sample = mario_song[idx][1];
+            unsigned int right_sample = mario_song[idx][0];
+            unsigned int left_sample = mario_song[idx][1];
 
-			WM8731_writeSample(context_ptr->audio_driver, left_sample, right_sample);
-			idx = (idx + context_ptr->array_step_size) % context_ptr->array_total_size;
-		}
-		context_ptr->current_step = idx;
-	}
+            WM8731_writeSample(context_ptr->audio_driver, left_sample, right_sample);
+            idx = (idx + context_ptr->array_step_size) % context_ptr->array_total_size;
+        }
+        context_ptr->current_step = idx;
+    }
 
-	return ERR_SUCCESS;
+    return ERR_SUCCESS;
  }
 
 
  HpsErr_t MP3Player_setVolume(MP3Player_t* context_ptr, uint8_t volume) {
 
-	uint32_t scaled_volume = MIN_AUDIO_CODEC_VOLUME + (uint32_t)volume * 6;
+    uint32_t scaled_volume = MIN_AUDIO_CODEC_VOLUME + (uint32_t)volume * 6;
 
-	WM8731_writeRegister(context_ptr->audio_driver, WM8731_REG_LEFTOUTCNTRL, scaled_volume);
-	WM8731_writeRegister(context_ptr->audio_driver, WM8731_REG_RIGHTOUTCNTRL, scaled_volume);
-	
-	return ERR_SUCCESS;
+    WM8731_writeRegister(context_ptr->audio_driver, WM8731_REG_LEFTOUTCNTRL, scaled_volume);
+    WM8731_writeRegister(context_ptr->audio_driver, WM8731_REG_RIGHTOUTCNTRL, scaled_volume);
+    
+    return ERR_SUCCESS;
 
  }
