@@ -24,10 +24,10 @@
 #include "l5_application/data_model.h"
 
 #define MODIFY_LIST_SIZE 2
-#define LIBRARY_LIST_SIZE 3
+// #define LIBRARY_LIST_SIZE 3
 
 SystemState_t modify_options[MODIFY_LIST_SIZE] = {SYSTEM_STATE_VOLUME, SYSTEM_STATE_AUDIO_MODE};
-LibraryState_t library_options[LIBRARY_LIST_SIZE] = {LIBRARY_STATE_SONG_1, LIBRARY_STATE_SONG_2, LIBRARY_STATE_SONG_3};
+// LibraryState_t library_options[LIBRARY_LIST_SIZE] = {LIBRARY_STATE_SONG_1, LIBRARY_STATE_SONG_2, LIBRARY_STATE_SONG_3};
 
 SystemState_t DataModel_getSystemState(DataModel_t* data_model_ptr)
 {
@@ -39,13 +39,12 @@ SystemState_t DataModel_getModifyStateIndex(DataModel_t* data_model_ptr)
 {
     return data_model_ptr->system_state.modify_options_index;
 }
-
+/*
 SystemState_t DataModel_getLibraryStateIndex(DataModel_t* data_model_ptr)
 {
     return data_model_ptr->system_state.library_options_index;
 }
-
-
+*/
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state)
 {
     data_model_ptr->system_state.current_state = system_state;

@@ -38,7 +38,7 @@ HpsErr_t _ButtonTask_selectModifyOption(ButtonTask_t* button_task_ptr, void* dat
     DataModel_setSystemState(data_model_ptr, modify_options[index]);
     return ERR_SUCCESS;
 }
-
+/*
 HpsErr_t _ButtonTask_switchNextLibraryOption(ButtonTask_t* button_task_ptr, void* data_context_ptr)
 {
 
@@ -59,7 +59,7 @@ HpsErr_t _ButtonTask_selectLibraryOption(ButtonTask_t* button_task_ptr, void* da
     DataModel_setSong(data_model_ptr, library_options[index]);
     return ERR_SUCCESS;
 }
-
+*/
 HpsErr_t _ButtonTask_toggleLedDirection(void* task_context_ptr, void* data_context_ptr)
 {
     ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
@@ -258,7 +258,7 @@ ButtonFunctions_t _button_functions_list[] =
     },
     {SYSTEM_STATE_LIBRARY,
         (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_selectLibraryOption,
+        (ButtonGenericFunction_t)&_void_func,                        // TODO (AD): once ready: _ButtonTask_selectLibraryOption,
         (ButtonGenericFunction_t)&_void_func,
     },
     {SYSTEM_STATE_VOLUME,
@@ -285,7 +285,7 @@ ButtonFunctions_t _button2_functions_list[] =
         (ButtonGenericFunction_t)&_void_func
     },
     {SYSTEM_STATE_LIBRARY,
-        (ButtonGenericFunction_t)&_ButtonTask_switchNextLibraryOption,
+        (ButtonGenericFunction_t)&_void_func,                        // TODO (AD): once ready: _ButtonTask_switchNextLibraryOption,
         (ButtonGenericFunction_t)&_void_func,
         (ButtonGenericFunction_t)&_void_func
     },

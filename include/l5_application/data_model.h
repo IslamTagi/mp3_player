@@ -43,6 +43,7 @@ typedef enum
     SYSTEM_STATE_COUNT
 } SystemState_t;
 
+/*
 typedef enum
 {
     LIBRARY_STATE_SONG_1,
@@ -50,9 +51,9 @@ typedef enum
     LIBRARY_STATE_SONG_3,
     LIBRARY_STATE_COUNT
 } LibraryState_t;
-
+*/
 extern SystemState_t modify_options[MODIFY_LIST_SIZE];
-extern LibraryState_t library_options[LIBRARY_LIST_SIZE];
+// extern LibraryState_t library_options[LIBRARY_LIST_SIZE];
 
 typedef struct
 {
