@@ -4,7 +4,7 @@
  * Description: 
  * Controls states based on read button states
  *
- * Author: Islam Mohamed
+ * Author: Islam Mohamed & Abdelkarim Deesi
  *
  * Change Log:
  *
@@ -31,6 +31,35 @@ typedef struct
     ButtonManager_t button_manager;
     
 } ButtonTask_t;
+
+HpsErr_t _ButtonTask_switchNextModifyState(ButtonTask_t* button_task_ptr, void* data_context_ptr);
+HpsErr_t _ButtonTask_selectModifyOption(ButtonTask_t* button_task_ptr, void* data_context_ptr);
+//HpsErr_t _ButtonTask_switchNextLibraryOption(ButtonTask_t* button_task_ptr, void* data_context_ptr);
+//HpsErr_t _ButtonTask_selectLibraryOption(ButtonTask_t* button_task_ptr, void* data_context_ptr);
+
+HpsErr_t _ButtonTask_toggleLedDirection(void* task_context_ptr, void* data_context_ptr);
+HpsErr_t _ButtonTask_clearLeds(ButtonTask_t* button_task_ptr, void* data_context_ptr);
+HpsErr_t _ButtonTask_fillLeds(ButtonTask_t* button_task_ptr, void* data_context_ptr);
+HpsErr_t _ButtonTask_IncrementLayers(ButtonTask_t* button_task_ptr, void* data_context_ptr);
+HpsErr_t _ButtonTask_ToggletLayerIncrementDirection(void* task_context_ptr, void* data_context_ptr);
+
+HpsErr_t _ButtonTask_setSystemStateIdle(void* task_context_ptr, void* data_context_ptr);
+HpsErr_t _ButtonTask_setSystemStateModify(void* task_context_ptr, void* data_context_ptr);
+HpsErr_t _ButtonTask_setSystemStateLibrary(void* task_context_ptr, void* data_context_ptr);
+
+HpsErr_t _ButtonTask_togglePausePlayState(void* task_context_ptr, void* data_context_ptr);
+
+HpsErr_t _ButtonTask_singleIncrementVolume(void* task_context_ptr, void* data_context_ptr);
+HpsErr_t _ButtonTask_largeIncrementVolume(void* task_context_ptr, void* data_context_ptr);
+HpsErr_t _ButtonTask_singleDecrementVolume(void* task_context_ptr, void* data_context_ptr);
+HpsErr_t _ButtonTask_largeDecrementVolume(void* task_context_ptr, void* data_context_ptr);
+
+HpsErr_t _ButtonTask_fastForward(void* task_context_ptr, void* data_context_ptr);
+HpsErr_t _ButtonTask_rewind(void* task_context_ptr, void* data_context_ptr);
+HpsErr_t _ButtonTask_skipSong(void* task_context_ptr, void* data_context_ptr);
+HpsErr_t _ButtonTask_restartSong(void* task_context_ptr, void* data_context_ptr);
+
+void _void_func(void* param1, void* param2){return;};
 
 void ButtonTask_start(void* task_context_ptr, void* data_context_ptr);
 void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr);

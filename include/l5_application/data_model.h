@@ -8,7 +8,7 @@
  * Example:
  * Would not share button state for pause/play, but would share audio state of PAUSED, PLAYING
  * 
- * Author: Islam Mohamed
+ * Author: Islam Mohamed & Abdelkarim Deesi
  * Change Log:
  *
  * Date       | Changes
