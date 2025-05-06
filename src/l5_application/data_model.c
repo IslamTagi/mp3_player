@@ -75,7 +75,7 @@ void DataModel_restartSong(DataModel_t* data_model_ptr)
 }
 
 
-void DataModel_setSong(DataModel_t* data_model_ptr, SystemState_t song)
+void DataModel_setSong(DataModel_t* data_model_ptr, uint8_t song)
 {
     // TODO: approve
     data_model_ptr->song.selected = song;

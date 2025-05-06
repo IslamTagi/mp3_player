@@ -25,9 +25,7 @@ HpsErr_t _ButtonTask_switchNextModifyState(ButtonTask_t* button_task_ptr, void* 
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
     uint8_t index = data_model_ptr->system_state.modify_options_index;
 
-    uint8_t index_scaled = (++index)%(sizeof(modify_options)/sizeof(modify_options[0]));
-
-    data_model_ptr->system_state.modify_options_index = index_scaled;
+    data_model_ptr->system_state.modify_options_index = (++index)%(sizeof(modify_options)/sizeof(modify_options[0]));
     return ERR_SUCCESS;
 }
 

@@ -40,14 +40,12 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
 
 void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
 {
-	/*
     DisplayTask_t* display_task_ptr = (DisplayTask_t*)task_context_ptr;
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
     SpriteManager_t* sprite_manager_ptr = display_task_ptr->sprite_manager_ptr;
 
     SpriteManager_setLayersShown(sprite_manager_ptr, data_model_ptr->display.layers_shown);
     SpriteManager_executeDisplay(sprite_manager_ptr);
-    */
 }
 
 void DisplayTask_stop(void* task_context_ptr, void* data_context_ptr)

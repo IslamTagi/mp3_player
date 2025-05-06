@@ -29,7 +29,6 @@ typedef struct
     uint32_t* base_address_ptr;
     PushButtonContext_t* push_button_context_ptr[NUM_BUTTONS];
     ButtonManager_t button_manager;
-    uint8_t modify_index;
     
 } ButtonTask_t;
 
