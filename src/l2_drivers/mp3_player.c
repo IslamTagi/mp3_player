@@ -52,7 +52,7 @@
  	if (ERR_IS_ERROR(status)) return status;
 
 	 context_ptr->array_step_size = 1;
-	 context_ptr->array_total_size = ARCADE_SONG_SIZE;
+	 context_ptr->array_total_size = MARIO_SIZE;
 	 context_ptr->current_step = 0;
 	 context_ptr->previous_volume = MAX_DATA_MODEL_VOLUME / 2;
 
@@ -73,8 +73,8 @@
 
 		for (unsigned int i = 0; i < fifo_space_available; i++) {
 
-			unsigned int left_sample = song_arcade[idx][0];
-			unsigned int right_sample = song_arcade[idx][1];
+			unsigned int right_sample = mario_song[idx][0];
+			unsigned int left_sample = mario_song[idx][1];
 
 			WM8731_writeSample(context_ptr->audio_driver, left_sample, right_sample);
 			idx = (idx + context_ptr->array_step_size) % context_ptr->array_total_size;

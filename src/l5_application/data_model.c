@@ -106,6 +106,6 @@ void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 
 void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second)
 {
-    data_model_ptr->song.current_second += second * 48000;
+    data_model_ptr->song.current_step += second * 48000;
     //  TODO: add error handling for overflow
 }
