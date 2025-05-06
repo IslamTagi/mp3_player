@@ -48,8 +48,6 @@ void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
 	data_model_ptr->song.volume = context_ptr->mp3_player_ptr->previous_volume;
     data_model_ptr->song.selected = 0;
 
-    data_model_ptr->total_songs = 3;
-
     data_model_ptr->song.volume = context_ptr->mp3_player_ptr->previous_volume;
 
 

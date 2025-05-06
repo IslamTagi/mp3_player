@@ -35,6 +35,14 @@
 
 typedef enum
 {
+    SONG_LIBRARY_MARIO,
+    SONG_LIBRARY_SURROUND,
+    SONG_LIBRARY_PINK_FLOYD,
+    SONG_LIBRARY_COUNT
+} SongLibrary_t;
+
+typedef enum
+{
     SYSTEM_STATE_IDLE,
     SYSTEM_STATE_MODIFY,
     SYSTEM_STATE_LIBRARY,
@@ -72,8 +80,6 @@ typedef struct
         uint8_t     selected;           //  int (0, 1, 2, ...):         index of selected song in the library
 
     } song;
-
-    uint8_t  total_songs;            //  int (0, 1, 2, ...):         total number of songs in the library
 
     struct
     {
