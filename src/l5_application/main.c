@@ -14,8 +14,6 @@
 #include "l5_application/task_list.h"
 #include "l5_application/data_model_definition.h"
 
-#include "l2_drivers/sine_generator.h"
-
 //Include our images and the image layering files
 
 
