@@ -105,9 +105,10 @@ void DataModel_pauseSong(DataModel_t* data_model_ptr);
 void DataModel_playSong(DataModel_t* data_model_ptr);
 bool DataModel_getSongPlaying(DataModel_t* data_model_ptr);
 void DataModel_skipSong(DataModel_t* data_model_ptr);
+void DataModel_previousSong(DataModel_t* data_model_ptr);
 void DataModel_restartSong(DataModel_t* data_model_ptr);
+void DataModel_setSong(DataModel_t* data_model_ptr, SystemState_t song);
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume);
 void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second);
-void DataModel_setSong(DataModel_t* data_model_ptr, SystemState_t song);
 
 #endif /*L5_APPLICATION__DATA_MODEL_H_*/

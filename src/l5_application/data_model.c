@@ -68,12 +68,20 @@ bool DataModel_getSongPlaying(DataModel_t* data_model_ptr)
 
 void DataModel_skipSong(DataModel_t* data_model_ptr)
 {
-    // TODO: implement logic
+    // TODO: approve
+    data_model_ptr->song.selected += 1;
+}
+
+void DataModel_previousSong(DataModel_t* data_model_ptr)
+{
+    // TODO: approve
+    data_model_ptr->song.selected -= 1;
 }
 
 void DataModel_restartSong(DataModel_t* data_model_ptr)
 {
-    // TODO: implement logic
+    // TODO: approve
+    data_model_ptr->song.current_second = 0;
 }
 
 void DataModel_setSong(DataModel_t* data_model_ptr, SystemState_t song)
