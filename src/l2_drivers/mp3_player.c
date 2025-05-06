@@ -95,7 +95,7 @@ const uint32_t song_sizes[] = {
 
 			*idx_ptr = *idx_ptr + context_ptr->local_step_size;
 
-			// Check if the end of the song is reached
+			// Check if the end of the song is reached; if so, move to next song
 			if (*idx_ptr >= context_ptr->array_total_size) {
 				unsigned int next_song = (context_ptr->local_song_selected + 1) % (sizeof(song_sizes) / sizeof(song_sizes[0]));
 				MP3Player_changeSong(context_ptr, next_song);
@@ -107,21 +107,25 @@ const uint32_t song_sizes[] = {
  }
 
 
+//  Sets stereo to the same as data model's value
 HpsErr_t MP3Player_setStereo(MP3Player_t* context_ptr, bool stereo) {
 	context_ptr->local_stereo = stereo;
 	return ERR_SUCCESS;
 }
 
+//  Sets step size to the same as data model's value
 HpsErr_t MP3Player_setStepSize(MP3Player_t* context_ptr, uint32_t step_size){
 	context_ptr->local_step_size = step_size;
 	return ERR_SUCCESS;
 }
 
+//  Sets current step to the same as data model's value
 HpsErr_t MP3Player_setCurrentStep(MP3Player_t* context_ptr, uint32_t current_step) {
 	context_ptr->local_current_step = current_step;
 	return ERR_SUCCESS;
  }
 
+ //  Sets volume to the same as data model's value
  HpsErr_t MP3Player_setVolume(MP3Player_t* context_ptr, uint8_t volume) {
 
 	uint32_t scaled_volume = MIN_AUDIO_CODEC_VOLUME + (uint32_t)volume * 6;
@@ -135,6 +139,8 @@ HpsErr_t MP3Player_setCurrentStep(MP3Player_t* context_ptr, uint32_t current_ste
 
  }
 
+
+//  Changes song to the one given
 HpsErr_t MP3Player_changeSong(MP3Player_t* context_ptr, uint32_t song_selected){
 
 	context_ptr->song_ptr = song_arrays[song_selected];

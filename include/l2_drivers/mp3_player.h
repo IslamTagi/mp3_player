@@ -61,7 +61,6 @@ typedef struct {
 //Initialise MP3 Player
 HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base);
 HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr);
-
 HpsErr_t MP3Player_setStereo(MP3Player_t* context_ptr, bool stereo);
 HpsErr_t MP3Player_setStepSize(MP3Player_t* context_ptr, uint32_t step_size);
 HpsErr_t MP3Player_setCurrentStep(MP3Player_t* context_ptr, uint32_t current_step);
