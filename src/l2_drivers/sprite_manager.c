@@ -1,5 +1,5 @@
 /* 
- * LT24_Control.c
+ * sprite_manager.c
  * ------------------------------
  * Description: 
  * Source file with the necessary functions to perform image layering
@@ -54,6 +54,7 @@ void LayeredImage_rotate90(LayeredImage_t* original_image)
     original_image->height = rotated_height;
 }
 
+
 void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, uint8_t* gpio_address_ptr, uint32_t* screen_address_ptr, uint8_t max_layers)
 {
     FPGA_PIO_initialise(gpio_address_ptr, LSC_CONFIG_GPIO, &sprite_manager_ptr->gpio_ctx);
@@ -63,15 +64,22 @@ void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, uint8_t* gpio
         LT24_initialise(&sprite_manager_ptr->gpio_ctx->gpio, screen_address_ptr, &sprite_manager_ptr->lt24_ctx);
         LT24_clearDisplay(sprite_manager_ptr->lt24_ctx, LT24_MAGENTA);
         sprite_manager_ptr->maximum_layers = max_layers;
-        sprite_manager_ptr->layers_shown = max_layers;
+        sprite_manager_ptr->max_layers_shown = max_layers;
+        sprite_manager_ptr->min_layers_shown = 0;
         sprite_manager_ptr->pixel_index = 0;
         SpriteManager_clearAll(sprite_manager_ptr);
     }
+
 }
 
-void SpriteManager_setLayersShown(SpriteManager_t* sprite_manager_ptr, uint8_t layers_shown)
+void SpriteManager_setMaxLayersShown(SpriteManager_t* sprite_manager_ptr, uint8_t layers_shown)
 {
-    sprite_manager_ptr->layers_shown = layers_shown;
+    sprite_manager_ptr->max_layers_shown = layers_shown;
+}
+
+void SpriteManager_setMinLayersShown(SpriteManager_t* sprite_manager_ptr, uint8_t layers_shown)
+{
+    sprite_manager_ptr->min_layers_shown = layers_shown;
 }
 
 void _SpriteManager_mergeSprite(SpriteManager_t* sprite_manager_ptr, Sprite_t sprite, uint8_t layer)
@@ -83,7 +91,7 @@ void _SpriteManager_mergeSprite(SpriteManager_t* sprite_manager_ptr, Sprite_t sp
         {
             uint16_t sprite_pixel = sprite.pixel_ptr[(y*sprite.width) + x];
             size_t index = ((y+sprite.y_pos)*SCREEN_WIDTH) + (x+sprite.x_pos);
-            sprite_manager_ptr->screen_buffer[layer][index] |= sprite_pixel;
+            sprite_manager_ptr->screen_buffer[layer][index] = sprite_pixel;
         }
     }
 }
@@ -105,7 +113,7 @@ void SpriteManager_clearAll(SpriteManager_t* sprite_manager_ptr)
 void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** sprite_list,
                              size_t number_sprites, uint8_t layer)
 {
-    if(layer < DEFAULT_MAX_LAYERS)
+    if(layer < sprite_manager_ptr->maximum_layers)
     {
         // number of sprites either sprites in layer or max sprites per layer
         number_sprites = number_sprites > MAX_SPRITES_PER_LAYER ? MAX_SPRITES_PER_LAYER: number_sprites;
@@ -142,7 +150,7 @@ void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr)
     for (size_t i = partition_start; i < partition_end; i++)
     {
         // starting at top level as only that sprite needs to be shown
-        for (int8_t layer = sprite_manager_ptr->layers_shown; layer >= (int8_t)BASE_LAYER; layer--)
+        for (int8_t layer = sprite_manager_ptr->max_layers_shown; layer >= sprite_manager_ptr->min_layers_shown; layer--)
         {
             uint16_t pixel = sprite_manager_ptr->screen_buffer[layer][i];
             if (pixel != EMPTY_PIXEL)
@@ -150,7 +158,7 @@ void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr)
                 framebuffer[i] = pixel;
                 break;  // Topmost non-empty pixel found
             }
-            else if (BASE_LAYER == layer)
+            else if (sprite_manager_ptr->min_layers_shown == layer)
             {
                 framebuffer[i] = EMPTY_PIXEL;
             }
