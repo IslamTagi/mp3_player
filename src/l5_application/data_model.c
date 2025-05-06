@@ -29,10 +29,9 @@
 SystemState_t modify_options[MODIFY_LIST_SIZE] = {SYSTEM_STATE_VOLUME, SYSTEM_STATE_AUDIO_MODE};
 LibraryState_t library_options[LIBRARY_LIST_SIZE] = {LIBRARY_STATE_SONG_1, LIBRARY_STATE_SONG_2, LIBRARY_STATE_SONG_3};
 
-SystemState_t DataModel_getSystemState(DataModel_t* data_model_ptr)
+SystemState_t DataModel_getSystemState(DataModel_t data_model)
 {
-
-    return data_model_ptr->system_state.current_state;
+    return data_model.system_state.current_state;
 }
 
 SystemState_t DataModel_getModifyStateIndex(DataModel_t* data_model_ptr)

@@ -25,7 +25,7 @@ HpsErr_t _ButtonTask_switchNextModifyState(ButtonTask_t* button_task_ptr, void* 
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
     uint8_t index = data_model_ptr->system_state.modify_index;
 
-    unsigned int index_scaled = (++index)%(sizeof(modify_options)/sizeof(modify_options[0]));
+    uint8_t index_scaled = (++index)%(sizeof(modify_options)/sizeof(modify_options[0]));
 
     data_model_ptr->system_state.modify_index = index_scaled;
     return ERR_SUCCESS;
@@ -432,10 +432,9 @@ void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)
 
     ButtonState_t button_state;
     ButtonManager_t* button_manager_ptr = &button_task_ptr->button_manager;
-    *button_manager_ptr->current_state_ptr = DataModel_getSystemState(data_model_ptr);
-    //  TODO: Mention to Islam
+    SystemState_t system_state = DataModel_getSystemState(*data_model_ptr);
 
-    ButtonManager_setCurrentState(button_manager_ptr, &data_model_ptr->system_state);
+    ButtonManager_setCurrentState(button_manager_ptr, &system_state);
     ButtonManager_updateButtonFunctions(button_manager_ptr, data_model_ptr, data_model_ptr->time.current, &button_state);
 }
 
