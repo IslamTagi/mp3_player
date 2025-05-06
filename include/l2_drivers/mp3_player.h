@@ -25,7 +25,7 @@
 #include "FPGA_PIO/FPGA_PIO.h"
 #include "Util/error.h"
 #include "DE1SoC_Addresses/DE1SoC_Addresses.h"
-#include "resources/songs/8bit_arcade.h"
+#include "resources/songs/mario.h"
 
 typedef struct 
 {
