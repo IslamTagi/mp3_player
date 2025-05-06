@@ -20,10 +20,13 @@
 #include "Util/bit_helpers.h"
 #include "l2_drivers/sprite.h"
 
+#define OPTION_TEXT_Y_OFFSET 30
+#define OPTION_TEXT_Y_START 80
+
 
 // image_name, x_pos, y_pos, width, height
 #define SPRITE_TYPES(X) \
-    X(SELECTOR_SPRITE,          20,                  80,                  200, 40) \
+    X(SELECTOR_SPRITE,          20, OPTION_TEXT_Y_START,                  200, 40) \
     X(MARIO_COVER_SPRITE,       56,                  45,                 130, 160) \
     X(SONG_BAR_SPRITE_2,        20,                  320-40-50,           200, 15) \
     X(MODES_SPRITE,             44,                  72,                  106, 60) \
@@ -33,14 +36,13 @@
     X(VOLUME_BAR_SPRITE,        20,                 188,                  200, 40) \
     X(VOLUME_TITLE_SPRITE,      50,                  25,                  137, 40) \
     X(MODIFY_TITLE_SPRITE,      10,                  10,                  180, 40) \
-    X(BACK_ARROW_SPRITE,        10,                  310,                  40, 40) \
+    X(BACK_ARROW_SPRITE,        10,                  270,                  40, 40) \
     X(SONG_LIST_TITLE_SPRITE,   10,                  10,                  206, 42) \
     X(PLAY_SONG_SPRITE,         95,              320-70,                   50, 50) \
     X(PAUSE_SONG_SPRITE,        95,              320-70,                   50, 50) \
     X(FORWARD_10_S_SPRITE,      240-20-50,    320-40-25,                   50, 40) \
     X(BACK_10_S_SPRITE,         20,           320-40-25,                   50, 40) \
     X(AUDIO_MODE_TITLE_SPRITE,  10,                  25,                  220, 40) \
-    X(BLACK_BACKGROUND,          0,                   0,                 240, 320) \
     
 /* 
     X(IDLE_BACKGROUND,          0,                   0,                  240, 320) \
