@@ -59,8 +59,6 @@ HpsErr_t _ButtonTask_rewind(void* task_context_ptr, void* data_context_ptr);
 HpsErr_t _ButtonTask_skipSong(void* task_context_ptr, void* data_context_ptr);
 HpsErr_t _ButtonTask_restartSong(void* task_context_ptr, void* data_context_ptr);
 
-void _void_func(void* param1, void* param2){return;};
-
 void ButtonTask_start(void* task_context_ptr, void* data_context_ptr);
 void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr);
 void ButtonTask_stop(void* task_context_ptr, void* data_context_ptr);
