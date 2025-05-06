@@ -17,12 +17,22 @@
 
  #include "l2_drivers/mp3_player.h"
 
-
 #define MAX_AUDIO_CODEC_VOLUME 107
 #define MIN_AUDIO_CODEC_VOLUME 47
 
 #define MAX_DATA_MODEL_VOLUME 10
 #define MIN_DATA_MODEL_VOLUME 0
+
+const uint32_t (*song_arrays[])[2] = {
+	short_mario_song,
+	short_surround_song
+};
+
+const uint32_t song_sizes[] = {
+	SHORT_MARIO_SIZE,
+	SHORT_SURROUND_SIZE
+};
+
 
  //Initialise MP3 Player
  HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base)
@@ -51,10 +61,13 @@
  	status = WM8731_clearFIFO(context_ptr->audio_driver, true,true);
  	if (ERR_IS_ERROR(status)) return status;
 
-	 context_ptr->array_total_size = MARIO_SIZE;
-	 context_ptr->local_current_step = 0;
-	 context_ptr->local_volume = MAX_DATA_MODEL_VOLUME / 2;
-	 context_ptr->local_step_size = 1;
+	context_ptr->song_ptr = song_arrays[1];
+	context_ptr->array_total_size = song_sizes[1];
+	context_ptr->local_current_step = 0;
+	context_ptr->local_volume = MAX_DATA_MODEL_VOLUME;
+	context_ptr->local_step_size = 1;
+
+	MP3Player_setVolume(context_ptr, context_ptr->local_volume);
 
  	return ERR_SUCCESS;
  }
@@ -73,8 +86,8 @@
 
 		for (unsigned int i = 0; i < fifo_space_available; i++) {
 
-			unsigned int right_sample = mario_song[idx][0];
-			unsigned int left_sample = mario_song[idx][1];
+			unsigned int right_sample = context_ptr->song_ptr[idx][0];
+			unsigned int left_sample = context_ptr->song_ptr[idx][1];
 
 			WM8731_writeSample(context_ptr->audio_driver, left_sample, right_sample);
 			idx = (idx + context_ptr->local_step_size) % context_ptr->array_total_size;

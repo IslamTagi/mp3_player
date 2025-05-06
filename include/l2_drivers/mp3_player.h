@@ -25,7 +25,8 @@
 #include "FPGA_PIO/FPGA_PIO.h"
 #include "Util/error.h"
 #include "DE1SoC_Addresses/DE1SoC_Addresses.h"
-#include "resources/songs/mario.h"
+#include "resources/songs/short_mario.h"
+#include "resources/songs/short_surround.h"
 
 typedef struct 
 {
@@ -48,7 +49,7 @@ uint8_t     selected;
 
 typedef struct {
     WM8731Ctx_t*    audio_driver;
-    uint32_t        (*data_ptr)[2];
+    const uint32_t  (*song_ptr)[2];
     uint32_t        array_total_size;
     bool            local_stereo; 
     uint8_t         local_step_size;
