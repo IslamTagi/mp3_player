@@ -1,15 +1,16 @@
 /* 
- * sprite_manager.c
+ * Sprite Manager
  * ------------------------------
  * Description: 
- * Source file with the necessary functions to perform image layering
+ * Header file with the necessary functions to perform image layering
  *
- * Author: Sergio Lopez Rubio
+ * Authors: Sergio Lopez Rubio, Islam Mohamed
  *
  * Change Log:
  *
  * Date       | Changes
  * -----------+----------------------------------------
+ * 01.05.2025 | Abstracted layering information into task
  * 13.04.2025 | Adjusted function names to follow wiki
  *
  */
@@ -123,8 +124,6 @@ void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** s
         };
     }
 }
-
-//TODO (SLR): Pass as a layered image
 
 void LT24Control_initialiseImage(const unsigned short* image_ptr, Layer_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height) 
 {
