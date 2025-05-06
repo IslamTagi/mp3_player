@@ -37,7 +37,7 @@ SystemState_t DataModel_getSystemState(DataModel_t* data_model_ptr)
 
 SystemState_t DataModel_getModifyStateIndex(DataModel_t* data_model_ptr)
 {
-    return data_model_ptr->system_state.modify_options_index;
+    //return data_model_ptr->system_state.modify_options_index;
 }
 
 SystemState_t DataModel_getLibraryStateIndex(DataModel_t* data_model_ptr)
@@ -75,10 +75,6 @@ void DataModel_restartSong(DataModel_t* data_model_ptr)
     // TODO: implement logic
 }
 
-void DataModel_setSong(DataModel_t* data_model_ptr)
-{
-    // TODO: implement logic
-}
 
 void DataModel_setSong(DataModel_t* data_model_ptr, SystemState_t song)
 {
