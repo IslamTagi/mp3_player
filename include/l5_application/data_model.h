@@ -52,6 +52,7 @@ typedef enum
     LIBRARY_STATE_COUNT
 } LibraryState_t;
 */
+
 extern SystemState_t modify_options[MODIFY_LIST_SIZE];
 // extern LibraryState_t library_options[LIBRARY_LIST_SIZE];
 
@@ -99,8 +100,8 @@ SystemState_t DataModel_getSystemState(DataModel_t data_model);
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
 SystemState_t DataModel_getModifyStateIndex(DataModel_t data_model);
 void DataModel_setModifyStateIndex(DataModel_t* data_model_ptr, SystemState_t system_state);
-//SystemState_t DataModel_getLibraryStateIndex(DataModel_t* data_model_ptr);
-//void DataModel_setLibraryStateIndex(DataModel_t* data_model_ptr, SystemState_t system_state);
+SystemState_t DataModel_getLibraryStateIndex(DataModel_t data_model);
+void DataModel_setLibraryStateIndex(DataModel_t* data_model_ptr, SystemState_t system_state);
 
 // interact with song
 void DataModel_pauseSong(DataModel_t* data_model_ptr);
@@ -109,9 +110,8 @@ bool DataModel_getSongPlaying(DataModel_t* data_model_ptr);
 void DataModel_skipSong(DataModel_t* data_model_ptr);
 void DataModel_previousSong(DataModel_t* data_model_ptr);
 void DataModel_restartSong(DataModel_t* data_model_ptr);
-void DataModel_setSong(DataModel_t* data_model_ptr, SystemState_t song);
+void DataModel_setSong(DataModel_t* data_model_ptr, uint8_t song);
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume);
 void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second);
-void DataModel_setSong(DataModel_t* data_model_ptr, uint8_t song);
 
 #endif /*L5_APPLICATION__DATA_MODEL_H_*/
