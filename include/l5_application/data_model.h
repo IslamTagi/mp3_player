@@ -35,6 +35,14 @@
 
 typedef enum
 {
+    SONG_LIBRARY_MARIO,
+    SONG_LIBRARY_SURROUND,
+    SONG_LIBRARY_PINK_FLOYD,
+    SONG_LIBRARY_COUNT
+} SongLibrary_t;
+
+typedef enum
+{
     SYSTEM_STATE_IDLE,
     SYSTEM_STATE_MODIFY,
     SYSTEM_STATE_LIBRARY,
@@ -66,10 +74,11 @@ typedef struct
         bool        play;               //  bool (true or false):       if true play song; else pause song
         bool        stereo;             //  bool (true or false):       if true play song in stereo; else mono
         uint32_t    step_size;          //  int (-10 or 1 or 10): 		step size and direction of song; |1| is normal, |10| is 10 seconds
-        uint32_t    current_second;     //  int (0, 1, 2, ...):         current second of song
-        uint32_t    total_seconds;      //  int (0, 1, 2, ...):         total seconds of song
-        uint8_t     volume;             //  int (0 - 100):              volume percentage of song
+        uint32_t    current_step;       //  int (0, 1, 2, ...):         current second of song
+        uint32_t    total_steps;        //  int (0, 1, 2, ...):         total seconds of song
+        uint8_t     volume;             //  int (0 - 10):               volume percentage of song
         uint8_t     selected;           //  int (0, 1, 2, ...):         index of selected song in the library
+
     } song;
 
     struct

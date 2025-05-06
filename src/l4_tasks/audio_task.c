@@ -16,7 +16,6 @@
 
 #include "l4_tasks/audio_task.h"
 #include "l5_application/data_model.h"
-#include "resources/songs/8bit_arcade.h"
 
 
 //Drivers
@@ -44,10 +43,12 @@ void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
 
 	data_model_ptr->song.play = true;
 	data_model_ptr->song.step_size = 1;
-	data_model_ptr->song.current_second = 0;
-	data_model_ptr->song.total_seconds = context_ptr->mp3_player_ptr->array_total_size/sample_rate;
+	data_model_ptr->song.current_step = 0;
+	data_model_ptr->song.total_steps = context_ptr->mp3_player_ptr->array_total_size;
 	data_model_ptr->song.volume = context_ptr->mp3_player_ptr->previous_volume;
     data_model_ptr->song.selected = 0;
+
+    data_model_ptr->song.volume = context_ptr->mp3_player_ptr->previous_volume;
 
 
 
@@ -66,6 +67,8 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
 
     if (data_model_ptr->song.play) {
         status = MP3Player_playSong(audio_task_ptr->mp3_player_ptr);
+
+        data_model_ptr->song.current_step = audio_task_ptr->mp3_player_ptr->current_step;
     }
 
     if (audio_task_ptr->mp3_player_ptr->previous_volume != data_model_ptr->song.volume) {
