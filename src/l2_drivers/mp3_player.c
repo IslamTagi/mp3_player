@@ -18,6 +18,12 @@
  #include "l2_drivers/mp3_player.h"
 
 
+#define MAX_AUDIO_CODEC_VOLUME 107
+#define MIN_AUDIO_CODEC_VOLUME 47
+
+#define MAX_DATA_MODEL_VOLUME 10
+#define MIN_DATA_MODEL_VOLUME 0
+
  //Initialise MP3 Player
  HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base)
  {
@@ -48,7 +54,7 @@
 	 context_ptr->array_step_size = 1;
 	 context_ptr->array_total_size = ARCADE_SONG_SIZE;
 	 context_ptr->current_step = 0;
-	 context_ptr->previous_volume = 50;
+	 context_ptr->previous_volume = MAX_DATA_MODEL_VOLUME / 2;
 
  	return ERR_SUCCESS;
  }
@@ -75,12 +81,14 @@
 		}
 		context_ptr->current_step = idx;
 	}
+
+	return ERR_SUCCESS;
  }
 
 
  HpsErr_t MP3Player_setVolume(MP3Player_t* context_ptr, uint8_t volume) {
 
-	uint32_t scaled_volume = 47 + (uint32_t)volume * 5;
+	uint32_t scaled_volume = MIN_AUDIO_CODEC_VOLUME + (uint32_t)volume * 6;
 
 	WM8731_writeRegister(context_ptr->audio_driver, WM8731_REG_LEFTOUTCNTRL, scaled_volume);
 	WM8731_writeRegister(context_ptr->audio_driver, WM8731_REG_RIGHTOUTCNTRL, scaled_volume);
