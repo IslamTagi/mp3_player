@@ -96,7 +96,8 @@ typedef struct
 
 SystemState_t DataModel_getSystemState(DataModel_t data_model);
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
-SystemState_t DataModel_getModifyStateIndex(DataModel_t* data_model_ptr);
+SystemState_t DataModel_getModifyStateIndex(DataModel_t data_model);
+void DataModel_setModifyStateIndex(DataModel_t* data_model_ptr, SystemState_t system_state);
 SystemState_t DataModel_getLibraryStateIndex(DataModel_t* data_model_ptr);
 
 

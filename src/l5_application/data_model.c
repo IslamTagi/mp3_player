@@ -34,9 +34,14 @@ SystemState_t DataModel_getSystemState(DataModel_t data_model)
     return data_model.system_state.current_state;
 }
 
-SystemState_t DataModel_getModifyStateIndex(DataModel_t* data_model_ptr)
+SystemState_t DataModel_getModifyStateIndex(DataModel_t data_model)
 {
-    //return data_model_ptr->system_state.modify_options_index;
+    return data_model.system_state.modify_options_index;
+}
+
+void DataModel_setModifyStateIndex(DataModel_t* data_model_ptr, SystemState_t modify_state)
+{
+    data_model_ptr->system_state.modify_options_index = modify_state;
 }
 
 SystemState_t DataModel_getLibraryStateIndex(DataModel_t* data_model_ptr)
