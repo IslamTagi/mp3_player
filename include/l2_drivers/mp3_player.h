@@ -50,12 +50,12 @@ uint8_t     selected;
 typedef struct {
     WM8731Ctx_t*    audio_driver;
     const uint32_t  (*song_ptr)[2];
+    uint32_t        local_song_selected;
     uint32_t        array_total_size;
     bool            local_stereo; 
     uint8_t         local_step_size;
     uint32_t        local_current_step;
     uint8_t         local_volume;
-    uint32_t        local_song_selected;
 } MP3Player_t;
 
 //Initialise MP3 Player
@@ -66,7 +66,6 @@ HpsErr_t MP3Player_setStereo(MP3Player_t* context_ptr, bool stereo);
 HpsErr_t MP3Player_setStepSize(MP3Player_t* context_ptr, uint32_t step_size);
 HpsErr_t MP3Player_setCurrentStep(MP3Player_t* context_ptr, uint32_t current_step);
 HpsErr_t MP3Player_setVolume(MP3Player_t* context_ptr, uint8_t volume);
-HpsErr_t MP3Player_setArraySize(MP3Player_t* context_ptr, uint32_t array_size);
-HpsErr_t MP3Player_setSongSelected(MP3Player_t* context_ptr, uint32_t song_selected);
+HpsErr_t MP3Player_changeSong(MP3Player_t* context_ptr, uint32_t song_selected);
 
 #endif /*L2_DRIVERS__MP3_PLAYER_H_*/

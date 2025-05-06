@@ -48,13 +48,6 @@ void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
 	data_model_ptr->song.volume = context_ptr->mp3_player_ptr->local_volume;
     data_model_ptr->song.selected = 0;
 
-    data_model_ptr->song.volume = context_ptr->mp3_player_ptr->local_volume;
-
-
-
-    // TODO set the pointer to the song data
-    // context_ptr->mp3_player_ptr->(*data_ptr)[2];
-
 }
 
 void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
@@ -66,11 +59,24 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
 
     status = MP3Player_setCurrentStep(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.current_step);
+    status = MP3Player_setStepSize(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.step_size);
+    status = MP3Player_setStereo(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.stereo);
+    
+    //  Confirming song playing matches data model
+    if (audio_task_ptr->mp3_player_ptr->local_song_selected != data_model_ptr->song.selected) {
+        status = MP3Player_changeSong(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.selected);
 
+        data_model_ptr->song.total_steps = audio_task_ptr->mp3_player_ptr->array_total_size;
+        data_model_ptr->song.current_step = audio_task_ptr->mp3_player_ptr->local_current_step;
+        data_model_ptr->song.selected = audio_task_ptr->mp3_player_ptr->local_song_selected;
+    }
+
+    //  Confirming volume matches data model
     if (audio_task_ptr->mp3_player_ptr->local_volume != data_model_ptr->song.volume) {
         status = MP3Player_setVolume(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.volume);
     }
 
+    //  Playing song if data model "play" is true
     if (data_model_ptr->song.play) {
         status = MP3Player_playSong(audio_task_ptr->mp3_player_ptr);
         data_model_ptr->song.current_step = audio_task_ptr->mp3_player_ptr->local_current_step;

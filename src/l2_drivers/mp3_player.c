@@ -61,11 +61,13 @@ const uint32_t song_sizes[] = {
  	status = WM8731_clearFIFO(context_ptr->audio_driver, true,true);
  	if (ERR_IS_ERROR(status)) return status;
 
-	context_ptr->song_ptr = song_arrays[1];
-	context_ptr->array_total_size = song_sizes[1];
+	context_ptr->song_ptr = song_arrays[0];
+	context_ptr->array_total_size = song_sizes[0];
+	context_ptr->local_song_selected = 0;
+	context_ptr->local_stereo = true;
+	context_ptr->local_step_size = 1;
 	context_ptr->local_current_step = 0;
 	context_ptr->local_volume = MAX_DATA_MODEL_VOLUME;
-	context_ptr->local_step_size = 1;
 
 	MP3Player_setVolume(context_ptr, context_ptr->local_volume);
 
@@ -82,26 +84,41 @@ const uint32_t song_sizes[] = {
 
 	if (fifo_space_available) {
 
-		unsigned int idx = context_ptr->local_current_step;
+		uint32_t* idx_ptr = &context_ptr->local_current_step;
 
 		for (unsigned int i = 0; i < fifo_space_available; i++) {
 
-			unsigned int right_sample = context_ptr->song_ptr[idx][0];
-			unsigned int left_sample = context_ptr->song_ptr[idx][1];
+			unsigned int right_sample = context_ptr->song_ptr[*idx_ptr][0];
+			unsigned int left_sample = context_ptr->song_ptr[*idx_ptr][1];
 
 			WM8731_writeSample(context_ptr->audio_driver, left_sample, right_sample);
-			idx = (idx + context_ptr->local_step_size) % context_ptr->array_total_size;
+
+			*idx_ptr = *idx_ptr + context_ptr->local_step_size;
+
+			// Check if the end of the song is reached
+			if (*idx_ptr >= context_ptr->array_total_size) {
+				unsigned int next_song = (context_ptr->local_song_selected + 1) % (sizeof(song_sizes) / sizeof(song_sizes[0]));
+				MP3Player_changeSong(context_ptr, next_song);
+			}
 		}
-		context_ptr->local_current_step = idx;
 	}
 
 	return ERR_SUCCESS;
  }
 
 
- HpsErr_t MP3Player_setCurrentStep(MP3Player_t* context_ptr, uint32_t current_step) {
-	context_ptr->local_current_step = current_step;
+HpsErr_t MP3Player_setStereo(MP3Player_t* context_ptr, bool stereo) {
+	context_ptr->local_stereo = stereo;
+	return ERR_SUCCESS;
+}
 
+HpsErr_t MP3Player_setStepSize(MP3Player_t* context_ptr, uint32_t step_size){
+	context_ptr->local_step_size = step_size;
+	return ERR_SUCCESS;
+}
+
+HpsErr_t MP3Player_setCurrentStep(MP3Player_t* context_ptr, uint32_t current_step) {
+	context_ptr->local_current_step = current_step;
 	return ERR_SUCCESS;
  }
 
@@ -118,4 +135,12 @@ const uint32_t song_sizes[] = {
 
  }
 
+HpsErr_t MP3Player_changeSong(MP3Player_t* context_ptr, uint32_t song_selected){
 
+	context_ptr->song_ptr = song_arrays[song_selected];
+	context_ptr->array_total_size = song_sizes[song_selected];
+	context_ptr->local_current_step = 0;
+	context_ptr->local_song_selected = song_selected;
+
+	return ERR_SUCCESS;
+}
