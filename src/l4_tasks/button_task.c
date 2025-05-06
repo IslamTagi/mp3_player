@@ -23,11 +23,11 @@ HpsErr_t _ButtonTask_switchNextModifyState(ButtonTask_t* button_task_ptr, void* 
 {
     
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
-    uint8_t index = data_model_ptr->system_state.modify_index;
+    uint8_t index = data_model_ptr->system_state.modify_options_index;
 
     uint8_t index_scaled = (++index)%(sizeof(modify_options)/sizeof(modify_options[0]));
 
-    data_model_ptr->system_state.modify_index = index_scaled;
+    data_model_ptr->system_state.modify_options_index = index_scaled;
     return ERR_SUCCESS;
 }
 
@@ -35,7 +35,7 @@ HpsErr_t _ButtonTask_selectModifyOption(ButtonTask_t* button_task_ptr, void* dat
 {
 
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
-    uint8_t index = data_model_ptr->system_state.modify_index;
+    uint8_t index = data_model_ptr->system_state.modify_options_index;
 
     DataModel_setSystemState(data_model_ptr, modify_options[index]);
     return ERR_SUCCESS;
@@ -421,8 +421,7 @@ void ButtonTask_start(void* task_context_ptr, void* data_context_ptr)
         ButtonManager_initialiseButtonFunctionList(&button_task_ptr->button_manager, i, _button_functions_table[i]);
     }
 
-    data_model_ptr->system_state.modify_index = 0;
-    //data_model_ptr->system_state.modify_options_index = 0;
+    data_model_ptr->system_state.modify_options_index = 0;
 }
 
 void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)

@@ -86,8 +86,7 @@ typedef struct
     } display;
     struct
     {
-        uint8_t modify_options_index; // commenting this out breaks
-        uint8_t modify_index;
+        uint8_t modify_options_index;
         uint32_t library_options_index;
         SystemState_t previous_state;
         SystemState_t current_state;
