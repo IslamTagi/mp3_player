@@ -32,42 +32,6 @@ typedef struct
     
 } ButtonTask_t;
 
-// modify and library options lists
-HpsErr_t _ButtonTask_nextModifyOption(ButtonTask_t* button_task_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_selectModifyOption(ButtonTask_t* button_task_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_nextLibraryOption(ButtonTask_t* button_task_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_selectLibraryOption(ButtonTask_t* button_task_ptr, void* data_context_ptr);
-
-// audio mode
-HpsErr_t _ButtonTask_toggleAudioModeState(void* task_context_ptr, void* data_context_ptr);
-
-// leds
-HpsErr_t _ButtonTask_toggleLedDirection(void* task_context_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_clearLeds(ButtonTask_t* button_task_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_fillLeds(ButtonTask_t* button_task_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_IncrementLayers(ButtonTask_t* button_task_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_ToggletLayerIncrementDirection(void* task_context_ptr, void* data_context_ptr);
-
-// set system states
-HpsErr_t _ButtonTask_setSystemStateIdle(void* task_context_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_setSystemStateModify(void* task_context_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_setSystemStateLibrary(void* task_context_ptr, void* data_context_ptr);
-
-// pause/play
-HpsErr_t _ButtonTask_togglePausePlayState(void* task_context_ptr, void* data_context_ptr);
-
-// volume
-HpsErr_t _ButtonTask_singleIncrementVolume(void* task_context_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_largeIncrementVolume(void* task_context_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_singleDecrementVolume(void* task_context_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_largeDecrementVolume(void* task_context_ptr, void* data_context_ptr);
-
-// interact with song
-HpsErr_t _ButtonTask_fastForward(void* task_context_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_rewind(void* task_context_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_skipSong(void* task_context_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_restartSong(void* task_context_ptr, void* data_context_ptr);
-
 void ButtonTask_start(void* task_context_ptr, void* data_context_ptr);
 void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr);
 void ButtonTask_stop(void* task_context_ptr, void* data_context_ptr);
