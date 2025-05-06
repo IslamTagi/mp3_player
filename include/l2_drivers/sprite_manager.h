@@ -58,7 +58,8 @@ typedef struct
     LT24Ctx_t* lt24_ctx;
 
 uint8_t maximum_layers;
-    uint8_t layers_shown;
+    uint8_t max_layers_shown;
+    uint8_t min_layers_shown;
     size_t pixel_index;
 
     uint8_t layer_sizes[MAX_SPRITES_PER_LAYER]; // used to store number of sprites per layer
@@ -69,7 +70,8 @@ void LayeredImage_rotate90(LayeredImage_t* original_image);
 void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, 
                             uint8_t* gpio_address_ptr, uint32_t* screen_address_ptr
                             , uint8_t max_layers);
-void SpriteManager_setLayersShown(SpriteManager_t* sprite_manager_ptr, uint8_t layers_shown);
+void SpriteManager_setMaxLayersShown(SpriteManager_t* sprite_manager_ptr, uint8_t layers_shown);
+void SpriteManager_setMinLayersShown(SpriteManager_t* sprite_manager_ptr, uint8_t layers_shown);
 void SpriteManager_clearLayer(SpriteManager_t* sprite_manager_ptr, uint8_t layer);
 void SpriteManager_clearAll(SpriteManager_t* sprite_manager_ptr);
 void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** sprite_list,

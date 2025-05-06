@@ -23,8 +23,8 @@
 #define TASK_LIST(X) \
     X(Button, 1000) \
     X(LED, 10000000) \
-    X(Display, 800) \
-    X(Audio, 100) \
+    X(Display, 20030) \
+    X(Audio, 120) \
 
 #define GENERATE_TASK_ENUM(PascalName, period) TASK_TYPES_##PascalName,
 

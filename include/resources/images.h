@@ -21,7 +21,7 @@
  extern const unsigned short VOLUME_TITLE_SPRITE[5480];
  extern const unsigned short VOLUME_BAR_SPRITE[8000];
  extern const unsigned short VOLUME_SIMBOL_SPRITE[5120];
- extern const unsigned short BLACK_BACKGROUND[76800];
+
 
 
 
