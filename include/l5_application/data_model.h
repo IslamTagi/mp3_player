@@ -98,8 +98,8 @@ SystemState_t DataModel_getSystemState(DataModel_t data_model);
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
 SystemState_t DataModel_getModifyStateIndex(DataModel_t data_model);
 void DataModel_setModifyStateIndex(DataModel_t* data_model_ptr, SystemState_t system_state);
-SystemState_t DataModel_getLibraryStateIndex(DataModel_t data_model);
-void DataModel_setLibraryStateIndex(DataModel_t* data_model_ptr, SystemState_t system_state);
+SongLibrary_t DataModel_getLibraryStateIndex(DataModel_t data_model);
+void DataModel_setLibraryStateIndex(DataModel_t* data_model_ptr, SongLibrary_t library_index);
 
 // interact with song
 void DataModel_pauseSong(DataModel_t* data_model_ptr);
