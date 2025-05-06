@@ -68,7 +68,7 @@ typedef struct
         uint32_t    current_step;       //  int (0, 1, 2, ...):         current second of song
         uint32_t    total_steps;        //  int (0, 1, 2, ...):         total seconds of song
         uint8_t     volume;             //  int (0 - 10):               volume percentage of song
-        uint8_t     selected;           //  int (0, 1, 2, ...):         index of selected song in the library
+        SongLibrary_t     selected;     //  int (0, 1, 2, ...):         index of selected song in the library
 
     } song;
 
@@ -86,8 +86,8 @@ typedef struct
     } display;
     struct
     {
-        uint8_t modify_options_index;
-        uint32_t library_options_index;
+        uint8_t modify_options_index;        // refers to the MODIFY option that we are hovering over
+        SongLibrary_t library_options_index; // refers to the option LIBRARY option that we are hovering over
         SystemState_t previous_state;
         SystemState_t current_state;
     } system_state;
@@ -108,7 +108,7 @@ bool DataModel_getSongPlaying(DataModel_t* data_model_ptr);
 void DataModel_skipSong(DataModel_t* data_model_ptr);
 void DataModel_previousSong(DataModel_t* data_model_ptr);
 void DataModel_restartSong(DataModel_t* data_model_ptr);
-void DataModel_setSong(DataModel_t* data_model_ptr, uint8_t song);
+void DataModel_setSong(DataModel_t* data_model_ptr, SongLibrary_t song);
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume);
 void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second);
 

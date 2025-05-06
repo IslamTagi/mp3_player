@@ -24,10 +24,8 @@
 #include "l5_application/data_model.h"
 
 #define MODIFY_LIST_SIZE 2
-// #define LIBRARY_LIST_SIZE 3
 
 SystemState_t modify_options[MODIFY_LIST_SIZE] = {SYSTEM_STATE_VOLUME, SYSTEM_STATE_AUDIO_MODE};
-// LibraryState_t library_options[LIBRARY_LIST_SIZE] = {LIBRARY_STATE_SONG_1, LIBRARY_STATE_SONG_2, LIBRARY_STATE_SONG_3};
 
 SystemState_t DataModel_getSystemState(DataModel_t data_model)
 {
@@ -89,11 +87,10 @@ void DataModel_previousSong(DataModel_t* data_model_ptr)
 void DataModel_restartSong(DataModel_t* data_model_ptr)
 {
     // TODO: approve
-    data_model_ptr->song.current_second = 0;
+    data_model_ptr->song.current_step = 0;
 }
 
-
-void DataModel_setSong(DataModel_t* data_model_ptr, uint8_t song)
+void DataModel_setSong(DataModel_t* data_model_ptr, SongLibrary_t song)
 {
     // TODO: approve
     data_model_ptr->song.selected = song;
