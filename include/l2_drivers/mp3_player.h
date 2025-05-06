@@ -37,18 +37,35 @@ typedef struct
     uint8_t     selected;
 } SongPlayer_t;
 
+/*
+bool        stereo;             //  bool (true or false):       if true play song in stereo; else mono
+uint32_t    step_size;          //  int (-10 or 1 or 10): 		step size and direction of song; |1| is normal, |10| is 10 seconds
+uint32_t    current_step;       //  int (0, 1, 2, ...):         current second of song
+uint32_t    total_steps;        //  int (0, 1, 2, ...):         total seconds of song
+uint8_t     volume;             //  int (0 - 10):               volume percentage of song
+uint8_t     selected;    
+*/
+
 typedef struct {
     WM8731Ctx_t*    audio_driver;
-    uint32_t        array_step_size;
-    uint32_t        array_total_size;
-    uint32_t        current_step;
-    uint8_t         previous_volume;
     uint32_t        (*data_ptr)[2];
+    uint32_t        array_total_size;
+    bool            local_stereo; 
+    uint8_t         local_step_size;
+    uint32_t        local_current_step;
+    uint8_t         local_volume;
+    uint32_t        local_song_selected;
 } MP3Player_t;
 
 //Initialise MP3 Player
 HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base);
 HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr);
+
+HpsErr_t MP3Player_setStereo(MP3Player_t* context_ptr, bool stereo);
+HpsErr_t MP3Player_setStepSize(MP3Player_t* context_ptr, uint32_t step_size);
+HpsErr_t MP3Player_setCurrentStep(MP3Player_t* context_ptr, uint32_t current_step);
 HpsErr_t MP3Player_setVolume(MP3Player_t* context_ptr, uint8_t volume);
+HpsErr_t MP3Player_setArraySize(MP3Player_t* context_ptr, uint32_t array_size);
+HpsErr_t MP3Player_setSongSelected(MP3Player_t* context_ptr, uint32_t song_selected);
 
 #endif /*L2_DRIVERS__MP3_PLAYER_H_*/
