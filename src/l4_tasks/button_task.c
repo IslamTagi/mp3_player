@@ -54,9 +54,35 @@ HpsErr_t _ButtonTask_selectLibraryOption(ButtonTask_t* button_task_ptr, void* da
 
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
     uint8_t index = data_model_ptr->system_state.library_options_index;
-    //SongLibrary_t songs;
 
     DataModel_setSong(data_model_ptr, index);
+    return ERR_SUCCESS;
+}
+
+HpsErr_t _ButtonTask_toggleAudioModeState(void* task_context_ptr, void* data_context_ptr)
+{
+    ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+
+    if(true == DataModel_getAudioModeStateIndex(*data_model_ptr))
+    {
+        DataModel_audioModeMono(data_model_ptr);
+    }
+    else
+    {
+        DataModel_audioModeStereo(data_model_ptr);
+    }
+
+    return ERR_SUCCESS;
+}
+
+HpsErr_t _ButtonTask_selectAudioModeOption(ButtonTask_t* button_task_ptr, void* data_context_ptr)
+{
+
+    DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
+    uint8_t index = data_model_ptr->song.stereo;
+
+    DataModel_setAudioModeStateIndex(data_model_ptr, index);
     return ERR_SUCCESS;
 }
 
@@ -157,7 +183,7 @@ HpsErr_t _ButtonTask_togglePausePlayState(void* task_context_ptr, void* data_con
     ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
 
-    if(true == DataModel_getSongPlaying(data_model_ptr))
+    if(true == DataModel_getSongPlaying(*data_model_ptr))
     {
         DataModel_pauseSong(data_model_ptr);
     }
@@ -269,7 +295,7 @@ ButtonFunctions_t _button_functions_list[] =
     {SYSTEM_STATE_AUDIO_MODE,
         (ButtonGenericFunction_t)&_void_func,
         (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_void_func
+        (ButtonGenericFunction_t)&_ButtonTask_selectAudioModeOption
     }
 };
 ButtonFunctions_t _button2_functions_list[] =
@@ -295,7 +321,7 @@ ButtonFunctions_t _button2_functions_list[] =
         (ButtonGenericFunction_t)&_void_func,                         // TODO (AD): once ready: _ButtonTask_largeDecrementVolume
     },
     {SYSTEM_STATE_AUDIO_MODE,
-        (ButtonGenericFunction_t)&_void_func,
+        (ButtonGenericFunction_t)&_ButtonTask_toggleAudioModeState,
         (ButtonGenericFunction_t)&_void_func,
         (ButtonGenericFunction_t)&_void_func
     }

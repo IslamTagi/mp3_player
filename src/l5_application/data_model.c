@@ -57,6 +57,26 @@ void DataModel_setLibraryStateIndex(DataModel_t* data_model_ptr, SongLibrary_t l
     data_model_ptr->system_state.library_options_index = library_index;
 }
 
+SystemState_t DataModel_getAudioModeStateIndex(DataModel_t data_model)
+{
+    return data_model.song.stereo;
+}
+
+void DataModel_setAudioModeStateIndex(DataModel_t* data_model_ptr, bool audio_mode)
+{
+    data_model_ptr->song.stereo = audio_mode;
+}
+
+void DataModel_audioModeStereo(DataModel_t* data_model_ptr)
+{
+    data_model_ptr->song.stereo = true;
+}
+
+void DataModel_audioModeMono(DataModel_t* data_model_ptr)
+{
+    data_model_ptr->song.stereo = false;
+}
+
 void DataModel_pauseSong(DataModel_t* data_model_ptr)
 {
     data_model_ptr->song.play = false;
@@ -67,9 +87,9 @@ void DataModel_playSong(DataModel_t* data_model_ptr)
     data_model_ptr->song.play = true;
 }
 
-bool DataModel_getSongPlaying(DataModel_t* data_model_ptr)
+bool DataModel_getSongPlaying(DataModel_t data_model)
 {
-    return data_model_ptr->song.play;
+    return data_model.song.play;
 }
 
 void DataModel_skipSong(DataModel_t* data_model_ptr)

@@ -37,6 +37,8 @@ HpsErr_t _ButtonTask_selectModifyOption(ButtonTask_t* button_task_ptr, void* dat
 HpsErr_t _ButtonTask_switchNextLibraryOption(ButtonTask_t* button_task_ptr, void* data_context_ptr);
 HpsErr_t _ButtonTask_selectLibraryOption(ButtonTask_t* button_task_ptr, void* data_context_ptr);
 
+HpsErr_t _ButtonTask_toggleAudioModeState(void* task_context_ptr, void* data_context_ptr);
+
 HpsErr_t _ButtonTask_toggleLedDirection(void* task_context_ptr, void* data_context_ptr);
 HpsErr_t _ButtonTask_clearLeds(ButtonTask_t* button_task_ptr, void* data_context_ptr);
 HpsErr_t _ButtonTask_fillLeds(ButtonTask_t* button_task_ptr, void* data_context_ptr);

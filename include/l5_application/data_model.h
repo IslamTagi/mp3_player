@@ -68,7 +68,7 @@ typedef struct
         uint32_t    current_step;       //  int (0, 1, 2, ...):         current second of song
         uint32_t    total_steps;        //  int (0, 1, 2, ...):         total seconds of song
         uint8_t     volume;             //  int (0 - 10):               volume percentage of song
-        SongLibrary_t     selected;     //  int (0, 1, 2, ...):         index of selected song in the library
+        SongLibrary_t selected;         //  int (0, 1, 2, ...):         index of selected song in the library
 
     } song;
 
@@ -96,15 +96,21 @@ typedef struct
 
 SystemState_t DataModel_getSystemState(DataModel_t data_model);
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
+
 SystemState_t DataModel_getModifyStateIndex(DataModel_t data_model);
 void DataModel_setModifyStateIndex(DataModel_t* data_model_ptr, SystemState_t system_state);
 SongLibrary_t DataModel_getLibraryStateIndex(DataModel_t data_model);
 void DataModel_setLibraryStateIndex(DataModel_t* data_model_ptr, SongLibrary_t library_index);
+SystemState_t DataModel_getAudioModeStateIndex(DataModel_t data_model);
+void DataModel_setAudioModeStateIndex(DataModel_t* data_model_ptr, bool audio_mode);
+
+void DataModel_audioModeStereo(DataModel_t* data_model_ptr);
+void DataModel_audioModeMono(DataModel_t* data_model_ptr);
 
 // interact with song
 void DataModel_pauseSong(DataModel_t* data_model_ptr);
 void DataModel_playSong(DataModel_t* data_model_ptr);
-bool DataModel_getSongPlaying(DataModel_t* data_model_ptr);
+bool DataModel_getSongPlaying(DataModel_t data_model);
 void DataModel_skipSong(DataModel_t* data_model_ptr);
 void DataModel_previousSong(DataModel_t* data_model_ptr);
 void DataModel_restartSong(DataModel_t* data_model_ptr);
