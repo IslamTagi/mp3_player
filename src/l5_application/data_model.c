@@ -34,25 +34,27 @@ SystemState_t DataModel_getSystemState(DataModel_t data_model)
     return data_model.system_state.current_state;
 }
 
+void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state)
+{
+    data_model_ptr->system_state.current_state = system_state;
+}
+
 SystemState_t DataModel_getModifyStateIndex(DataModel_t data_model)
 {
     return data_model.system_state.modify_options_index;
+}
+
+/*
+SystemState_t DataModel_getLibraryStateIndex(DataModel_t* data_model_ptr)
+{
+    return data_model_ptr->system_state.library_options_index;
 }
 
 void DataModel_setModifyStateIndex(DataModel_t* data_model_ptr, SystemState_t modify_state)
 {
     data_model_ptr->system_state.modify_options_index = modify_state;
 }
-/*
-SystemState_t DataModel_getLibraryStateIndex(DataModel_t* data_model_ptr)
-{
-    return data_model_ptr->system_state.library_options_index;
-}
 */
-void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state)
-{
-    data_model_ptr->system_state.current_state = system_state;
-}
 
 void DataModel_pauseSong(DataModel_t* data_model_ptr)
 {
