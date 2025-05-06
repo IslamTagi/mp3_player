@@ -19,7 +19,7 @@
 #include "l5_application/data_model.h"
 
 
-HpsErr_t _ButtonTask_switchNextModifyState(ButtonTask_t* button_task_ptr, void* data_context_ptr)
+HpsErr_t _ButtonTask_nextModifyOption(ButtonTask_t* button_task_ptr, void* data_context_ptr)
 {
     
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
@@ -39,7 +39,7 @@ HpsErr_t _ButtonTask_selectModifyOption(ButtonTask_t* button_task_ptr, void* dat
     return ERR_SUCCESS;
 }
 
-HpsErr_t _ButtonTask_switchNextLibraryOption(ButtonTask_t* button_task_ptr, void* data_context_ptr)
+HpsErr_t _ButtonTask_nextLibraryOption(ButtonTask_t* button_task_ptr, void* data_context_ptr)
 {
 
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
@@ -236,7 +236,7 @@ HpsErr_t _ButtonTask_fastForward(void* task_context_ptr, void* data_context_ptr)
     ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
 
-    DataModel_changeSecond(data_model_ptr, SECOND_STEP);
+    DataModel_changeStep(data_model_ptr, SECOND_STEP);
     return ERR_SUCCESS;
 }
 
@@ -245,7 +245,7 @@ HpsErr_t _ButtonTask_rewind(void* task_context_ptr, void* data_context_ptr)
     ButtonTask_t* button_task_ptr = (ButtonTask_t*)task_context_ptr;
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
 
-    DataModel_changeSecond(data_model_ptr, -SECOND_STEP);
+    DataModel_changeStep(data_model_ptr, -SECOND_STEP);
     return ERR_SUCCESS;
 }
 
@@ -306,12 +306,12 @@ ButtonFunctions_t _button2_functions_list[] =
         (ButtonGenericFunction_t)&_void_func                         // TODO (AD): once ready: _ButtonTask_skipSong
     },
     {SYSTEM_STATE_MODIFY,
-        (ButtonGenericFunction_t)&_ButtonTask_switchNextModifyState,
+        (ButtonGenericFunction_t)&_ButtonTask_nextModifyOption,
         (ButtonGenericFunction_t)&_void_func,
         (ButtonGenericFunction_t)&_void_func
     },
     {SYSTEM_STATE_LIBRARY,
-        (ButtonGenericFunction_t)&_ButtonTask_switchNextLibraryOption,
+        (ButtonGenericFunction_t)&_ButtonTask_nextLibraryOption,
         (ButtonGenericFunction_t)&_void_func,
         (ButtonGenericFunction_t)&_void_func
     },

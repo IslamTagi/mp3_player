@@ -23,8 +23,6 @@
 #include <stddef.h>
 #include "l5_application/data_model.h"
 
-#define MODIFY_LIST_SIZE 2
-
 SystemState_t modify_options[MODIFY_LIST_SIZE] = {SYSTEM_STATE_VOLUME, SYSTEM_STATE_AUDIO_MODE};
 
 SystemState_t DataModel_getSystemState(DataModel_t data_model)
@@ -94,25 +92,25 @@ bool DataModel_getSongPlaying(DataModel_t data_model)
 
 void DataModel_skipSong(DataModel_t* data_model_ptr)
 {
-    // TODO: approve
+    // TODO: review
     data_model_ptr->song.selected += 1;
 }
 
 void DataModel_previousSong(DataModel_t* data_model_ptr)
 {
-    // TODO: approve
+    // TODO: review
     data_model_ptr->song.selected -= 1;
 }
 
 void DataModel_restartSong(DataModel_t* data_model_ptr)
 {
-    // TODO: approve
+    // TODO: review
     data_model_ptr->song.current_step = 0;
 }
 
 void DataModel_setSong(DataModel_t* data_model_ptr, SongLibrary_t song)
 {
-    // TODO: approve
+    // TODO: review
     data_model_ptr->song.selected = song;
 }
 
@@ -134,7 +132,7 @@ void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
     }
 }
 
-void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second)
+void DataModel_changeStep(DataModel_t* data_model_ptr, signed int second)
 {
     data_model_ptr->song.current_step += second * 48000;
     //  TODO: add error handling for overflow

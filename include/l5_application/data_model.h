@@ -31,7 +31,6 @@
 #define VOLUME_LARGE_STEP 10
 #define SECOND_STEP 10
 #define MODIFY_LIST_SIZE 2
-#define LIBRARY_LIST_SIZE 3
 
 typedef enum
 {
@@ -94,9 +93,11 @@ typedef struct
 
 } DataModel_t;
 
+// get/set state
 SystemState_t DataModel_getSystemState(DataModel_t data_model);
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
 
+// get/set indexes
 SystemState_t DataModel_getModifyStateIndex(DataModel_t data_model);
 void DataModel_setModifyStateIndex(DataModel_t* data_model_ptr, SystemState_t system_state);
 SongLibrary_t DataModel_getLibraryStateIndex(DataModel_t data_model);
@@ -104,6 +105,7 @@ void DataModel_setLibraryStateIndex(DataModel_t* data_model_ptr, SongLibrary_t l
 SystemState_t DataModel_getAudioModeStateIndex(DataModel_t data_model);
 void DataModel_setAudioModeStateIndex(DataModel_t* data_model_ptr, bool audio_mode);
 
+// audio mode
 void DataModel_audioModeStereo(DataModel_t* data_model_ptr);
 void DataModel_audioModeMono(DataModel_t* data_model_ptr);
 
@@ -115,7 +117,9 @@ void DataModel_skipSong(DataModel_t* data_model_ptr);
 void DataModel_previousSong(DataModel_t* data_model_ptr);
 void DataModel_restartSong(DataModel_t* data_model_ptr);
 void DataModel_setSong(DataModel_t* data_model_ptr, SongLibrary_t song);
+
+// volume and step for forward/rewind
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume);
-void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second);
+void DataModel_changeStep(DataModel_t* data_model_ptr, signed int second);
 
 #endif /*L5_APPLICATION__DATA_MODEL_H_*/
