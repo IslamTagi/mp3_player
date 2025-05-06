@@ -20,25 +20,38 @@
 #include "Util/bit_helpers.h"
 #include "l2_drivers/sprite.h"
 
-// Dimensions for the LCD screen
-#define SCREEN_WIDTH 240
-#define SCREEN_HEIGHT 320
 
 // image_name, x_pos, y_pos, width, height
 #define SPRITE_TYPES(X) \
-    X(IDLE_BACKGROUND,          0,                   0,                  240, 320) \
+    X(SELECTOR_SPRITE,          20,                  80,                  200, 40) \
     X(MARIO_COVER_SPRITE,       56,                  45,                 130, 160) \
-    X(SONG_BAR_SPRITE_2,        20,                  SCREEN_HEIGHT-40-50, 200, 15) \
+    X(SONG_BAR_SPRITE_2,        20,                  320-40-50,           200, 15) \
+    X(MODES_SPRITE,             44,                  72,                  106, 60) \
+    X(MODIFY_SPRITE,            44,                  72,                  116, 60) \
+    X(SONG_LIST_SPRTE,          44,                  72,                  140, 92) \
+    X(VOLUME_SIMBOL_SPRITE,     80,                 101,                   80, 64) \
+    X(VOLUME_BAR_SPRITE,        20,                 188,                  200, 40) \
+    X(VOLUME_TITLE_SPRITE,      50,                  25,                  137, 40) \
+    X(MODIFY_TITLE_SPRITE,      10,                  10,                  180, 40) \
+    X(BACK_ARROW_SPRITE,        10,                  310,                  40, 40) \
+    X(SONG_LIST_TITLE_SPRITE,   10,                  10,                  206, 42) \
+    X(PLAY_SONG_SPRITE,         95,              320-70,                   50, 50) \
+    X(PAUSE_SONG_SPRITE,        95,              320-70,                   50, 50) \
+    X(FORWARD_10_S_SPRITE,      240-20-50,    320-40-25,                   50, 40) \
+    X(BACK_10_S_SPRITE,         20,           320-40-25,                   50, 40) \
+    X(AUDIO_MODE_TITLE_SPRITE,  10,                  25,                  220, 40) \
+    X(BLACK_BACKGROUND,          0,                   0,                 240, 320) \
+    
+/* 
+    X(IDLE_BACKGROUND,          0,                   0,                  240, 320) \
     X(MODIFY_BACKGROUND,        0,                   0,                  240, 320) \
     X(LIST_BACKGROUND,          0,                   0,                  240, 320) \
     X(MODE_BACKGROUND,          0,                   0,                  240, 320) \
     X(VOLUME_BACKGROUND,        0,                   0,                  240, 320) \
-    X(MODES_SPRITE,             44,                  72,                  106, 60) \
-    X(MODIFY_SPRITE,            44,                  72,                  116, 60) \
-    X(SONG_LIST_SPRTE,          44,                  72,                  140, 92) \
-    X(SELECTOR_SPRITE,          44,                  72,                  140, 92) \
 
-/* 
+
+
+
     X(TEN_S_BACK_SPRITE,        20,                  SCREEN_HEIGHT-40-20,  50, 40) \
     X(TEN_S_FORWARD_SPRITE,     SCREEN_WIDTH-50-20,  SCREEN_HEIGHT-40-20,  50, 40) \
     X(PLAY_SONG_SPRITE,         SCREEN_WIDTH/2-20-5, SCREEN_HEIGHT-45-20,  50, 50) \

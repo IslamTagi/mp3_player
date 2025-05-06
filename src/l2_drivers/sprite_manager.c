@@ -54,6 +54,7 @@ void LayeredImage_rotate90(LayeredImage_t* original_image)
     original_image->height = rotated_height;
 }
 
+
 void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, uint8_t* gpio_address_ptr, uint32_t* screen_address_ptr, uint8_t max_layers)
 {
     FPGA_PIO_initialise(gpio_address_ptr, LSC_CONFIG_GPIO, &sprite_manager_ptr->gpio_ctx);
@@ -67,6 +68,7 @@ void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, uint8_t* gpio
         sprite_manager_ptr->pixel_index = 0;
         SpriteManager_clearAll(sprite_manager_ptr);
     }
+
 }
 
 void SpriteManager_setLayersShown(SpriteManager_t* sprite_manager_ptr, uint8_t layers_shown)
