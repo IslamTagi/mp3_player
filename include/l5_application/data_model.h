@@ -46,11 +46,15 @@ typedef enum
     SYSTEM_STATE_MODIFY,
     SYSTEM_STATE_LIBRARY,
     SYSTEM_STATE_VOLUME,
-    SYSTEM_STATE_AUDIO_MODE,
     SYSTEM_STATE_COUNT
 } SystemState_t;
 
-extern SystemState_t modify_options[MODIFY_LIST_SIZE];
+typedef enum
+{
+    AUDIO_MODE_MONO,
+    AUDIO_MODE_STEREO,
+    AUDIO_MODE_COUNT
+} AudioMode_t;
 
 typedef struct
 {
@@ -62,7 +66,7 @@ typedef struct
     struct
     {
         bool        play;               //  bool (true or false):       if true play song; else pause song
-        bool        stereo;             //  bool (true or false):       if true play song in stereo; else mono
+        AudioMode_t        stereo;             //  bool (true or false):       if true play song in stereo; else mono
         uint32_t    step_size;          //  int (-10 or 1 or 10): 		step size and direction of song; |1| is normal, |10| is 10 seconds
         uint32_t    current_step;       //  int (0, 1, 2, ...):         current second of song
         uint32_t    total_steps;        //  int (0, 1, 2, ...):         total seconds of song
@@ -93,17 +97,20 @@ typedef struct
 
 } DataModel_t;
 
+typedef void (*ModifyOptionFunc_t)(DataModel_t*);
+
+extern ModifyOptionFunc_t modify_options[MODIFY_LIST_SIZE];
+
 // get/set state
 SystemState_t DataModel_getSystemState(DataModel_t data_model);
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state);
 
 // get/set indexes
 SystemState_t DataModel_getModifyStateIndex(DataModel_t data_model);
-void DataModel_setModifyStateIndex(DataModel_t* data_model_ptr, SystemState_t system_state);
+void DataModel_setModifyStateIndex(DataModel_t* data_model_ptr, uint8_t system_state);
 SongLibrary_t DataModel_getLibraryStateIndex(DataModel_t data_model);
 void DataModel_setLibraryStateIndex(DataModel_t* data_model_ptr, SongLibrary_t library_index);
-SystemState_t DataModel_getAudioModeStateIndex(DataModel_t data_model);
-void DataModel_setAudioModeStateIndex(DataModel_t* data_model_ptr, bool audio_mode);
+AudioMode_t DataModel_getAudioMode(DataModel_t data_model);
 
 // audio mode
 void DataModel_audioModeStereo(DataModel_t* data_model_ptr);

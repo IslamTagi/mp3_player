@@ -23,7 +23,18 @@
 #include <stddef.h>
 #include "l5_application/data_model.h"
 
-SystemState_t modify_options[MODIFY_LIST_SIZE] = {SYSTEM_STATE_VOLUME, SYSTEM_STATE_AUDIO_MODE};
+void _DataModel_setSystemStateVolume(DataModel_t* data_model_ptr)
+{
+    data_model_ptr->system_state.current_state = SYSTEM_STATE_VOLUME;
+}
+
+void _DataModel_toggleAudioMode(DataModel_t* data_model_ptr)
+{
+    uint8_t index = (uint8_t)data_model_ptr->song.stereo;
+    data_model_ptr->song.stereo = (++index)%AUDIO_MODE_COUNT;
+}
+
+ModifyOptionFunc_t modify_options[MODIFY_LIST_SIZE] = {_DataModel_setSystemStateVolume, _DataModel_toggleAudioMode};
 
 SystemState_t DataModel_getSystemState(DataModel_t data_model)
 {
@@ -40,7 +51,7 @@ SystemState_t DataModel_getModifyStateIndex(DataModel_t data_model)
     return data_model.system_state.modify_options_index;
 }
 
-void DataModel_setModifyStateIndex(DataModel_t* data_model_ptr, SystemState_t modify_state)
+void DataModel_setModifyStateIndex(DataModel_t* data_model_ptr, uint8_t modify_state)
 {
     data_model_ptr->system_state.modify_options_index = modify_state;
 }
@@ -55,14 +66,9 @@ void DataModel_setLibraryStateIndex(DataModel_t* data_model_ptr, SongLibrary_t l
     data_model_ptr->system_state.library_options_index = library_index;
 }
 
-SystemState_t DataModel_getAudioModeStateIndex(DataModel_t data_model)
+AudioMode_t DataModel_getAudioMode(DataModel_t data_model)
 {
     return data_model.song.stereo;
-}
-
-void DataModel_setAudioModeStateIndex(DataModel_t* data_model_ptr, bool audio_mode)
-{
-    data_model_ptr->song.stereo = audio_mode;
 }
 
 void DataModel_audioModeStereo(DataModel_t* data_model_ptr)

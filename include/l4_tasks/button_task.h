@@ -40,7 +40,6 @@ HpsErr_t _ButtonTask_selectLibraryOption(ButtonTask_t* button_task_ptr, void* da
 
 // audio mode
 HpsErr_t _ButtonTask_toggleAudioModeState(void* task_context_ptr, void* data_context_ptr);
-HpsErr_t _ButtonTask_selectAudioModeOption(ButtonTask_t* button_task_ptr, void* data_context_ptr);
 
 // leds
 HpsErr_t _ButtonTask_toggleLedDirection(void* task_context_ptr, void* data_context_ptr);
