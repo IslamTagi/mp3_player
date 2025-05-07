@@ -138,21 +138,19 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
         case SYSTEM_STATE_IDLE:
             time_ratio = (float)current_time / (float)total_time;
             moving_ball_sprite_ptr->x_pos = (uint16_t)(SONG_BAR_LENGTH * time_ratio);
+            // if(true == data_model_ptr->display.priority)
             break;
             
         case SYSTEM_STATE_MODIFY:
             option_selector_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (modify_index*OPTION_TEXT_Y_OFFSET);
-            // SpriteManager_appendLayer(sprite_manager_ptr, layer_modify_foreground, sizeof(layer_modify_foreground)/sizeof(layer_modify_foreground[0]), 2*current_state + 1);            
             break;
 
         case SYSTEM_STATE_VOLUME:
             volume_bar_sprite_ptr->width = (uint16_t)(VOLUME_BAR_WIDTH * volume_ratio);
-            // SpriteManager_appendLayer(sprite_manager_ptr, layer_volume_foreground, sizeof(layer_volume_foreground)/sizeof(layer_volume_foreground[0]), 2*current_state + 1);            
             break;
 
         case SYSTEM_STATE_LIBRARY:
             option_selector_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (library_index*OPTION_TEXT_Y_OFFSET);
-            // SpriteManager_appendLayer(sprite_manager_ptr, layer_library_foreground, sizeof(layer_library_foreground)/sizeof(layer_library_foreground[0]), 2*current_state + 1);            
             break;
         
         default:
@@ -160,7 +158,6 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     }
 
     SpriteManager_appendLayer(sprite_manager_ptr, sprite_foreground[current_state], layer_sizes[current_state], 2*current_state + 1);
-
 
     SpriteManager_setMinLayersShown(sprite_manager_ptr, 2*current_state);
     SpriteManager_setMaxLayersShown(sprite_manager_ptr, 2*current_state + 1);

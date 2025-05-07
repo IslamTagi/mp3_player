@@ -29,29 +29,6 @@
 #define MAX_SPRITES_PER_LAYER 10u
 #define DEFAULT_MAX_LAYERS 10u
  
-typedef enum
-{
-    LAYER_BACKGROUND,
-    LAYER_MIDDLE,
-    LAYER_FRONT,
-    LAYER_MAX
-} Layer_t;
- 
-typedef struct
-{
-    const unsigned short* image_ptr;
-    Layer_t current_layer;
-    unsigned int x;
-    unsigned int y;
-    unsigned int width;
-    unsigned int height;
-} LayeredImage_t;
- 
-// Declare framebuffer externally if needed elsewhere
-extern unsigned short framebuffer[SCREEN_WIDTH * SCREEN_HEIGHT];
-extern LayeredImage_t layered_images[LAYER_MAX];
-extern unsigned int image_number;
-
 typedef void (*CallbackFunction_t)(void*, void*);
 
 typedef struct 
@@ -72,7 +49,6 @@ uint8_t maximum_layers;
     uint16_t screen_buffer[DEFAULT_MAX_LAYERS][SCREEN_WIDTH * SCREEN_HEIGHT]; // used to store all layered info before updating screen (reduced interaction with driver)
 } SpriteManager_t;
 
-void LayeredImage_rotate90(LayeredImage_t* original_image);
 void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, 
                             uint8_t* gpio_address_ptr, uint32_t* screen_address_ptr,
                             void* audio_task_ptr, void* data_model_ptr, CallbackFunction_t callback_funcptr,
@@ -83,9 +59,10 @@ void SpriteManager_clearLayer(SpriteManager_t* sprite_manager_ptr, uint8_t layer
 void SpriteManager_clearAll(SpriteManager_t* sprite_manager_ptr);
 void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** sprite_list,
                                 size_t number_sprites, uint8_t layer);
-
 void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr);
-void LT24Control_initialiseImage(const unsigned short* image_ptr, Layer_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
+void SpriteManager_forceUpdatePartition(SpriteManager_t* sprite_manager_ptr, Sprite_t* sprite_ptr, uint8_t layer,
+    size_t partition_start, size_t partition_size, size_t partition_end);
+
 
 #endif /*L2_DRIVERS__SPRITE_MANAGER_H_*/
  
