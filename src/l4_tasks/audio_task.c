@@ -66,6 +66,7 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
     //  Checking if song selected in data model is different from the one in the audio task
     //  If so, change the song in the audio task and update the data model
     if (audio_task_ptr->mp3_player_ptr->local_song_selected != data_model_ptr->song.selected) {
+        
         //  Change song in audio task
         status = MP3Player_changeSong(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.selected);
 
@@ -84,8 +85,10 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
     if (data_model_ptr->song.play) {
         status = MP3Player_playSong(audio_task_ptr->mp3_player_ptr);
 
-        // Update data model with current step
+        // Update data model with new song information
+        data_model_ptr->song.total_steps = audio_task_ptr->mp3_player_ptr->array_total_size;
         data_model_ptr->song.current_step = audio_task_ptr->mp3_player_ptr->local_current_step;
+        data_model_ptr->song.selected = audio_task_ptr->mp3_player_ptr->local_song_selected;
     }
 }
 
