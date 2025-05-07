@@ -95,6 +95,8 @@ typedef struct
         SystemState_t current_state;
     } system_state;
 
+    AudioTask_t* audio_task_ptr;
+
 } DataModel_t;
 
 typedef void (*ModifyOptionFunc_t)(DataModel_t*);
