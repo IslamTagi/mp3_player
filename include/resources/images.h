@@ -25,12 +25,18 @@
  extern const unsigned short SONG_LIST_SPRTE[12880];
  extern const unsigned short MODES_SPRITE[6360];
  extern const unsigned short SONG_LIST_TITLE_SPRITE[8652];
+ extern const unsigned short MARIO_SONG[2926];
+ extern const unsigned short DOLBY_ATMOS[3828];
+ extern const unsigned short PINK_FLOYD[2662];
+
 
  //MODE
  extern const unsigned short AUDIO_MODE_TITLE_SPRITE[8800];
  extern const unsigned short MONO[300];
  extern const unsigned short STEREO[165];
  extern const unsigned short AUDIO_MODE_OPTION[2800]; 
+ extern const unsigned short MONO_MODE[4160];
+ extern const unsigned short STEREO_MODE[4160];
 
 //MODIFY
  extern const unsigned short MODIFY_TITLE_SPRITE[7200];

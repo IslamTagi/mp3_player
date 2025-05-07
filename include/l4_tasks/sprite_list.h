@@ -36,8 +36,8 @@
     X(MODIFY_SPRITE,            44,                                        72,                      116, 60) \
     X(VOLUME_OPTION,            40,                         OPTION_TEXT_Y_START+4,                   96, 20) \
     X(AUDIO_MODE_OPTION,        40,                         OPTION_TEXT_Y_START+39,                140, 20) \
-    X(MONO,                     40+140,                         OPTION_TEXT_Y_START+39,                20, 15) \
-    X(STEREO,                   40+140,                       OPTION_TEXT_Y_START+39,                11, 15) \
+    X(MONO_MODE,                55,                         OPTION_TEXT_Y_START+75,                130, 32) \
+    X(STEREO_MODE,              55,                         OPTION_TEXT_Y_START+75,              130, 32) \
     X(SONG_LIST_SPRTE,          44,                                         72,                  140, 92) \
     X(VOLUME_SIMBOL_SPRITE,     80,                                       101,                   80, 64) \
     X(VOLUME_BAR_SPRITE,        20,                                       188,                  200, 40) \
@@ -50,7 +50,9 @@
     X(FORWARD_10_S_SPRITE,      240-20-50,                            320-40-25,                   50, 40) \
     X(BACK_10_S_SPRITE,         20,                                320-40-25,                   50, 40) \
     X(AUDIO_MODE_TITLE_SPRITE,  10,                                       25,                  220, 40) \
-    
+    X(MARIO_SONG,               40,                      OPTION_TEXT_Y_START+6,                  133, 22) \
+    X(DOLBY_ATMOS,              40,    OPTION_TEXT_Y_START+OPTION_TEXT_Y_OFFSET,                  174, 22) \
+    X(PINK_FLOYD,               40,    OPTION_TEXT_Y_START+2*OPTION_TEXT_Y_OFFSET,                121, 22) \
 /* 
     X(IDLE_BACKGROUND,          0,                   0,                  240, 320) \
     X(MODIFY_BACKGROUND,        0,                   0,                  240, 320) \

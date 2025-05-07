@@ -38,7 +38,8 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
                                                 &sprite_list.sprite_ptr[SPRITE_TYPES_FORWARD_10_S_SPRITE]};
 
     Sprite_t* layer_modify_background []    =  {&sprite_list.sprite_ptr[SPRITE_TYPES_MODIFY_TITLE_SPRITE],
-                                                &sprite_list.sprite_ptr[SPRITE_TYPES_BACK_ARROW_SPRITE]};
+                                                &sprite_list.sprite_ptr[SPRITE_TYPES_BACK_ARROW_SPRITE],
+                                                &sprite_list.sprite_ptr[SPRITE_TYPES_MONO_MODE]};
 
     Sprite_t* layer_volume_background []    =  {&sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_TITLE_SPRITE],
                                                 &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_BAR_SPRITE],
@@ -46,16 +47,14 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
                                                 &sprite_list.sprite_ptr[SPRITE_TYPES_BACK_ARROW_SPRITE]};
 
 
-    // Sprite_t* layer_library_background []   =  {&sprite_list.sprite_ptr[SPRITE_TYPES_SONG_LIST_TITLE_SPRITE],
-    //                                             &sprite_list.sprite_ptr[SPRITE_TYPES_BACK_ARROW_SPRITE]};
+    Sprite_t* layer_library_background []   =  {&sprite_list.sprite_ptr[SPRITE_TYPES_SONG_LIST_TITLE_SPRITE],
+                                                &sprite_list.sprite_ptr[SPRITE_TYPES_BACK_ARROW_SPRITE]};
 
-        
-    
-        
-    
     SpriteManager_appendLayer(sprite_manager_ptr, layer_idle_background, sizeof(layer_idle_background)/sizeof(layer_idle_background[0]), 2*SYSTEM_STATE_IDLE);
     SpriteManager_appendLayer(sprite_manager_ptr, layer_modify_background, sizeof(layer_modify_background)/sizeof(layer_modify_background[0]), 2*SYSTEM_STATE_MODIFY);
     SpriteManager_appendLayer(sprite_manager_ptr, layer_volume_background, sizeof(layer_volume_background)/sizeof(layer_volume_background[0]), 2*SYSTEM_STATE_VOLUME);
+    SpriteManager_appendLayer(sprite_manager_ptr, layer_library_background, sizeof(layer_library_background)/sizeof(layer_library_background[0]), 2*SYSTEM_STATE_LIBRARY);
+
     // SpriteManager_appendLayer(sprite_manager_ptr, layer_library_background, sizeof(layer_library_background)/sizeof(layer_library_background[0]), 2*SYSTEM_STATE_LIBRARY);
 
 }
@@ -82,7 +81,12 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     Sprite_t* modify_option_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_SELECTOR_SPRITE];
     modify_option_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (modify_index*OPTION_TEXT_Y_OFFSET);
 
-    //get position in song
+    uint8_t library_index = (uint8_t)DataModel_getLibraryStateIndex(data_model_ptr);
+    Sprite_t* library_option_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_SELECTOR_SPRITE];
+    library_option_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (modify_index*OPTION_TEXT_Y_OFFSET);
+
+    //get position in song 
+    //TODO: update with the new functions by karim
     uint32_t current_time = data_model_ptr->song.current_second;
     uint32_t total_time = data_model_ptr->song.total_seconds;
     float time_ratio = (float)current_time / (float)total_time;
@@ -104,7 +108,10 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
 
     Sprite_t* layer_volume_foreground[] =  {};  
     
-    Sprite_t* layer_library_foreground [] =  {&sprite_list.sprite_ptr[SPRITE_TYPES_SONG_LIST_SPRTE]};
+    Sprite_t* layer_library_foreground [] =  {library_option_sprite_ptr,
+                                              &sprite_list.sprite_ptr[SPRITE_TYPES_MARIO_SONG],
+                                              &sprite_list.sprite_ptr[SPRITE_TYPES_DOLBY_ATMOS],
+                                              &sprite_list.sprite_ptr[SPRITE_TYPES_PINK_FLOYD]};
 
     SpriteManager_clearLayer(sprite_manager_ptr, 2*current_state + 1);
 
