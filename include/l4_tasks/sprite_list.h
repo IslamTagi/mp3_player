@@ -37,7 +37,7 @@
     X(VOLUME_OPTION,            40,                         OPTION_TEXT_Y_START+4,                   96, 20) \
     X(AUDIO_MODE_OPTION,        40,                         OPTION_TEXT_Y_START+39,                140, 20) \
     X(MONO,                     40+140,                         OPTION_TEXT_Y_START+39,                20, 15) \
-    X(STEREO,                   40+140                       OPTION_TEXT_Y_START+39,                11, 15) \
+    X(STEREO,                   40+140,                       OPTION_TEXT_Y_START+39,                11, 15) \
     X(SONG_LIST_SPRTE,          44,                                         72,                  140, 92) \
     X(VOLUME_SIMBOL_SPRITE,     80,                                       101,                   80, 64) \
     X(VOLUME_BAR_SPRITE,        20,                                       188,                  200, 40) \
