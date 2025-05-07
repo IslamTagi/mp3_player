@@ -98,13 +98,13 @@ bool DataModel_getSongPlaying(DataModel_t data_model)
 
 void DataModel_skipSong(DataModel_t* data_model_ptr)
 {
-    // TODO: review
+    // TODO: review and add error handling for overflow
     data_model_ptr->song.selected += 1;
 }
 
 void DataModel_previousSong(DataModel_t* data_model_ptr)
 {
-    // TODO: review
+    // TODO: review and add error handling for overflow
     data_model_ptr->song.selected -= 1;
 }
 
