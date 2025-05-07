@@ -29,7 +29,7 @@
 
 #define VOLUME_SINGLE_STEP 1
 #define VOLUME_LARGE_STEP 10
-#define SECOND_STEP 10
+#define SECOND_STEP 3
 #define MODIFY_LIST_SIZE 2
 
 typedef enum
@@ -126,6 +126,10 @@ void DataModel_skipSong(DataModel_t* data_model_ptr);
 void DataModel_previousSong(DataModel_t* data_model_ptr);
 void DataModel_restartSong(DataModel_t* data_model_ptr);
 void DataModel_setSong(DataModel_t* data_model_ptr, SongLibrary_t song);
+uint32_t DataModel_getCurrentStep(DataModel_t* data_model_ptr);
+uint32_t DataModel_getTotalSteps(DataModel_t* data_model_ptr);
+
+
 
 // volume and step for forward/rewind
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume);

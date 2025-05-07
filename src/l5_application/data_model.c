@@ -23,6 +23,7 @@
 #include <stddef.h>
 #include "l5_application/data_model.h"
 
+
 void _DataModel_setSystemStateVolume(DataModel_t* data_model_ptr)
 {
     data_model_ptr->system_state.current_state = SYSTEM_STATE_VOLUME;
@@ -100,19 +101,30 @@ bool DataModel_getSongPlaying(DataModel_t data_model)
 void DataModel_skipSong(DataModel_t* data_model_ptr)
 {
     // TODO: review and add error handling for overflow
-    data_model_ptr->song.selected += 1;
+    data_model_ptr->song.selected = (++data_model_ptr->song.selected)%SONG_LIBRARY_COUNT;
 }
 
 void DataModel_previousSong(DataModel_t* data_model_ptr)
 {
-    // TODO: review and add error handling for overflow
-    data_model_ptr->song.selected -= 1;
+    int32_t new_song = data_model_ptr->song.selected - 1;
+
+    if (new_song < 0) {
+        data_model_ptr->song.selected = SONG_LIBRARY_COUNT - 1;
+    }
+    else {
+        data_model_ptr->song.selected = (uint8_t)new_song;
+    }
 }
 
 void DataModel_restartSong(DataModel_t* data_model_ptr)
 {
     // TODO: review
+    if(data_model_ptr->song.current_step <= 48000*3)
+    {
+        DataModel_previousSong(data_model_ptr);
+    }
     data_model_ptr->song.current_step = 0;
+
 }
 
 void DataModel_setSong(DataModel_t* data_model_ptr, SongLibrary_t song)
@@ -120,6 +132,17 @@ void DataModel_setSong(DataModel_t* data_model_ptr, SongLibrary_t song)
     // TODO: review
     data_model_ptr->song.selected = song;
 }
+
+uint32_t DataModel_getCurrentStep(DataModel_t* data_model_ptr)
+{
+    return data_model_ptr->song.current_step;
+}
+
+uint32_t DataModel_getTotalSteps(DataModel_t* data_model_ptr)
+{
+    return data_model_ptr->song.total_steps;
+}
+
 
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 {
@@ -141,6 +164,16 @@ void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 
 void DataModel_changeStep(DataModel_t* data_model_ptr, signed int second)
 {
-    data_model_ptr->song.current_step += second * 48000;
+    int32_t index = second * 48000;
+    if(0 > index)
+    {
+        index = 0;
+    }
+
+    if(data_model_ptr->song.current_step+index > data_model_ptr->song.total_steps)
+    {
+        index = data_model_ptr->song.total_steps - data_model_ptr->song.current_step;
+    }
+    data_model_ptr->song.current_step += index;
     //  TODO: add error handling for overflow
 }
