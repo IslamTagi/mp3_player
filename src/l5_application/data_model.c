@@ -103,7 +103,6 @@ bool DataModel_getSongPlaying(DataModel_t data_model)
 
 void DataModel_skipSong(DataModel_t* data_model_ptr)
 {
-    // TODO: review and add error handling for overflow
     data_model_ptr->song.selected = (++data_model_ptr->song.selected)%SONG_LIBRARY_COUNT;
 }
 
@@ -121,7 +120,6 @@ void DataModel_previousSong(DataModel_t* data_model_ptr)
 
 void DataModel_restartSong(DataModel_t* data_model_ptr)
 {
-    // TODO: review
     if(data_model_ptr->song.current_step <= SAMPLING_FREQUENCY*PREVIOUS_SONG_BUFFER_S)
     {
         DataModel_previousSong(data_model_ptr);
@@ -132,7 +130,6 @@ void DataModel_restartSong(DataModel_t* data_model_ptr)
 
 void DataModel_setSong(DataModel_t* data_model_ptr, SongLibrary_t song)
 {
-    // TODO: review
     data_model_ptr->song.selected = song;
 }
 

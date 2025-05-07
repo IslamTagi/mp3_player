@@ -264,15 +264,15 @@ ButtonFunctions_t _button_functions_list[] =
     {SYSTEM_STATE_VOLUME,
         (ButtonGenericFunction_t)&_void_func,
         (ButtonGenericFunction_t)&_ButtonTask_singleIncrementVolume,
-        (ButtonGenericFunction_t)&_void_func,                        // TODO (AD): once ready: _ButtonTask_largeIncrementVolume
+        (ButtonGenericFunction_t)&_void_func,
     }
 };
 ButtonFunctions_t _button2_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
-        (ButtonGenericFunction_t)&_ButtonTask_fastForward,                        // TODO (AD): once ready:
+        (ButtonGenericFunction_t)&_ButtonTask_fastForward,
         (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_skipSong                         // TODO (AD): once ready:
+        (ButtonGenericFunction_t)&_ButtonTask_skipSong
     },
     {SYSTEM_STATE_MODIFY,
         (ButtonGenericFunction_t)&_ButtonTask_nextModifyOption,
@@ -287,15 +287,15 @@ ButtonFunctions_t _button2_functions_list[] =
     {SYSTEM_STATE_VOLUME,
         (ButtonGenericFunction_t)&_void_func,
         (ButtonGenericFunction_t)&_ButtonTask_singleDecrementVolume,
-        (ButtonGenericFunction_t)&_void_func,                         // TODO (AD): once ready: _ButtonTask_largeDecrementVolume
+        (ButtonGenericFunction_t)&_void_func,
     }
 };
 ButtonFunctions_t _button3_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
-        (ButtonGenericFunction_t)&_ButtonTask_rewind,                       // TODO (AD): once ready: _ButtonTask_rewind
+        (ButtonGenericFunction_t)&_ButtonTask_rewind,
         (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_restartSong                        // TODO (AD): once ready: _ButtonTask_restartSong
+        (ButtonGenericFunction_t)&_ButtonTask_restartSong
     },
     {SYSTEM_STATE_MODIFY,
         (ButtonGenericFunction_t)&_void_func,
@@ -308,7 +308,7 @@ ButtonFunctions_t _button3_functions_list[] =
         (ButtonGenericFunction_t)&_void_func
     },
     {SYSTEM_STATE_VOLUME,
-        (ButtonGenericFunction_t)&_void_func,                       // TODO (AD): MAYBE return (I) icon is depressed, otherwise void
+        (ButtonGenericFunction_t)&_void_func,
         (ButtonGenericFunction_t)&_void_func,
         (ButtonGenericFunction_t)&_void_func
     }
@@ -316,7 +316,7 @@ ButtonFunctions_t _button3_functions_list[] =
 ButtonFunctions_t _button4_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
-        (ButtonGenericFunction_t)&_void_func,                        // TODO (AD): MAYBE MODIFY (M) button is depressed, otherwise void
+        (ButtonGenericFunction_t)&_void_func,
         (ButtonGenericFunction_t)&_ButtonTask_setSystemStateModify,
         (ButtonGenericFunction_t)&_void_func
     },
@@ -326,7 +326,7 @@ ButtonFunctions_t _button4_functions_list[] =
         (ButtonGenericFunction_t)&_void_func
     },
     {SYSTEM_STATE_LIBRARY,
-        (ButtonGenericFunction_t)&_void_func,                        // TODO (AD): MAYBE return (I) button is depressed, otherwise void
+        (ButtonGenericFunction_t)&_void_func,
         (ButtonGenericFunction_t)&_ButtonTask_setSystemStateIdle,
         (ButtonGenericFunction_t)&_void_func
     },
