@@ -29,6 +29,9 @@
 #include "resources/songs/short_surround.h"
 #include "resources/songs/short_pink_floyd.h"
 
+#define SAMPLING_FREQUENCY 48000    // 48kHz sampling frequency
+#define UPDATE_PLAY_BAR_INTERVAL 1  // interval for updating display in seconds
+
 typedef struct 
 {
     bool        play;
@@ -38,15 +41,6 @@ typedef struct
     uint8_t     volume;
     uint8_t     selected;
 } SongPlayer_t;
-
-/*
-bool        stereo;             //  bool (true or false):       if true play song in stereo; else mono
-uint32_t    step_size;          //  int (-10 or 1 or 10): 		step size and direction of song; |1| is normal, |10| is 10 seconds
-uint32_t    current_step;       //  int (0, 1, 2, ...):         current second of song
-uint32_t    total_steps;        //  int (0, 1, 2, ...):         total seconds of song
-uint8_t     volume;             //  int (0 - 10):               volume percentage of song
-uint8_t     selected;    
-*/
 
 typedef struct {
     WM8731Ctx_t*    audio_driver;
@@ -62,7 +56,7 @@ typedef struct {
 
 //Initialise MP3 Player
 HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base);
-HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr, bool* update_display);
+HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr, bool* one_second_passed_ptr);
 HpsErr_t MP3Player_setStereo(MP3Player_t* context_ptr, bool stereo);
 HpsErr_t MP3Player_setStepSize(MP3Player_t* context_ptr, uint32_t step_size);
 HpsErr_t MP3Player_setCurrentStep(MP3Player_t* context_ptr, uint32_t current_step);

@@ -76,7 +76,7 @@ HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base)
      return ERR_SUCCESS;
  }
  
-HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr, bool* update_display)
+HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr, bool* one_second_passed_ptr)
 {
 
     HpsErr_t status;
@@ -106,9 +106,9 @@ HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr, bool* update_display)
 
             context_ptr->local_current_step += context_ptr->local_step_size;
 
-            //  Update display is 1 second has passed
-            if (0 == context_ptr->local_current_step % 48000){
-                *update_display = true;
+            //  One second passed; if so, set the flag to true
+            if (0 == context_ptr->local_current_step % (UPDATE_PLAY_BAR_INTERVAL * SAMPLING_FREQUENCY)){
+                *one_second_passed_ptr = true;
             }
 
             // Check if the end of the song is reached; if so, move to next song

@@ -67,7 +67,7 @@ typedef struct
     {
         bool        play;               //  bool (true or false):       if true play song; else pause song
         AudioMode_t        stereo;             //  bool (true or false):       if true play song in stereo; else mono
-        uint32_t    step_size;          //  int (-10 or 1 or 10): 		step size and direction of song; |1| is normal, |10| is 10 seconds
+        // uint32_t    step_size;          //  int (-10 or 1 or 10): 		step size and direction of song; |1| is normal, |10| is 10 seconds
         uint32_t    current_step;       //  int (0, 1, 2, ...):         current second of song
         uint32_t    total_steps;        //  int (0, 1, 2, ...):         total seconds of song
         uint8_t     volume;             //  int (0 - 10):               volume percentage of song
@@ -87,6 +87,7 @@ typedef struct
         bool increment_direction;
         uint8_t layers_shown;
         bool update_display;
+        bool priority_update_display;
     } display;
     struct
     {
