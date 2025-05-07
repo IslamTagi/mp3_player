@@ -44,8 +44,7 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
                                                 &sprite_list.sprite_ptr[SPRITE_TYPES_MONO_MODE]};
 
     Sprite_t* layer_volume_background []    =  {&sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_TITLE_SPRITE],
-                                                &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_BAR_SPRITE],
-                                                &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_SIMBOL_SPRITE],
+                                                &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_SYMBOL_SPRITE],
                                                 &sprite_list.sprite_ptr[SPRITE_TYPES_BACK_ARROW_SPRITE]};
 
 
@@ -57,11 +56,7 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
     SpriteManager_appendLayer(sprite_manager_ptr, layer_volume_background, sizeof(layer_volume_background)/sizeof(layer_volume_background[0]), 2*SYSTEM_STATE_VOLUME);
     SpriteManager_appendLayer(sprite_manager_ptr, layer_library_background, sizeof(layer_library_background)/sizeof(layer_library_background[0]), 2*SYSTEM_STATE_LIBRARY);
 
-    // SpriteManager_appendLayer(sprite_manager_ptr, layer_library_background, sizeof(layer_library_background)/sizeof(layer_library_background[0]), 2*SYSTEM_STATE_LIBRARY);
-
 }
-        // Sprite_t* layer_modify []               =  {&sprite_list.sprite_ptr[SPRITE_TYPES_MODIFY_SPRITE]};
-        // Sprite_t* layer_modify_selector []      =  {&sprite_list.sprite_ptr[SPRITE_TYPES_SELECTOR_SPRITE]};
 
 void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
 {
@@ -82,101 +77,95 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     uint8_t audio_mode_val = (uint8_t)DataModel_getAudioMode(*data_model_ptr);
     Sprite_t* stereo_mono_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_STEREO_MODE + audio_mode_val];
 
-
+    float time_ratio;
+    float volume_ratio = (float)DataModel_getVolume(*data_model_ptr)/(float)DataModel_getMaxVolume(*data_model_ptr);
+    
     uint8_t modify_index = (uint8_t)DataModel_getModifyStateIndex(*data_model_ptr);
-    Sprite_t* modify_option_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_SELECTOR_SPRITE];
-    modify_option_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (modify_index*OPTION_TEXT_Y_OFFSET);
-
     uint8_t library_index = (uint8_t)DataModel_getLibraryStateIndex(*data_model_ptr);
-    Sprite_t* library_option_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_SELECTOR_SPRITE];
-    library_option_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (modify_index*OPTION_TEXT_Y_OFFSET);
-
+    Sprite_t* option_selector_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_SELECTOR_SPRITE];
+    
     //get position in song 
     //TODO: update with the new functions by karim
     uint32_t current_time = DataModel_getCurrentStep(*data_model_ptr);
     uint32_t total_time = DataModel_getTotalSteps(*data_model_ptr);
-    float time_ratio = (float)current_time / (float)total_time;
 
     Sprite_t* moving_ball_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_BALL_SONG_BAR];
-    moving_ball_sprite_ptr->x_pos = (uint16_t)(SONG_BAR_LENGTH * time_ratio);
-
-    
+    Sprite_t* volume_bar_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_BAR_SPRITE];
 
     Sprite_t* layer_idle_foreground[] =  {&sprite_list.sprite_ptr[SPRITE_TYPES_MARIO_COVER_SPRITE], 
-                                        pause_play_sprite_ptr,
-                                        moving_ball_sprite_ptr,
-                                        &sprite_list.sprite_ptr[SPRITE_TYPES_SONG_BAR_SPRITE_2]};
+                                            pause_play_sprite_ptr,
+                                            moving_ball_sprite_ptr,
+                                            &sprite_list.sprite_ptr[SPRITE_TYPES_SONG_BAR_SPRITE_2]
+                                        };
 
 
-    Sprite_t* layer_modify_foreground[] =  {modify_option_sprite_ptr, 
-                                            stereo_mono_sprite_ptr,
-                                            &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_OPTION]};
+    Sprite_t* layer_modify_foreground[] =  {option_selector_sprite_ptr, 
+                                                stereo_mono_sprite_ptr,
+                                                &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_OPTION],
+                                                &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_OPTION]
+                                            };
 
-    Sprite_t* layer_volume_foreground[] =  {};  
+    Sprite_t* layer_volume_foreground [] =  {volume_bar_sprite_ptr
+                                            };  
     
-    Sprite_t* layer_library_foreground [] =  {library_option_sprite_ptr,
+    Sprite_t* layer_library_foreground [] =  {option_selector_sprite_ptr,
                                               &sprite_list.sprite_ptr[SPRITE_TYPES_MARIO_SONG],
                                               &sprite_list.sprite_ptr[SPRITE_TYPES_DOLBY_ATMOS],
-                                              &sprite_list.sprite_ptr[SPRITE_TYPES_PINK_FLOYD]};
-            
+                                              &sprite_list.sprite_ptr[SPRITE_TYPES_PINK_FLOYD]
+                                            };
+
+    // Need to bet set in order of system states
+    Sprite_t** sprite_foreground[] =
+    {
+        layer_idle_foreground,
+        layer_modify_foreground,
+        layer_library_foreground,
+        layer_volume_foreground,
+    };
+    
+    size_t layer_sizes[] =
+    {
+        sizeof(layer_idle_foreground)/sizeof(layer_idle_foreground[0]),
+        sizeof(layer_modify_foreground)/sizeof(layer_modify_foreground[0]),
+        sizeof(layer_library_foreground)/sizeof(layer_library_foreground[0]),
+        sizeof(layer_volume_foreground)/sizeof(layer_volume_foreground[0]),
+    };
 
     SpriteManager_clearLayer(sprite_manager_ptr, 2*current_state + 1);
 
     switch (current_state)
     {
         case SYSTEM_STATE_IDLE:
-            SpriteManager_appendLayer(sprite_manager_ptr, layer_idle_foreground, sizeof(layer_idle_foreground)/sizeof(layer_idle_foreground[0]), 2*current_state + 1);            
+            time_ratio = (float)current_time / (float)total_time;
+            moving_ball_sprite_ptr->x_pos = (uint16_t)(SONG_BAR_LENGTH * time_ratio);
             break;
             
         case SYSTEM_STATE_MODIFY:
-            SpriteManager_appendLayer(sprite_manager_ptr, layer_modify_foreground, sizeof(layer_modify_foreground)/sizeof(layer_modify_foreground[0]), 2*current_state + 1);            
+            option_selector_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (modify_index*OPTION_TEXT_Y_OFFSET);
+            // SpriteManager_appendLayer(sprite_manager_ptr, layer_modify_foreground, sizeof(layer_modify_foreground)/sizeof(layer_modify_foreground[0]), 2*current_state + 1);            
             break;
 
         case SYSTEM_STATE_VOLUME:
-            SpriteManager_appendLayer(sprite_manager_ptr, layer_volume_foreground, sizeof(layer_volume_foreground)/sizeof(layer_volume_foreground[0]), 2*current_state + 1);            
+            volume_bar_sprite_ptr->width = (uint16_t)(VOLUME_BAR_WIDTH * volume_ratio);
+            // SpriteManager_appendLayer(sprite_manager_ptr, layer_volume_foreground, sizeof(layer_volume_foreground)/sizeof(layer_volume_foreground[0]), 2*current_state + 1);            
             break;
 
         case SYSTEM_STATE_LIBRARY:
-            SpriteManager_appendLayer(sprite_manager_ptr, layer_library_foreground, sizeof(layer_library_foreground)/sizeof(layer_library_foreground[0]), 2*current_state + 1);            
+            option_selector_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (library_index*OPTION_TEXT_Y_OFFSET);
+            // SpriteManager_appendLayer(sprite_manager_ptr, layer_library_foreground, sizeof(layer_library_foreground)/sizeof(layer_library_foreground[0]), 2*current_state + 1);            
             break;
         
         default:
             break;
     }
 
+    SpriteManager_appendLayer(sprite_manager_ptr, sprite_foreground[current_state], layer_sizes[current_state], 2*current_state + 1);
+
+
     SpriteManager_setMinLayersShown(sprite_manager_ptr, 2*current_state);
     SpriteManager_setMaxLayersShown(sprite_manager_ptr, 2*current_state + 1);
     SpriteManager_executeDisplay(sprite_manager_ptr);
 
-        
-        // SpriteManager_setLayersShown(sprite_manager_ptr, 4);
-        // SpriteManager_appendLayer(sprite_manager_ptr, layer_modify_background, sizeof(layer_modify_background)/sizeof(layer_modify_background[0]), 2);
-        // SpriteManager_appendLayer(sprite_manager_ptr, layer_modify_selector, sizeof(layer_modify_selector)/sizeof(layer_modify_selector[0]), 3);
-        // SpriteManager_appendLayer(sprite_manager_ptr, layer_modify, sizeof(layer_modify)/sizeof(layer_modify[0]), 4);
-
-
-        
-        // SpriteManager_setLayersShown(sprite_manager_ptr, 8);
-        // SpriteManager_appendLayer(sprite_manager_ptr, layer_volume_background, sizeof(layer_volume_background)/sizeof(layer_volume_background[0]), 8);
-
-
-        // Sprite_t* layer_mode_background []      =  {&sprite_list.sprite_ptr[SPRITE_TYPES_BLACK_BACKGROUND],
-        //                                             &sprite_list.sprite_ptr[SPRITE_TYPES_AUDIO_MODE_TITLE_SPRITE],
-        //                                             &sprite_list.sprite_ptr[SPRITE_TYPES_BACK_ARROW_SPRITE]};
-        // Sprite_t* layer_mode []                 =  {&sprite_list.sprite_ptr[SPRITE_TYPES_MODES_SPRITE]};
-        // Sprite_t* layer_mode_selector []        =  {&sprite_list.sprite_ptr[SPRITE_TYPES_SELECTOR_SPRITE]};
-        // SpriteManager_setLayersShown(sprite_manager_ptr, 7);
-        // SpriteManager_appendLayer(sprite_manager_ptr, layer_mode_background, sizeof(layer_mode_background)/sizeof(layer_mode_background[0]), 5);
-        // SpriteManager_appendLayer(sprite_manager_ptr, layer_mode_selector, sizeof(layer_mode_selector)/sizeof(layer_mode_selector[0]), 6);
-        // SpriteManager_appendLayer(sprite_manager_ptr, layer_mode, sizeof(layer_mode)/sizeof(layer_mode[0]), 7);
-
-
-
-
-//   }
-
-
-    // uses a number to set how many layers
 }
 
 void DisplayTask_stop(void* task_context_ptr, void* data_context_ptr)

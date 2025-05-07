@@ -23,29 +23,28 @@
 #define OPTION_TEXT_Y_OFFSET    35
 #define OPTION_TEXT_Y_START     90
 #define SONG_BAR_LENGTH         195
-
-
+#define VOLUME_BAR_WIDTH        200
 
 // image_name, x_pos, y_pos, width, height
 #define SPRITE_TYPES(X) \
-    X(SELECTOR_SPRITE,          20,                     OPTION_TEXT_Y_START,                        200, 40) \
-    X(MARIO_COVER_SPRITE,       56,                                       45,                       130, 160) \
-    X(DOLBY_COVER_SPRITE,       56,                                       45,                       130, 160) \
-    X(PINKFLOYD_COVER_SPRITE,   56,                                       45,                       130, 160) \
-    X(SONG_BAR_SPRITE_2,        20,                                         320-40-50,              200, 15) \
-    X(BALL_SONG_BAR,            20,                                         320-40-50+2,            10, 10) \
-    X(MODES_SPRITE,             44,                                       72,                       106, 60) \
-    X(MODIFY_SPRITE,            44,                                        72,                      116, 60) \
-    X(VOLUME_OPTION,            40,                         OPTION_TEXT_Y_START+4,                   96, 20) \
-    X(AUDIO_MODE_OPTION,        40,                         OPTION_TEXT_Y_START+39,                140, 20) \
-    X(STEREO_MODE,              55,                         OPTION_TEXT_Y_START+75,              130, 32) \
-    X(MONO_MODE,                55,                         OPTION_TEXT_Y_START+75,                130, 32) \
-    X(SONG_LIST_SPRTE,          44,                                         72,                  140, 92) \
-    X(VOLUME_SIMBOL_SPRITE,     80,                                       101,                   80, 64) \
-    X(VOLUME_BAR_SPRITE,        20,                                       188,                  200, 40) \
-    X(VOLUME_TITLE_SPRITE,      50,                                       25,                  137, 40) \
-    X(MODIFY_TITLE_SPRITE,      10,                                        10,                  180, 40) \
-    X(BACK_ARROW_SPRITE,        10,                                       270,                  40, 40) \
+    X(SELECTOR_SPRITE,          20,                     OPTION_TEXT_Y_START,                            200, 40) \
+    X(MARIO_COVER_SPRITE,       56,                                       45,                           130, 160) \
+    X(DOLBY_COVER_SPRITE,       56,                                       45,                           130, 160) \
+    X(PINKFLOYD_COVER_SPRITE,   56,                                       45,                           130, 160) \
+    X(SONG_BAR_SPRITE_2,        20,                                         320-40-50,                  200, 15) \
+    X(BALL_SONG_BAR,            20,                                         320-40-50+2,                10, 10) \
+    X(MODES_SPRITE,             44,                                       72,                           106, 60) \
+    X(MODIFY_SPRITE,            44,                                        72,                          116, 60) \
+    X(VOLUME_OPTION,            40,                         OPTION_TEXT_Y_START,                        96, 20) \
+    X(AUDIO_MODE_OPTION,        40,                         OPTION_TEXT_Y_START+OPTION_TEXT_Y_OFFSET,   140, 20) \
+    X(STEREO_MODE,              55,                         OPTION_TEXT_Y_START+75,                     130, 32) \
+    X(MONO_MODE,                55,                         OPTION_TEXT_Y_START+75,                     130, 32) \
+    X(SONG_LIST_SPRTE,          44,                                         72,                         140, 92) \
+    X(VOLUME_SYMBOL_SPRITE,     80,                                       101,                          80, 64) \
+    X(VOLUME_BAR_SPRITE,        20,                                       188,                          VOLUME_BAR_WIDTH, 40) \
+    X(VOLUME_TITLE_SPRITE,      50,                                       25,                           137, 40) \
+    X(MODIFY_TITLE_SPRITE,      10,                                        10,                          180, 40) \
+    X(BACK_ARROW_SPRITE,        10,                                       270,                          40, 40) \
     X(SONG_LIST_TITLE_SPRITE,   10,                                       10,                  206, 42) \
     X(PLAY_SONG_SPRITE,         95,                                   320-70,                   50, 50) \
     X(PAUSE_SONG_SPRITE,        95,                                      320-70,                   50, 50) \
