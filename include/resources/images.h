@@ -8,6 +8,8 @@
  extern const unsigned short SONG_BAR_SPRITE_2[3000];
  extern  const unsigned short BALL_SONG_BAR[100];
  extern const unsigned short MARIO_COVER_SPRITE[20800];
+ extern const unsigned short DOLBY_COVER_SPRITE[20800];
+ extern const unsigned short PINKFLOYD_COVER_SPRITE[20800];
  extern const unsigned short BACK_10_S_SPRITE[2000];
  extern const unsigned short FORWARD_10_S_SPRITE[2000];
  extern const unsigned short PAUSE_SONG_SPRITE[2500];
