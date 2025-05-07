@@ -4,7 +4,7 @@
  * Description: 
  * Controls states based on read button states
  *
- * Author: Islam Mohamed & Abdelkarim Deesi
+ * Author: Islam Mohamed, Abdelkarim Deesi
  *
  * Change Log:
  *
