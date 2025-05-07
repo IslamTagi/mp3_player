@@ -8,7 +8,7 @@
  * Example:
  * Would not share button state for pause/play, but would share audio state of PAUSED, PLAYING
  *
- * Author: Abdelkarim Deesi
+ * Authors: Abdelkarim Deesi, Islam Mohamed
  *
  * Change Log:
  *
@@ -22,6 +22,10 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include "l5_application/data_model.h"
+
+#define SAMPLING_FREQUENCY 48000
+#define PREVIOUS_SONG_BUFFER_S 3
+#define MAX_VOLUME 10
 
 
 void _DataModel_setSystemStateVolume(DataModel_t* data_model_ptr)
@@ -100,7 +104,6 @@ bool DataModel_getSongPlaying(DataModel_t data_model)
 
 void DataModel_skipSong(DataModel_t* data_model_ptr)
 {
-    // TODO: review and add error handling for overflow
     data_model_ptr->song.selected = (++data_model_ptr->song.selected)%SONG_LIBRARY_COUNT;
 }
 
@@ -118,8 +121,7 @@ void DataModel_previousSong(DataModel_t* data_model_ptr)
 
 void DataModel_restartSong(DataModel_t* data_model_ptr)
 {
-    // TODO: review
-    if(data_model_ptr->song.current_step <= 48000*3)
+    if(data_model_ptr->song.current_step <= SAMPLING_FREQUENCY*PREVIOUS_SONG_BUFFER_S)
     {
         DataModel_previousSong(data_model_ptr);
     }
@@ -129,7 +131,6 @@ void DataModel_restartSong(DataModel_t* data_model_ptr)
 
 void DataModel_setSong(DataModel_t* data_model_ptr, SongLibrary_t song)
 {
-    // TODO: review
     data_model_ptr->song.selected = song;
 }
 
@@ -144,6 +145,16 @@ uint32_t DataModel_getTotalSteps(DataModel_t data_model)
 }
 
 
+uint8_t DataModel_getVolume(DataModel_t data_model)
+{
+    return data_model.song.volume;
+}
+
+uint8_t DataModel_getMaxVolume(DataModel_t data_model)
+{
+    return MAX_VOLUME;
+}
+
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 {
     signed int new_volume = (signed int)data_model_ptr->song.volume + volume;
@@ -152,9 +163,9 @@ void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
     {
         data_model_ptr->song.volume = 0;
     }
-    else if (new_volume > 10)
+    else if (new_volume > MAX_VOLUME)
     {
-        data_model_ptr->song.volume = 10;
+        data_model_ptr->song.volume = MAX_VOLUME;
     }
     else
     {
@@ -164,10 +175,10 @@ void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 
 void DataModel_changeStep(DataModel_t* data_model_ptr, signed int second)
 {
-    int32_t index = second * 48000;
-    if(0 > index)
+    int32_t index = second * SAMPLING_FREQUENCY;
+    if(data_model_ptr->song.current_step-index < 0)
     {
-        index = 0;
+        index = -data_model_ptr->song.current_step;
     }
 
     if(data_model_ptr->song.current_step+index > data_model_ptr->song.total_steps)
@@ -175,5 +186,4 @@ void DataModel_changeStep(DataModel_t* data_model_ptr, signed int second)
         index = data_model_ptr->song.total_steps - data_model_ptr->song.current_step;
     }
     data_model_ptr->song.current_step += index;
-    //  TODO: add error handling for overflow
 }

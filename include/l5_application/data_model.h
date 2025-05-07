@@ -8,7 +8,7 @@
  * Example:
  * Would not share button state for pause/play, but would share audio state of PAUSED, PLAYING
  * 
- * Author: Islam Mohamed & Abdelkarim Deesi
+ * Authors: Islam Mohamed, Abdelkarim Deesi
  * Change Log:
  *
  * Date       | Changes
@@ -130,6 +130,8 @@ uint32_t DataModel_getCurrentStep(DataModel_t data_model);
 uint32_t DataModel_getTotalSteps(DataModel_t data_model);
 
 // volume and step for forward/rewind
+uint8_t DataModel_getVolume(DataModel_t data_model);
+uint8_t DataModel_getMaxVolume(DataModel_t data_model);
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume);
 void DataModel_changeStep(DataModel_t* data_model_ptr, signed int second);
 

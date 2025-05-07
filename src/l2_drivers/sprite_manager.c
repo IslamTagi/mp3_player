@@ -149,8 +149,6 @@ void LT24Control_initialiseImage(const unsigned short* image_ptr, Layer_t image_
  image_number++;
 }
 
-
-
 void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr)
 {
     // setting partitions so that not entire screen updated per task (faster processing for other tasks)

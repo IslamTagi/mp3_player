@@ -62,31 +62,36 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
     status = MP3Player_setCurrentStep(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.current_step);
     status = MP3Player_setStepSize(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.step_size);
     status = MP3Player_setStereo(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.stereo);
-    
-    //  Checking if song selected in data model is different from the one in the audio task
-    //  If so, change the song in the audio task and update the data model
-    if (audio_task_ptr->mp3_player_ptr->local_song_selected != data_model_ptr->song.selected) {
-        
-        //  Change song in audio task
-        status = MP3Player_changeSong(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.selected);
-
-        //  Update data model with new song information
-        data_model_ptr->song.total_steps = audio_task_ptr->mp3_player_ptr->array_total_size;
-        data_model_ptr->song.current_step = audio_task_ptr->mp3_player_ptr->local_current_step;
-        data_model_ptr->song.selected = audio_task_ptr->mp3_player_ptr->local_song_selected;
-    }
-
-    //  Checking if volume in data model is different from the one in the audio task
-    if (audio_task_ptr->mp3_player_ptr->local_volume != data_model_ptr->song.volume) {
-        status = MP3Player_setVolume(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.volume);
-    }
 
     //  Playing song if data model "play" is true
-    if (data_model_ptr->song.play) {
+    if (data_model_ptr->song.play)
+    {
+
+        //  Checking if song selected in data model is different from the one in the audio task
+        //  If so, change the song in the audio task and update the data model
+        if (audio_task_ptr->mp3_player_ptr->local_song_selected != data_model_ptr->song.selected)
+        {
+            //  Change song in audio task
+            status = MP3Player_changeSong(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.selected);
+            data_model_ptr->song.total_steps = audio_task_ptr->mp3_player_ptr->array_total_size;
+        }
+
+        //  Checking if volume in data model is different from the one in the audio task
+        if (audio_task_ptr->mp3_player_ptr->local_volume != data_model_ptr->song.volume) {
+            status = MP3Player_setVolume(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.volume);
+        }
+
         status = MP3Player_playSong(audio_task_ptr->mp3_player_ptr);
 
+        bool song_finished = false;
+        MP3Player_getSongFinished(audio_task_ptr->mp3_player_ptr, &song_finished);
+        if(true == song_finished)
+        {
+            MP3Player_incrementSong(audio_task_ptr->mp3_player_ptr);
+            data_model_ptr->song.total_steps = audio_task_ptr->mp3_player_ptr->array_total_size;
+        }
+
         // Update data model with new song information
-        data_model_ptr->song.total_steps = audio_task_ptr->mp3_player_ptr->array_total_size;
         data_model_ptr->song.current_step = audio_task_ptr->mp3_player_ptr->local_current_step;
         data_model_ptr->song.selected = audio_task_ptr->mp3_player_ptr->local_song_selected;
     }
