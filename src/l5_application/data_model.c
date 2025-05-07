@@ -25,6 +25,7 @@
 
 #define SAMPLING_FREQUENCY 48000
 #define PREVIOUS_SONG_BUFFER_S 3
+#define MAX_VOLUME 10
 
 
 void _DataModel_setSystemStateVolume(DataModel_t* data_model_ptr)
@@ -133,16 +134,26 @@ void DataModel_setSong(DataModel_t* data_model_ptr, SongLibrary_t song)
     data_model_ptr->song.selected = song;
 }
 
-uint32_t DataModel_getCurrentStep(DataModel_t* data_model_ptr)
+uint32_t DataModel_getCurrentStep(DataModel_t data_model)
 {
-    return data_model_ptr->song.current_step;
+    return data_model.song.current_step;
 }
 
-uint32_t DataModel_getTotalSteps(DataModel_t* data_model_ptr)
+uint32_t DataModel_getTotalSteps(DataModel_t data_model)
 {
-    return data_model_ptr->song.total_steps;
+    return data_model.song.total_steps;
 }
 
+
+uint8_t DataModel_getVolume(DataModel_t data_model)
+{
+    return data_model.song.volume;
+}
+
+uint8_t DataModel_getMaxVolume(DataModel_t data_model)
+{
+    return MAX_VOLUME;
+}
 
 void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
 {
@@ -152,9 +163,9 @@ void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
     {
         data_model_ptr->song.volume = 0;
     }
-    else if (new_volume > 10)
+    else if (new_volume > MAX_VOLUME)
     {
-        data_model_ptr->song.volume = 10;
+        data_model_ptr->song.volume = MAX_VOLUME;
     }
     else
     {

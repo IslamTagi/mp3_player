@@ -56,6 +56,7 @@ typedef struct {
     uint8_t         local_step_size;
     uint32_t        local_current_step;
     uint8_t         local_volume;
+    bool            song_finished;
 } MP3Player_t;
 
 //Initialise MP3 Player
@@ -65,6 +66,8 @@ HpsErr_t MP3Player_setStereo(MP3Player_t* context_ptr, bool stereo);
 HpsErr_t MP3Player_setStepSize(MP3Player_t* context_ptr, uint32_t step_size);
 HpsErr_t MP3Player_setCurrentStep(MP3Player_t* context_ptr, uint32_t current_step);
 HpsErr_t MP3Player_setVolume(MP3Player_t* context_ptr, uint8_t volume);
+HpsErr_t MP3Player_getSongFinished(MP3Player_t* context_ptr, bool *song_finished_ptr);
+HpsErr_t MP3Player_incrementSong(MP3Player_t* context_ptr);
 HpsErr_t MP3Player_changeSong(MP3Player_t* context_ptr, uint32_t song_selected);
 
 #endif /*L2_DRIVERS__MP3_PLAYER_H_*/
