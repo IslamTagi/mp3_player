@@ -1,21 +1,21 @@
 /*
- * MP3 Player Driver
- * ------------------------------
- * Description:
- *
- * A driver to play MP3 files through the driver for the WM8731 Audio Controller
- *
- * Author: Ryan Jamal
- *
- * Change Log:
- *
- * Date       | Changes
- * -----------+-------------------------------
- * 03/05/2025 | Set up initial file
- *
- */
+* MP3 Player Driver
+* ------------------------------
+* Description:
+*
+* A driver to play MP3 files through the driver for the WM8731 Audio Controller
+*
+* Author: Ryan Jamal
+*
+* Change Log:
+*
+* Date       | Changes
+* -----------+-------------------------------
+* 03/05/2025 | Set up initial file
+*
+*/
 
- #include "l2_drivers/mp3_player.h"
+#include "l2_drivers/mp3_player.h"
 
 #define MAX_AUDIO_CODEC_VOLUME 107
 #define MIN_AUDIO_CODEC_VOLUME 47
@@ -36,9 +36,9 @@ const uint32_t song_sizes[] = {
 };
 
 
- //Initialise MP3 Player
- HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base)
- {
+// Initialise MP3 Player
+HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base)
+{
 
      // Error checking base
      if (!pointerIsAligned(base, sizeof(unsigned int))) return ERR_ALIGNMENT;
@@ -76,7 +76,8 @@ const uint32_t song_sizes[] = {
      return ERR_SUCCESS;
  }
  
- HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr) {
+HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr)
+{
 
     HpsErr_t status;
 
@@ -116,6 +117,8 @@ const uint32_t song_sizes[] = {
     return ERR_SUCCESS;
  }
 
+HpsErr_t MP3Player_setVolume(MP3Player_t* context_ptr, uint8_t volume)
+{
 
 //  Sets stereo to the same as data model's value
 HpsErr_t MP3Player_setStereo(MP3Player_t* context_ptr, bool stereo) {

@@ -23,15 +23,28 @@
 #include <stddef.h>
 #include "l5_application/data_model.h"
 
-#define MODIFY_LIST_SIZE 2
-#define LIBRARY_LIST_SIZE 3
+void _DataModel_setSystemStateVolume(DataModel_t* data_model_ptr)
+{
+    data_model_ptr->system_state.current_state = SYSTEM_STATE_VOLUME;
+}
 
-SystemState_t modify_options[MODIFY_LIST_SIZE] = {SYSTEM_STATE_VOLUME, SYSTEM_STATE_AUDIO_MODE};
-LibraryState_t library_options[LIBRARY_LIST_SIZE] = {LIBRARY_STATE_SONG_1, LIBRARY_STATE_SONG_2, LIBRARY_STATE_SONG_3};
+void _DataModel_toggleAudioMode(DataModel_t* data_model_ptr)
+{
+    uint8_t index = (uint8_t)data_model_ptr->song.stereo;
+    data_model_ptr->song.stereo = (++index)%AUDIO_MODE_COUNT;
+}
+
+ModifyOptionFunc_t modify_options[MODIFY_LIST_SIZE] = {_DataModel_setSystemStateVolume, _DataModel_toggleAudioMode};
 
 SystemState_t DataModel_getSystemState(DataModel_t data_model)
 {
     return data_model.system_state.current_state;
+}
+
+void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state)
+{
+	data_model_ptr->system_state.previous_state = data_model_ptr->system_state.current_state;
+    data_model_ptr->system_state.current_state = system_state;
 }
 
 SystemState_t DataModel_getModifyStateIndex(DataModel_t data_model)
@@ -39,19 +52,34 @@ SystemState_t DataModel_getModifyStateIndex(DataModel_t data_model)
     return data_model.system_state.modify_options_index;
 }
 
-void DataModel_setModifyStateIndex(DataModel_t* data_model_ptr, SystemState_t modify_state)
+void DataModel_setModifyStateIndex(DataModel_t* data_model_ptr, uint8_t modify_state)
 {
     data_model_ptr->system_state.modify_options_index = modify_state;
 }
 
-SystemState_t DataModel_getLibraryStateIndex(DataModel_t* data_model_ptr)
+SongLibrary_t DataModel_getLibraryStateIndex(DataModel_t data_model)
 {
-    return data_model_ptr->system_state.library_options_index;
+    return data_model.system_state.library_options_index;
 }
 
-void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state)
+void DataModel_setLibraryStateIndex(DataModel_t* data_model_ptr, SongLibrary_t library_index)
 {
-    data_model_ptr->system_state.current_state = system_state;
+    data_model_ptr->system_state.library_options_index = library_index;
+}
+
+AudioMode_t DataModel_getAudioMode(DataModel_t data_model)
+{
+    return data_model.song.stereo;
+}
+
+void DataModel_audioModeStereo(DataModel_t* data_model_ptr)
+{
+    data_model_ptr->song.stereo = true;
+}
+
+void DataModel_audioModeMono(DataModel_t* data_model_ptr)
+{
+    data_model_ptr->song.stereo = false;
 }
 
 void DataModel_pauseSong(DataModel_t* data_model_ptr)
@@ -64,25 +92,32 @@ void DataModel_playSong(DataModel_t* data_model_ptr)
     data_model_ptr->song.play = true;
 }
 
-bool DataModel_getSongPlaying(DataModel_t* data_model_ptr)
+bool DataModel_getSongPlaying(DataModel_t data_model)
 {
-    return data_model_ptr->song.play;
+    return data_model.song.play;
 }
 
 void DataModel_skipSong(DataModel_t* data_model_ptr)
 {
-    // TODO: implement logic
+    // TODO: review and add error handling for overflow
+    data_model_ptr->song.selected += 1;
+}
+
+void DataModel_previousSong(DataModel_t* data_model_ptr)
+{
+    // TODO: review and add error handling for overflow
+    data_model_ptr->song.selected -= 1;
 }
 
 void DataModel_restartSong(DataModel_t* data_model_ptr)
 {
-    // TODO: implement logic
+    // TODO: review
+    data_model_ptr->song.current_step = 0;
 }
 
-
-void DataModel_setSong(DataModel_t* data_model_ptr, uint8_t song)
+void DataModel_setSong(DataModel_t* data_model_ptr, SongLibrary_t song)
 {
-    // TODO: approve
+    // TODO: review
     data_model_ptr->song.selected = song;
 }
 
@@ -104,7 +139,7 @@ void DataModel_changeVolume(DataModel_t* data_model_ptr, signed int volume)
     }
 }
 
-void DataModel_changeSecond(DataModel_t* data_model_ptr, signed int second)
+void DataModel_changeStep(DataModel_t* data_model_ptr, signed int second)
 {
     data_model_ptr->song.current_step += second * 48000;
     //  TODO: add error handling for overflow
