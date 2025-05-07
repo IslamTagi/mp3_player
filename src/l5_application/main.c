@@ -46,7 +46,6 @@ int main(void)
         // reset timer overflow
         Timer_checkOverflow(&private_timer_context_ptr->timer_context, true);
 
-
     }
 
     TaskManager_stopAll(&task_list);

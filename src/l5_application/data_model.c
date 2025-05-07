@@ -51,6 +51,7 @@ SystemState_t DataModel_getLibraryStateIndex(DataModel_t* data_model_ptr)
 
 void DataModel_setSystemState(DataModel_t* data_model_ptr, SystemState_t system_state)
 {
+    data_model_ptr->system_state.previous_state = data_model_ptr->system_state.current_state;
     data_model_ptr->system_state.current_state = system_state;
 }
 

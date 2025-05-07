@@ -101,6 +101,8 @@ typedef struct
         SystemState_t current_state;
     } system_state;
 
+    AudioTask_t* audio_task_ptr;
+
 } DataModel_t;
 
 SystemState_t DataModel_getSystemState(DataModel_t data_model);
