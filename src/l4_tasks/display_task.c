@@ -82,14 +82,14 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     Sprite_t* modify_option_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_SELECTOR_SPRITE];
     modify_option_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (modify_index*OPTION_TEXT_Y_OFFSET);
 
-    uint8_t library_index = (uint8_t)DataModel_getLibraryStateIndex(data_model_ptr);
+    uint8_t library_index = (uint8_t)DataModel_getLibraryStateIndex(*data_model_ptr);
     Sprite_t* library_option_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_SELECTOR_SPRITE];
     library_option_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (modify_index*OPTION_TEXT_Y_OFFSET);
 
     //get position in song 
     //TODO: update with the new functions by karim
-    uint32_t current_time = data_model_ptr->song.current_second;
-    uint32_t total_time = data_model_ptr->song.total_seconds;
+    uint32_t current_time = DataModel_getCurrentStep(*data_model_ptr);
+    uint32_t total_time = DataModel_getTotalSteps(*data_model_ptr);
     float time_ratio = (float)current_time / (float)total_time;
 
     Sprite_t* moving_ball_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_BALL_SONG_BAR];

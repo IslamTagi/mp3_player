@@ -133,14 +133,14 @@ void DataModel_setSong(DataModel_t* data_model_ptr, SongLibrary_t song)
     data_model_ptr->song.selected = song;
 }
 
-uint32_t DataModel_getCurrentStep(DataModel_t* data_model_ptr)
+uint32_t DataModel_getCurrentStep(DataModel_t data_model)
 {
-    return data_model_ptr->song.current_step;
+    return data_model.song.current_step;
 }
 
-uint32_t DataModel_getTotalSteps(DataModel_t* data_model_ptr)
+uint32_t DataModel_getTotalSteps(DataModel_t data_model)
 {
-    return data_model_ptr->song.total_steps;
+    return data_model.song.total_steps;
 }
 
 
