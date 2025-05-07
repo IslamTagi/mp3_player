@@ -76,7 +76,7 @@ HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base)
      return ERR_SUCCESS;
  }
  
-HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr)
+HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr, bool* one_second_passed_ptr)
 {
 
     HpsErr_t status;
@@ -105,6 +105,11 @@ HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr)
             WM8731_writeSample(context_ptr->audio_driver, left_sample, right_sample);
 
             context_ptr->local_current_step += context_ptr->local_step_size;
+
+            //  One second passed; if so, set the flag to true
+            if (0 == context_ptr->local_current_step % (UPDATE_PLAY_BAR_INTERVAL * SAMPLING_FREQUENCY)){
+                *one_second_passed_ptr = true;
+            }
 
             // Check if the end of the song is reached; if so, move to next song
             if (context_ptr->local_current_step >= context_ptr->array_total_size)
