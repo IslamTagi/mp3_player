@@ -25,7 +25,7 @@
 #include <string.h>
 #include <stdio.h>
 
-#define EMPTY_PIXEL 0u
+#define EMPTY_PIXEL 0u //xF81F
 #define BASE_LAYER 0u
 #define NUM_PARTITIONS 2u
 
