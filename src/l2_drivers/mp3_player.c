@@ -117,8 +117,6 @@ HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr)
     return ERR_SUCCESS;
  }
 
-HpsErr_t MP3Player_setVolume(MP3Player_t* context_ptr, uint8_t volume)
-{
 
 //  Sets stereo to the same as data model's value
 HpsErr_t MP3Player_setStereo(MP3Player_t* context_ptr, bool stereo) {

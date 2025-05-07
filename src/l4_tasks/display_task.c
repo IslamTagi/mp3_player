@@ -56,7 +56,7 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     SystemState_t current_state = data_model_ptr->system_state.current_state;
     SystemState_t previous_state = data_model_ptr->system_state.previous_state;
 
-    uint8_t song_playing_val = (uint8_t)DataModel_getSongPlaying(data_model_ptr);
+    uint8_t song_playing_val = (uint8_t)DataModel_getSongPlaying(*data_model_ptr);
     Sprite_t* pause_play_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_PLAY_SONG_SPRITE + song_playing_val];
     Sprite_t* layer_idle_foreground[] =  {&sprite_list.sprite_ptr[SPRITE_TYPES_MARIO_COVER_SPRITE],
         pause_play_sprite_ptr,
