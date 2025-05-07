@@ -248,7 +248,7 @@ ButtonFunctions_t _button_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
         (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_togglePausePlayState, // TODO (IT): find out why can't be NULL
+        (ButtonGenericFunction_t)&_ButtonTask_togglePausePlayState,
         (ButtonGenericFunction_t)&_ButtonTask_setSystemStateLibrary
     },
     {SYSTEM_STATE_MODIFY,

@@ -107,7 +107,7 @@ void ButtonManager_updateButtonFunctions(ButtonManager_t* button_manager_ptr, vo
             button_manager_ptr->button_functions[i][system_state]->hold_funcptr);
         ButtonContext_getState(button_context_ptr,
             current_time,
-            button_state); //TODO (IT): get state outside to handle errors --> individual button state
+            button_state);
             
     }
 }

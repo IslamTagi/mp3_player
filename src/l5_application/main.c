@@ -1,21 +1,20 @@
-/*
- * Simple Task Scheduler Example
- TODO (IT): REDO SECTION
+/* 
+ * Audio Player
  * ------------------------------
+ * Description: 
+ * An audio player with a built in song library
+ * and interactive audio options (volume, stereo/mono)
+ * through a friendly user interface
  *
- * This program shows how to create a function pointer
- * It also shows how to use an array of pointers to build a simple task scheduler.
+ * Authors: Abdelkarim Deesi, Islam Mohamed, Ryan Jamal, Sergio Lopez Rubio
+ *
  */
+
 #include "DE1SoC_Addresses/DE1SoC_Addresses.h"
 #include "Util/driver_timer.h"
-
 #include "l1_hal/de1soc_private_timer.h"
-#include "l4_tasks/led_task.h"
 #include "l5_application/task_list.h"
 #include "l5_application/data_model_definition.h"
-
-//Include our images and the image layering files
-
 
 //Main Function
 int main(void)
