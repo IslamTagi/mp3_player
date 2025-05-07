@@ -34,7 +34,7 @@
 
  //MODE
  extern const unsigned short AUDIO_MODE_TITLE_SPRITE[8800];
- extern const unsigned short MONO[300];
+ extern const unsigned short MONO_MODE[637];
  extern const unsigned short STEREO[165];
  extern const unsigned short AUDIO_MODE_OPTION[2800]; 
  extern const unsigned short MONO_MODE[4160];

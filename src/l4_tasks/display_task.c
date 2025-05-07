@@ -78,6 +78,10 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     uint8_t song_playing_val = (uint8_t)DataModel_getSongPlaying(*data_model_ptr);
     Sprite_t* pause_play_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_PLAY_SONG_SPRITE + song_playing_val];
 
+    //WHAT SONG IS PLAYING sprite logic 
+    uint8_t which_song_val = (uint8_t)DataModel_getSongPlaying(*data_model_ptr);
+    Sprite_t* pause_play_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_PLAY_SONG_SPRITE + song_playing_val];
+
     //audio mode sprite logic
     uint8_t audio_mode_val = (uint8_t)DataModel_getAudioMode(*data_model_ptr);
     Sprite_t* stereo_mono_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_STEREO_MODE + audio_mode_val];
