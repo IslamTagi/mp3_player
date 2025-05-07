@@ -77,7 +77,12 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     //PAUSE PLAY sprite logic 
     uint8_t song_playing_val = (uint8_t)DataModel_getSongPlaying(*data_model_ptr);
     Sprite_t* pause_play_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_PLAY_SONG_SPRITE + song_playing_val];
-    
+
+    //audio mode sprite logic
+    uint8_t audio_mode_val = (uint8_t)DataModel_getAudioMode(*data_model_ptr);
+    Sprite_t* stereo_mono_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_STEREO_MODE + audio_mode_val];
+
+
     uint8_t modify_index = (uint8_t)DataModel_getModifyStateIndex(*data_model_ptr);
     Sprite_t* modify_option_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_SELECTOR_SPRITE];
     modify_option_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (modify_index*OPTION_TEXT_Y_OFFSET);
@@ -99,13 +104,13 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
 
     Sprite_t* layer_idle_foreground[] =  {&sprite_list.sprite_ptr[SPRITE_TYPES_MARIO_COVER_SPRITE], 
                                         pause_play_sprite_ptr,
-                                        // moving_ball_sprite_ptr,
+                                        moving_ball_sprite_ptr,
                                         &sprite_list.sprite_ptr[SPRITE_TYPES_SONG_BAR_SPRITE_2]};
 
 
     Sprite_t* layer_modify_foreground[] =  {modify_option_sprite_ptr, 
-                                            &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_OPTION],
-                                            &sprite_list.sprite_ptr[SPRITE_TYPES_AUDIO_MODE_OPTION]};
+                                            stereo_mono_sprite_ptr,
+                                            &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_OPTION]};
 
     Sprite_t* layer_volume_foreground[] =  {};  
     
@@ -113,6 +118,7 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
                                               &sprite_list.sprite_ptr[SPRITE_TYPES_MARIO_SONG],
                                               &sprite_list.sprite_ptr[SPRITE_TYPES_DOLBY_ATMOS],
                                               &sprite_list.sprite_ptr[SPRITE_TYPES_PINK_FLOYD]};
+            
 
     SpriteManager_clearLayer(sprite_manager_ptr, 2*current_state + 1);
 

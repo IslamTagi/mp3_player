@@ -14,7 +14,7 @@
  extern const unsigned short PLAY_SONG_SPRITE[2500];
 
  //MISCELLANEOUS
- extern const unsigned short SELECTOR_SPRITE[6000];
+ extern const unsigned short SELECTOR_SPRITE[8000];
  extern const unsigned short BACK_ARROW_SPRITE[1600];
 
  //MODIFY
