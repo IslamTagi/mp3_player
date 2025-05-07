@@ -86,6 +86,7 @@ typedef struct
     {
         bool increment_direction;
         uint8_t layers_shown;
+        bool update_display;
     } display;
     struct
     {
@@ -128,6 +129,7 @@ void DataModel_restartSong(DataModel_t* data_model_ptr);
 void DataModel_setSong(DataModel_t* data_model_ptr, SongLibrary_t song);
 uint32_t DataModel_getCurrentStep(DataModel_t data_model);
 uint32_t DataModel_getTotalSteps(DataModel_t data_model);
+void DataModel_setTotalSteps(DataModel_t* data_model_ptr, uint32_t total_steps);
 
 // volume and step for forward/rewind
 uint8_t DataModel_getVolume(DataModel_t data_model);

@@ -56,6 +56,8 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
     SpriteManager_appendLayer(sprite_manager_ptr, layer_volume_background, sizeof(layer_volume_background)/sizeof(layer_volume_background[0]), 2*SYSTEM_STATE_VOLUME);
     SpriteManager_appendLayer(sprite_manager_ptr, layer_library_background, sizeof(layer_library_background)/sizeof(layer_library_background[0]), 2*SYSTEM_STATE_LIBRARY);
 
+    // Screen is ready to be updated
+    data_model_ptr->display.update_display = true;
 }
 
 void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
@@ -64,6 +66,11 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     DisplayTask_t* display_task_ptr = (DisplayTask_t*)task_context_ptr;
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
     SpriteManager_t* sprite_manager_ptr = display_task_ptr->sprite_manager_ptr;
+
+    if (!data_model_ptr->display.update_display)
+    {
+        return;
+    }
 
     // reading current and previous state from datamodel
     SystemState_t current_state = data_model_ptr->system_state.current_state;
@@ -165,6 +172,9 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     SpriteManager_setMinLayersShown(sprite_manager_ptr, 2*current_state);
     SpriteManager_setMaxLayersShown(sprite_manager_ptr, 2*current_state + 1);
     SpriteManager_executeDisplay(sprite_manager_ptr);
+
+    // turn off update display flag
+    data_model_ptr->display.update_display = false;
 
 }
 

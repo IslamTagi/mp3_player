@@ -81,7 +81,8 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
             status = MP3Player_setVolume(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.volume);
         }
 
-        status = MP3Player_playSong(audio_task_ptr->mp3_player_ptr);
+        bool update_display = false;
+        status = MP3Player_playSong(audio_task_ptr->mp3_player_ptr, &update_display);
 
         bool song_finished = false;
         MP3Player_getSongFinished(audio_task_ptr->mp3_player_ptr, &song_finished);
@@ -89,11 +90,13 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
         {
             MP3Player_incrementSong(audio_task_ptr->mp3_player_ptr);
             data_model_ptr->song.total_steps = audio_task_ptr->mp3_player_ptr->array_total_size;
+            update_display = true;
         }
 
         // Update data model with new song information
         data_model_ptr->song.current_step = audio_task_ptr->mp3_player_ptr->local_current_step;
         data_model_ptr->song.selected = audio_task_ptr->mp3_player_ptr->local_song_selected;
+        data_model_ptr->display.update_display = update_display;
     }
 }
 
