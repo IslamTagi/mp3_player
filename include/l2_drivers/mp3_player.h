@@ -27,6 +27,7 @@
 #include "DE1SoC_Addresses/DE1SoC_Addresses.h"
 #include "resources/songs/short_mario.h"
 #include "resources/songs/short_surround.h"
+#include "resources/songs/short_pink_floyd.h"
 
 typedef struct 
 {
@@ -49,7 +50,7 @@ uint8_t     selected;
 
 typedef struct {
     WM8731Ctx_t*    audio_driver;
-    const uint32_t  (*song_ptr)[2];
+    const int32_t  (*song_ptr)[2];
     uint32_t        local_song_selected;
     uint32_t        array_total_size;
     bool            local_stereo; 

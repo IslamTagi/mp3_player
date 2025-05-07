@@ -3,6 +3,8 @@
 
 #define SHORT_MARIO_SIZE 964283
 
-extern const unsigned int short_mario_song[SHORT_MARIO_SIZE][2];
+#include <stdint.h>
+
+extern const int32_t short_mario_song[SHORT_MARIO_SIZE][2];
 
 #endif // SHORT_MARIO_H
