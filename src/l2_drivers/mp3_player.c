@@ -1,22 +1,21 @@
 /*
- * MP3 Player Driver
- * ------------------------------
- * Description:
- *
- * A driver to play MP3 files through the driver for the WM8731 Audio Controller
- *
- * Author: Ryan Jamal
- *
- * Change Log:
- *
- * Date       | Changes
- * -----------+-------------------------------
- * 03/05/2025 | Set up initial file
- *
- */
+* MP3 Player Driver
+* ------------------------------
+* Description:
+*
+* A driver to play MP3 files through the driver for the WM8731 Audio Controller
+*
+* Author: Ryan Jamal
+*
+* Change Log:
+*
+* Date       | Changes
+* -----------+-------------------------------
+* 03/05/2025 | Set up initial file
+*
+*/
 
- #include "l2_drivers/mp3_player.h"
-
+#include "l2_drivers/mp3_player.h"
 
 #define MAX_AUDIO_CODEC_VOLUME 107
 #define MIN_AUDIO_CODEC_VOLUME 47
@@ -24,9 +23,9 @@
 #define MAX_DATA_MODEL_VOLUME 10
 #define MIN_DATA_MODEL_VOLUME 0
 
- //Initialise MP3 Player
- HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base)
- {
+// Initialise MP3 Player
+HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base)
+{
 
      // Error checking base
      if (!pointerIsAligned(base, sizeof(unsigned int))) return ERR_ALIGNMENT;
@@ -57,9 +56,10 @@
      context_ptr->previous_volume = MAX_DATA_MODEL_VOLUME / 2;
 
      return ERR_SUCCESS;
- }
+}
  
- HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr) {
+HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr)
+{
 
     HpsErr_t status;
 
@@ -83,10 +83,10 @@
     }
 
     return ERR_SUCCESS;
- }
+}
 
-
- HpsErr_t MP3Player_setVolume(MP3Player_t* context_ptr, uint8_t volume) {
+HpsErr_t MP3Player_setVolume(MP3Player_t* context_ptr, uint8_t volume)
+{
 
     uint32_t scaled_volume = MIN_AUDIO_CODEC_VOLUME + (uint32_t)volume * 6;
 
@@ -95,4 +95,4 @@
     
     return ERR_SUCCESS;
 
- }
+}

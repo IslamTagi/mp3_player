@@ -16,6 +16,7 @@
 */
 
 #include "l4_tasks/display_task.h"
+#include "l4_tasks/audio_task.h"
 #include "l4_tasks/sprite_list.h"
 #include "l5_application/data_model.h"
 
@@ -30,6 +31,7 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
 
     SpriteManager_initialise(sprite_manager_ptr, 
         display_task_ptr->gpio_address_ptr, display_task_ptr->screen_address_ptr,
+        data_model_ptr->audio_task_ptr, data_model_ptr, &AudioTask_execute,
         LAYER_LEVEL_MAX);
 
     Sprite_t* layer_idle_background []      =  {&sprite_list.sprite_ptr[SPRITE_TYPES_BACK_10_S_SPRITE],
@@ -86,7 +88,6 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     SpriteManager_setMinLayersShown(sprite_manager_ptr, 2*current_state);
     SpriteManager_setMaxLayersShown(sprite_manager_ptr, 2*current_state + 1);
     SpriteManager_executeDisplay(sprite_manager_ptr);
-
 
         
         // SpriteManager_setLayersShown(sprite_manager_ptr, 4);
