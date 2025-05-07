@@ -27,7 +27,7 @@
 #include <stdio.h>
 
 #define EMPTY_PIXEL 0
-#define NUM_PARTITIONS 4u
+#define NUM_PARTITIONS 1u
 
 uint16_t framebuffer[SCREEN_WIDTH * SCREEN_HEIGHT];
 
@@ -86,12 +86,15 @@ void SpriteManager_clearLayer(SpriteManager_t* sprite_manager_ptr, uint8_t layer
     if (layer < DEFAULT_MAX_LAYERS)
     {
         memset(sprite_manager_ptr->screen_buffer[layer], EMPTY_PIXEL, SCREEN_WIDTH * SCREEN_HEIGHT * sizeof(uint16_t));
+        sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
     }
 }
 
 void SpriteManager_clearAll(SpriteManager_t* sprite_manager_ptr)
 {
     memset(sprite_manager_ptr->screen_buffer, EMPTY_PIXEL, sizeof(sprite_manager_ptr->screen_buffer));
+    sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
+
 }
 
 // adjusts layers before they are shown so that can allow for pre-processing

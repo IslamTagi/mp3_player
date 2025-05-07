@@ -42,7 +42,6 @@ void AudioTask_start(void* task_context_ptr, void* data_context_ptr)
 
     // Updating all the values in the data model with the values from the audio task
 	data_model_ptr->song.play = true;
-	data_model_ptr->song.step_size = 1;
 	data_model_ptr->song.current_step = 0;
 	data_model_ptr->song.total_steps = context_ptr->mp3_player_ptr->array_total_size;
 	data_model_ptr->song.volume = context_ptr->mp3_player_ptr->local_volume;
@@ -60,12 +59,15 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
 
     status = MP3Player_setCurrentStep(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.current_step);
-    status = MP3Player_setStepSize(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.step_size);
     status = MP3Player_setStereo(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.stereo);
 
     //  Playing song if data model "play" is true
     if (data_model_ptr->song.play)
     {
+
+        //  booleans to check if one second passed and if display needs to be updated
+        bool one_second_passed = false;
+        bool update_display = false;
 
         //  Checking if song selected in data model is different from the one in the audio task
         //  If so, change the song in the audio task and update the data model
@@ -81,7 +83,7 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
             status = MP3Player_setVolume(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.volume);
         }
 
-        status = MP3Player_playSong(audio_task_ptr->mp3_player_ptr);
+        status = MP3Player_playSong(audio_task_ptr->mp3_player_ptr, &one_second_passed);
 
         bool song_finished = false;
         MP3Player_getSongFinished(audio_task_ptr->mp3_player_ptr, &song_finished);
@@ -89,11 +91,16 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
         {
             MP3Player_incrementSong(audio_task_ptr->mp3_player_ptr);
             data_model_ptr->song.total_steps = audio_task_ptr->mp3_player_ptr->array_total_size;
+            update_display = true;
         }
 
         // Update data model with new song information
         data_model_ptr->song.current_step = audio_task_ptr->mp3_player_ptr->local_current_step;
         data_model_ptr->song.selected = audio_task_ptr->mp3_player_ptr->local_song_selected;
+
+        // Update display if one second passed or if song finished
+        data_model_ptr->display.update_display = update_display;
+        data_model_ptr->display.priority_update_display = one_second_passed;
     }
 }
 
