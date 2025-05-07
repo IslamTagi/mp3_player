@@ -1,15 +1,16 @@
 /* 
- * sprite_manager.c
+ * Sprite Manager
  * ------------------------------
  * Description: 
- * Source file with the necessary functions to perform image layering
+ * Header file with the necessary functions to perform image layering
  *
- * Author: Sergio Lopez Rubio
+ * Authors: Sergio Lopez Rubio, Islam Mohamed
  *
  * Change Log:
  *
  * Date       | Changes
  * -----------+----------------------------------------
+ * 01.05.2025 | Abstracted layering information into task
  * 13.04.2025 | Adjusted function names to follow wiki
  *
  */
@@ -25,9 +26,9 @@
 #include <string.h>
 #include <stdio.h>
 
-#define EMPTY_PIXEL 0u //xF81F
+#define EMPTY_PIXEL 0
 #define BASE_LAYER 0u
-#define NUM_PARTITIONS 2u
+#define NUM_PARTITIONS 4u
 
 uint16_t framebuffer[SCREEN_WIDTH * SCREEN_HEIGHT];
 LayeredImage_t layered_images[LAYER_MAX];
@@ -55,7 +56,9 @@ void LayeredImage_rotate90(LayeredImage_t* original_image)
 }
 
 
-void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, uint8_t* gpio_address_ptr, uint32_t* screen_address_ptr, uint8_t max_layers)
+void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, uint8_t* gpio_address_ptr, uint32_t* screen_address_ptr,
+                                void* callback_context_ptr, void* callback_data_ptr, CallbackFunction_t callback_funcptr,
+                                uint8_t max_layers)
 {
     FPGA_PIO_initialise(gpio_address_ptr, LSC_CONFIG_GPIO, &sprite_manager_ptr->gpio_ctx);
     if (sprite_manager_ptr->gpio_ctx != NULL)
@@ -67,6 +70,11 @@ void SpriteManager_initialise(SpriteManager_t* sprite_manager_ptr, uint8_t* gpio
         sprite_manager_ptr->max_layers_shown = max_layers;
         sprite_manager_ptr->min_layers_shown = 0;
         sprite_manager_ptr->pixel_index = 0;
+
+        sprite_manager_ptr->callback_context_ptr = callback_context_ptr;
+        sprite_manager_ptr->callback_data_ptr = callback_data_ptr;
+        sprite_manager_ptr->callback_funcptr = callback_funcptr;
+
         SpriteManager_clearAll(sprite_manager_ptr);
     }
 
@@ -82,7 +90,7 @@ void SpriteManager_setMinLayersShown(SpriteManager_t* sprite_manager_ptr, uint8_
     sprite_manager_ptr->min_layers_shown = layers_shown;
 }
 
-void _SpriteManager_mergeSprite(SpriteManager_t* sprite_manager_ptr, Sprite_t sprite, uint8_t layer)
+static inline void _SpriteManager_mergeSprite(SpriteManager_t* sprite_manager_ptr, Sprite_t sprite, uint8_t layer)
 {
     //TODO (IT): Add bounds
     for(size_t y = 0; y < sprite.height; y++)
@@ -90,8 +98,11 @@ void _SpriteManager_mergeSprite(SpriteManager_t* sprite_manager_ptr, Sprite_t sp
         for(size_t x = 0; x < +sprite.width; x++)
         {
             uint16_t sprite_pixel = sprite.pixel_ptr[(y*sprite.width) + x];
+            if (sprite_pixel == EMPTY_PIXEL) continue;
             size_t index = ((y+sprite.y_pos)*SCREEN_WIDTH) + (x+sprite.x_pos);
             sprite_manager_ptr->screen_buffer[layer][index] = sprite_pixel;
+
+            sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
         }
     }
 }
@@ -124,8 +135,6 @@ void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** s
     }
 }
 
-//TODO (SLR): Pass as a layered image
-
 void LT24Control_initialiseImage(const unsigned short* image_ptr, Layer_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height) 
 {
     layered_images[image_number] = (LayeredImage_t)
@@ -139,6 +148,8 @@ void LT24Control_initialiseImage(const unsigned short* image_ptr, Layer_t image_
     };
  image_number++;
 }
+
+
 
 void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr)
 {
@@ -163,6 +174,9 @@ void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr)
                 framebuffer[i] = EMPTY_PIXEL;
             }
         }
+        sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
+        // secondary_funcptr(audio_ptr, data_model_ptr);
+        
     }
     sprite_manager_ptr->pixel_index =partition_end%(SCREEN_HEIGHT * SCREEN_WIDTH); // running part of while loop
 
