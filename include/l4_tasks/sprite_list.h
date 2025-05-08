@@ -49,12 +49,13 @@
 
 // image_name, x_pos, y_pos, width, height
 #define SPRITE_TYPES(X) \
-    X(SELECTOR_SPRITE,          20,                     OPTION_TEXT_Y_START,                            200, 40) \
+    X(SELECTOR_SPRITE,          20,                     OPTION_TEXT_Y_START-3,                           200, 40) \
     X(MARIO_COVER_SPRITE,       56,                                       45,                           130, 160) \
     X(DOLBY_COVER_SPRITE,       56,                                       45,                           130, 160) \
     X(PINKFLOYD_COVER_SPRITE,   56,                                       45,                           130, 160) \
     X(STATIONARY_SONG_BAR,      20,                                         320-40-50,                  200, 5) \
-    X(BALL_SONG_BAR,            20,                                         320-40-48,                10, 10) \
+    X(MOVING_SONG_BAR,          20,                                         320-40-50,                  200, 5) \
+    X(BALL_SONG_BAR,            20,                                         320-40-53,                  10, 10) \
     X(MODES_SPRITE,             44,                                       72,                           106, 60) \
     X(MODIFY_SPRITE,            44,                                        72,                          116, 60) \
     X(VOLUME_OPTION,            40,                         OPTION_TEXT_Y_START,                        96, 20) \

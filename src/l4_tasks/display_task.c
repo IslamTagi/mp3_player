@@ -101,6 +101,7 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     uint32_t total_time = DataModel_getTotalSteps(*data_model_ptr);
 
     Sprite_t* moving_ball_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_BALL_SONG_BAR];
+    Sprite_t* idle_bar_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_MOVING_SONG_BAR];
     Sprite_t* volume_bar_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_MOVING_BAR];
     Sprite_t* volume_moving_ball_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_MOVING_BALL];
 
@@ -111,8 +112,8 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
 
 
     Sprite_t* layer_modify_foreground[] =  {option_selector_sprite_ptr, 
-                                                &sprite_list.sprite_ptr[SPRITE_TYPES_STEREO_MODE_WORD],
-                                                &sprite_list.sprite_ptr[SPRITE_TYPES_MONO_MODE_WORD],
+                                                // &sprite_list.sprite_ptr[SPRITE_TYPES_STEREO_MODE_WORD],
+                                                // &sprite_list.sprite_ptr[SPRITE_TYPES_MONO_MODE_WORD],
                                                 &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_OPTION]};
 
     Sprite_t* layer_volume_foreground [] =  {volume_bar_sprite_ptr,
@@ -149,6 +150,7 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
         case SYSTEM_STATE_IDLE:
             time_ratio = (float)current_time / (float)total_time;
             moving_ball_sprite_ptr->x_pos = (uint16_t)(SONG_BAR_LENGTH * time_ratio + 20);
+            idle_bar_sprite_ptr->width = (uint16_t)(VOLUME_BAR_WIDTH * time_ratio);
             
             break;
             
