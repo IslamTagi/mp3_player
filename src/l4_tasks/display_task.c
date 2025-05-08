@@ -70,7 +70,7 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
 
     if (!data_model_ptr->display.update_display)
     {
-        return;
+        return; 
     }
 
     // reading current and previous state from datamodel

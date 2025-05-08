@@ -5,7 +5,7 @@
  #ifndef RESOURCES_IMAGES_H_
  #define RESOURCES_IMAGES_H_
  //IDLE
- extern const unsigned short SONG_BAR_SPRITE_2[3000];
+
  extern const unsigned short STATIONARY_SONG_BAR[1000];
  extern const unsigned short MOVING_SONG_BAR[1000];
  extern const unsigned short BALL_SONG_BAR[100];
@@ -29,17 +29,12 @@
  extern const unsigned short MODE_AUDIO[12000];
 
  // MODIFY - AUDIO MODE
- extern const unsigned short AUDIO_MODE_OPTION[9600]; 
- extern const unsigned short MONO_MODE_WORD[637];
- extern const unsigned short STEREO_MODE_WORD[715];
- extern const unsigned short MONO_MODE[5200];
- extern const unsigned short STEREO_MODE[840];
  extern const unsigned short STEREO_MONO[5200];
  extern const unsigned short MODE_SELECTOR[5200];
  
 
  //SONG LIST
- extern const unsigned short SONG_LIST_SPRTE[12880];
+
  extern const unsigned short SONG_LIST_TITLE_SPRITE[8652];
  extern const unsigned short MARIO_SONG[2926];
  extern const unsigned short DOLBY_ATMOS[3828];
