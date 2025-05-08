@@ -26,7 +26,7 @@
 #include <string.h>
 #include <stdio.h>
 
-#define EMPTY_PIXEL 0
+#define EMPTY_PIXEL 0xF
 #define NUM_PARTITIONS 1u
 
 uint16_t framebuffer[SCREEN_WIDTH * SCREEN_HEIGHT];
@@ -90,6 +90,15 @@ void SpriteManager_clearLayer(SpriteManager_t* sprite_manager_ptr, uint8_t layer
     }
 }
 
+void _SpriteManager_clearPartitionLayer(SpriteManager_t* sprite_manager_ptr, uint8_t layer,
+                                     size_t partition_start, size_t partition_size)
+{
+    if (layer < DEFAULT_MAX_LAYERS)
+    {
+        memset(&sprite_manager_ptr->screen_buffer[layer][partition_start], 0xF0, partition_size * sizeof(uint16_t));
+    }
+}
+
 void SpriteManager_clearAll(SpriteManager_t* sprite_manager_ptr)
 {
     memset(sprite_manager_ptr->screen_buffer, EMPTY_PIXEL, sizeof(sprite_manager_ptr->screen_buffer));
@@ -147,15 +156,15 @@ void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr)
 }
 
 void SpriteManager_forceUpdatePartition(SpriteManager_t* sprite_manager_ptr, Sprite_t* sprite_ptr, uint8_t layer,
-                                    size_t partition_start, size_t partition_size, size_t partition_end)
+                                    size_t partition_start, size_t partition_size, uint32_t height)
 {
     // clear partition
-    int start_x = partition_start % SCREEN_WIDTH;
-    int start_y = partition_start / SCREEN_WIDTH;
-    int height = partition_size / SCREEN_WIDTH;
-    LT24_copyFrameBuffer(sprite_manager_ptr->lt24_ctx, EMPTY_PIXEL, start_x, start_y, SCREEN_WIDTH, height);
+    uint32_t start_x = partition_start % SCREEN_WIDTH;
+    uint32_t start_y = partition_start / SCREEN_WIDTH;
+    size_t partition_end = partition_start + partition_size;
 
-    _SpriteManager_mergeSprite(sprite_manager_ptr, *sprite_ptr, layer);
+    _SpriteManager_clearPartitionLayer(sprite_manager_ptr, layer, partition_start, partition_size);
+    SpriteManager_appendLayer(sprite_manager_ptr, &sprite_ptr, 1, layer);
 
     for (size_t i = partition_start; i < partition_end; i++)
     {
@@ -170,7 +179,6 @@ void SpriteManager_forceUpdatePartition(SpriteManager_t* sprite_manager_ptr, Spr
         }
         sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
     }
-    sprite_manager_ptr->pixel_index =partition_end%(SCREEN_HEIGHT * SCREEN_WIDTH); // running part of while loop
 
     LT24_copyFrameBuffer(sprite_manager_ptr->lt24_ctx, &framebuffer[partition_start], start_x, start_y, SCREEN_WIDTH, height);
 }

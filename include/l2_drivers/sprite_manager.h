@@ -61,7 +61,7 @@ void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** s
                                 size_t number_sprites, uint8_t layer);
 void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr);
 void SpriteManager_forceUpdatePartition(SpriteManager_t* sprite_manager_ptr, Sprite_t* sprite_ptr, uint8_t layer,
-    size_t partition_start, size_t partition_size, size_t partition_end);
+    size_t partition_start, size_t partition_size, uint32_t height);
 
 
 #endif /*L2_DRIVERS__SPRITE_MANAGER_H_*/

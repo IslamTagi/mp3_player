@@ -25,14 +25,19 @@
 #define SONG_BAR_LENGTH         195
 #define VOLUME_BAR_WIDTH        200
 
+#define SONG_BAR_X             20
+#define SONG_BAR_Y             230
+#define SONG_BAR_WIDTH             200
+#define SONG_BAR_HEIGHT             15
+
 // image_name, x_pos, y_pos, width, height
 #define SPRITE_TYPES(X) \
     X(SELECTOR_SPRITE,          20,                     OPTION_TEXT_Y_START,                            200, 40) \
     X(MARIO_COVER_SPRITE,       56,                                       45,                           130, 160) \
     X(DOLBY_COVER_SPRITE,       56,                                       45,                           130, 160) \
     X(PINKFLOYD_COVER_SPRITE,   56,                                       45,                           130, 160) \
-    X(SONG_BAR_SPRITE_2,        20,                                         320-40-50,                  200, 15) \
-    X(BALL_SONG_BAR,            20,                                         320-40-50+2,                10, 10) \
+    X(SONG_BAR_SPRITE_2,        SONG_BAR_X,                       SONG_BAR_Y,  SONG_BAR_WIDTH, SONG_BAR_HEIGHT) \
+    X(BALL_SONG_BAR,            20,                              320-40-50+2,                           10, 10) \
     X(MODES_SPRITE,             44,                                       72,                           106, 60) \
     X(MODIFY_SPRITE,            44,                                        72,                          116, 60) \
     X(VOLUME_OPTION,            40,                         OPTION_TEXT_Y_START,                        96, 20) \

@@ -67,11 +67,6 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
     SpriteManager_t* sprite_manager_ptr = display_task_ptr->sprite_manager_ptr;
 
-    if (!data_model_ptr->display.update_display)
-    {
-        return;
-    }
-
     // reading current and previous state from datamodel
     SystemState_t current_state = data_model_ptr->system_state.current_state;
     SystemState_t previous_state = data_model_ptr->system_state.previous_state;
@@ -138,16 +133,23 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
         sizeof(layer_volume_foreground)/sizeof(layer_volume_foreground[0]),
     };
 
-    SpriteManager_clearLayer(sprite_manager_ptr, 2*current_state + 1);
+    size_t song_bar_partition_start = SONG_BAR_X + (SONG_BAR_Y)*(SCREEN_WIDTH);
+
+    SpriteManager_setMinLayersShown(sprite_manager_ptr, 2*current_state);
+    SpriteManager_setMaxLayersShown(sprite_manager_ptr, 2*current_state + 1);
 
     switch (current_state)
     {
         case SYSTEM_STATE_IDLE:
             time_ratio = (float)current_time / (float)total_time;
             moving_ball_sprite_ptr->x_pos = (uint16_t)(SONG_BAR_LENGTH * time_ratio);
-            // if(true == data_model_ptr->display.priority)
+            if (true == data_model_ptr->display.priority_update_display)
+            {
+                SpriteManager_forceUpdatePartition(sprite_manager_ptr, moving_ball_sprite_ptr, 2*current_state+1, song_bar_partition_start,
+                    SONG_BAR_HEIGHT*SONG_BAR_WIDTH, SONG_BAR_HEIGHT);
+                data_model_ptr->display.priority_update_display = false;
+            }
             break;
-            
         case SYSTEM_STATE_MODIFY:
             option_selector_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (modify_index*OPTION_TEXT_Y_OFFSET);
             break;
@@ -164,10 +166,15 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
             break;
     }
 
+    if (false == data_model_ptr->display.update_display)
+    {
+        return;
+    }
+
+    SpriteManager_clearLayer(sprite_manager_ptr, 2*current_state + 1);
+
     SpriteManager_appendLayer(sprite_manager_ptr, sprite_foreground[current_state], layer_sizes[current_state], 2*current_state + 1);
 
-    SpriteManager_setMinLayersShown(sprite_manager_ptr, 2*current_state);
-    SpriteManager_setMaxLayersShown(sprite_manager_ptr, 2*current_state + 1);
     SpriteManager_executeDisplay(sprite_manager_ptr);
 
     // turn off update display flag
