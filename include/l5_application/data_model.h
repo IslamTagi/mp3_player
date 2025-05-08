@@ -122,6 +122,7 @@ void DataModel_audioModeMono(DataModel_t* data_model_ptr);
 void DataModel_pauseSong(DataModel_t* data_model_ptr);
 void DataModel_playSong(DataModel_t* data_model_ptr);
 bool DataModel_getSongPlaying(DataModel_t data_model);
+bool DataModel_getCurrentSong(DataModel_t data_model)
 void DataModel_skipSong(DataModel_t* data_model_ptr);
 void DataModel_previousSong(DataModel_t* data_model_ptr);
 void DataModel_restartSong(DataModel_t* data_model_ptr);
