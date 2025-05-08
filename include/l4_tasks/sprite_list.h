@@ -21,7 +21,10 @@
 #include "l2_drivers/sprite.h"
 
 #define OPTION_TEXT_Y_OFFSET    35
-#define OPTION_TEXT_Y_START     90
+#define OPTION_TEXT_Y_START     100
+
+#define OPTION_MODE_TEXT_X_START 50
+#define OPTION_TEXT_X_OFFSET    70
 
 #define SONG_BAR_LENGTH         195
 #define VOLUME_BAR_WIDTH        166
@@ -47,6 +50,9 @@
 
 
 
+
+
+
 // image_name, x_pos, y_pos, width, height
 #define SPRITE_TYPES(X) \
     X(SELECTOR_SPRITE,          20,                     OPTION_TEXT_Y_START-3,                           200, 40) \
@@ -56,13 +62,10 @@
     X(STATIONARY_SONG_BAR,      20,                                         320-40-50,                  200, 5) \
     X(MOVING_SONG_BAR,          20,                                         320-40-50,                  200, 5) \
     X(BALL_SONG_BAR,            20,                                         320-40-53,                  10, 10) \
-    X(MODES_SPRITE,             44,                                       72,                           106, 60) \
-    X(MODIFY_SPRITE,            44,                                        72,                          116, 60) \
-    X(VOLUME_OPTION,            40,                         OPTION_TEXT_Y_START,                        96, 20) \
-    X(AUDIO_MODE_OPTION,        40,                         OPTION_TEXT_Y_START+OPTION_TEXT_Y_OFFSET,   140, 20) \
-    X(STEREO_MODE_WORD,         60,                                        174,                          55, 13) \
-    X(MONO_MODE_WORD,           128,                                       174,                          49, 13) \
-    X(SONG_LIST_SPRTE,          44,                                         72,                         140, 92) \
+    X(VOLUME_WORD,              20,                         OPTION_TEXT_Y_START,                        116, 26) \
+    X(MODE_AUDIO,               20,                         OPTION_TEXT_Y_START+OPTION_TEXT_Y_OFFSET,   200, 26) \
+    X(MODE_SELECTOR,            OPTION_MODE_TEXT_X_START-2,               174,                          130, 40) \
+    X(STEREO_MONO,              OPTION_MODE_TEXT_X_START,                 174,                          130, 40) \
     X(VOLUME_SYMBOL_SPRITE,     80,                                       101,                          80, 64) \
     X(VOLUME_BAR_SPRITE,        20,                                       188,                          200, 40) \
     X(VOLUME_MOVING_BAR,        37,                                       188,             VOLUME_BAR_WIDTH, 40) \
@@ -76,8 +79,8 @@
     X(FORWARD_10_S_SPRITE,      240-20-50,                            320-40-25,                   50, 40) \
     X(BACK_10_S_SPRITE,         20,                                320-40-25,                   50, 40) \
     X(MARIO_SONG,               40,                      OPTION_TEXT_Y_START+6,                  133, 22) \
-    X(DOLBY_ATMOS,              40,    OPTION_TEXT_Y_START+OPTION_TEXT_Y_OFFSET,                  174, 22) \
-    X(PINK_FLOYD,               40,    OPTION_TEXT_Y_START+2*OPTION_TEXT_Y_OFFSET,                121, 22) \
+    X(DOLBY_ATMOS,              40,    OPTION_TEXT_Y_START+OPTION_TEXT_Y_OFFSET+5,                  174, 22) \
+    X(PINK_FLOYD,               40,    OPTION_TEXT_Y_START+2*OPTION_TEXT_Y_OFFSET+5,                121, 22) \
 /* 
     X(IDLE_BACKGROUND,          0,                   0,                  240, 320) \
     X(MODIFY_BACKGROUND,        0,                   0,                  240, 320) \
@@ -85,7 +88,14 @@
     X(MODE_BACKGROUND,          0,                   0,                  240, 320) \
     X(VOLUME_BACKGROUND,        0,                   0,                  240, 320) \
 
+    X(MODIFY_SPRITE,            44,                                        72,                          116, 60) \
 
+    X(AUDIO_MODE_OPTION,        20,                         OPTION_TEXT_Y_START+OPTION_TEXT_Y_OFFSET,   160, 26) \
+    X(MONO_MODE,                20,                         200,   130, 40) \
+    X(STEREO_MODE,              120,                         200,   60, 14) \
+    X(STEREO_MODE_WORD,         60,                                        174,                          55, 13) \
+    X(MONO_MODE_WORD,           128,                                       174,                          49, 13) \
+    X(SONG_LIST_SPRTE,          44,                                         72,                         140, 92) \
 
 
     X(TEN_S_BACK_SPRITE,        20,                  SCREEN_HEIGHT-40-20,  50, 40) \

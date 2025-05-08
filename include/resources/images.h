@@ -22,25 +22,28 @@
  extern const unsigned short BACK_ARROW_SPRITE[1600];
 
  //MODIFY
- extern const unsigned short MODIFY_SPRITE[6960];
- extern const unsigned short VOLUME_OPTION[1920];
+
+ extern const unsigned short MODIFY_TITLE_SPRITE[7200];
+ extern const unsigned short VOLUME_WORD[6960];
+
+ extern const unsigned short MODE_AUDIO[12000];
+
+ // MODIFY - AUDIO MODE
+ extern const unsigned short AUDIO_MODE_OPTION[9600]; 
+ extern const unsigned short MONO_MODE_WORD[637];
+ extern const unsigned short STEREO_MODE_WORD[715];
+ extern const unsigned short MONO_MODE[5200];
+ extern const unsigned short STEREO_MODE[840];
+ extern const unsigned short STEREO_MONO[5200];
+ extern const unsigned short MODE_SELECTOR[5200];
+ 
 
  //SONG LIST
  extern const unsigned short SONG_LIST_SPRTE[12880];
- extern const unsigned short MODES_SPRITE[6360];
  extern const unsigned short SONG_LIST_TITLE_SPRITE[8652];
  extern const unsigned short MARIO_SONG[2926];
  extern const unsigned short DOLBY_ATMOS[3828];
  extern const unsigned short PINK_FLOYD[2662];
-
-
- // AUDIO MODE
- extern const unsigned short AUDIO_MODE_OPTION[2800]; 
- extern const unsigned short MONO_MODE_WORD[637];
- extern const unsigned short STEREO_MODE_WORD[715];
-
-//MODIFY
- extern const unsigned short MODIFY_TITLE_SPRITE[7200];
 
  //VOLUME
  extern const unsigned short VOLUME_TITLE_SPRITE[5480];
@@ -48,11 +51,5 @@
  extern const unsigned short VOLUME_SYMBOL_SPRITE[5120];
  extern const unsigned short VOLUME_MOVING_BAR[6640];
  extern const unsigned short VOLUME_MOVING_BALL[1600];
-
-
-
-
-
-
 
  #endif /* RESOURCES_IMAGES_H_ */

@@ -86,8 +86,8 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     Sprite_t* song_cover_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_MARIO_COVER_SPRITE + current_song];
 
     //audio mode sprite logic
-    // uint8_t audio_mode_val = (uint8_t)DataModel_getAudioMode(*data_model_ptr);
-    // Sprite_t* stereo_mono_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_STEREO_MODE + audio_mode_val];
+    uint8_t audio_mode_val = (uint8_t)DataModel_getAudioMode(*data_model_ptr);
+    Sprite_t* mode_selector_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_MODE_SELECTOR];
 
     float time_ratio;
     float volume_ratio = (float)DataModel_getVolume(*data_model_ptr)/(float)DataModel_getMaxVolume(*data_model_ptr);
@@ -112,9 +112,10 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
 
 
     Sprite_t* layer_modify_foreground[] =  {option_selector_sprite_ptr, 
-                                                // &sprite_list.sprite_ptr[SPRITE_TYPES_STEREO_MODE_WORD],
-                                                // &sprite_list.sprite_ptr[SPRITE_TYPES_MONO_MODE_WORD],
-                                                &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_OPTION]};
+                                            mode_selector_sprite_ptr,
+                                            &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_WORD],
+                                            &sprite_list.sprite_ptr[SPRITE_TYPES_MODE_AUDIO],
+                                            &sprite_list.sprite_ptr[SPRITE_TYPES_STEREO_MONO]};
 
     Sprite_t* layer_volume_foreground [] =  {volume_bar_sprite_ptr,
                                             volume_moving_ball_sprite_ptr
@@ -156,6 +157,7 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
             
         case SYSTEM_STATE_MODIFY:
             option_selector_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (modify_index*OPTION_TEXT_Y_OFFSET);
+            mode_selector_sprite_ptr->x_pos = OPTION_MODE_TEXT_X_START + OPTION_TEXT_X_OFFSET - (audio_mode_val*OPTION_TEXT_X_OFFSET);
             break;
 
         case SYSTEM_STATE_VOLUME:
