@@ -102,7 +102,7 @@ bool DataModel_getSongPlaying(DataModel_t data_model)
     return data_model.song.play;
 }
 
-bool DataModel_getCurrentSong(DataModel_t data_model)
+SongLibrary_t DataModel_getCurrentSong(DataModel_t data_model)
 {
     return data_model.song.selected;
 }

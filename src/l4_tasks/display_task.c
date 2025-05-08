@@ -74,8 +74,8 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     Sprite_t* pause_play_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_PLAY_SONG_SPRITE + song_playing_val];
 
     //DISPLAY SONG  sprite logic 
-    uint8_t current_song = (uint8_t)DataModel_getSong(*data_model_ptr);
-    Sprite_t* pause_play_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_PLAY_SONG_SPRITE + song_playing_val];
+    uint8_t current_song = (uint8_t)DataModel_getCurrentSong(*data_model_ptr);
+    Sprite_t* song_cover_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_MARIO_COVER_SPRITE + current_song];
 
     //audio mode sprite logic
     // uint8_t audio_mode_val = (uint8_t)DataModel_getAudioMode(*data_model_ptr);
@@ -96,7 +96,7 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     Sprite_t* volume_bar_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_MOVING_BAR];
     Sprite_t* volume_moving_ball_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_MOVING_BALL];
 
-    Sprite_t* layer_idle_foreground[] =  {&sprite_list.sprite_ptr[SPRITE_TYPES_MARIO_COVER_SPRITE], 
+    Sprite_t* layer_idle_foreground[] =  {  song_cover_sprite_ptr, 
                                             pause_play_sprite_ptr,
                                             moving_ball_sprite_ptr,
                                             &sprite_list.sprite_ptr[SPRITE_TYPES_SONG_BAR_SPRITE_2]
