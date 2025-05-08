@@ -23,16 +23,16 @@
 #define MAX_DATA_MODEL_VOLUME 10
 #define MIN_DATA_MODEL_VOLUME 0
 
-const uint32_t (*song_arrays[])[2] = {
+const int32_t (*song_arrays[])[2] = {
     short_mario_song,
     short_surround_song,
-    short_mario_song
+    short_pink_floyd_song
 };
 
-const uint32_t song_sizes[] = {
+const int32_t song_sizes[] = {
     SHORT_MARIO_SIZE,
     SHORT_SURROUND_SIZE,
-    SHORT_MARIO_SIZE
+    SHORT_PINK_FLOYD_SIZE
 };
 
 
@@ -76,7 +76,7 @@ HpsErr_t MP3Player_initialise(MP3Player_t** context_dptr, uint32_t* base)
      return ERR_SUCCESS;
  }
  
-HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr)
+HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr, bool* one_second_passed_ptr)
 {
 
     HpsErr_t status;
@@ -90,22 +90,26 @@ HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr)
         for (unsigned int i = 0; i < fifo_space_available; i++) 
         {
 
-            signed int right_sample = (signed int)context_ptr->song_ptr[context_ptr->local_current_step][0];
-            signed int left_sample = (signed int)context_ptr->song_ptr[context_ptr->local_current_step][1];
+            int32_t right_sample = context_ptr->song_ptr[context_ptr->local_current_step][0];
+            int32_t left_sample = context_ptr->song_ptr[context_ptr->local_current_step][1];
 
             //  Check if stereo is enabled; if not, set both channels to mono
             if (false == context_ptr->local_stereo)
             {
-                //TODO (IT): Why +1?
-                signed long mono = ((signed long)left_sample + (signed long)right_sample + 1) / 2;
+                int32_t mono = (left_sample/2) + (right_sample/2);
 
-                right_sample = (signed int)mono;
-                left_sample = (signed int)mono;
+                right_sample = mono;
+                left_sample = mono;
             }
 
             WM8731_writeSample(context_ptr->audio_driver, left_sample, right_sample);
 
             context_ptr->local_current_step += context_ptr->local_step_size;
+
+            //  One second passed; if so, set the flag to true
+            if (0 == context_ptr->local_current_step % (UPDATE_PLAY_BAR_INTERVAL * SAMPLING_FREQUENCY)){
+                *one_second_passed_ptr = true;
+            }
 
             // Check if the end of the song is reached; if so, move to next song
             if (context_ptr->local_current_step >= context_ptr->array_total_size)
