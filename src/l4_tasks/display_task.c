@@ -37,7 +37,8 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
         LAYER_LEVEL_MAX);
 
     Sprite_t* layer_idle_background []      =  {&sprite_list.sprite_ptr[SPRITE_TYPES_BACK_10_S_SPRITE],
-                                                &sprite_list.sprite_ptr[SPRITE_TYPES_FORWARD_10_S_SPRITE]};
+                                                &sprite_list.sprite_ptr[SPRITE_TYPES_FORWARD_10_S_SPRITE],
+                                                &sprite_list.sprite_ptr[SPRITE_TYPES_STATIONARY_SONG_BAR]};
 
     Sprite_t* layer_modify_background []    =  {&sprite_list.sprite_ptr[SPRITE_TYPES_MODIFY_TITLE_SPRITE],
                                                 &sprite_list.sprite_ptr[SPRITE_TYPES_BACK_ARROW_SPRITE]};
@@ -106,8 +107,7 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     Sprite_t* layer_idle_foreground[] =  {  song_cover_sprite_ptr, 
                                             pause_play_sprite_ptr,
                                             moving_ball_sprite_ptr,
-                                            &sprite_list.sprite_ptr[SPRITE_TYPES_SONG_BAR_SPRITE_2]
-                                        };
+                                            };
 
 
     Sprite_t* layer_modify_foreground[] =  {option_selector_sprite_ptr, 

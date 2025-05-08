@@ -6,6 +6,7 @@
  #define RESOURCES_IMAGES_H_
  //IDLE
  extern const unsigned short SONG_BAR_SPRITE_2[3000];
+ extern const unsigned short STATIONARY_SONG_BAR[1000];
  extern  const unsigned short BALL_SONG_BAR[100];
  extern const unsigned short MARIO_COVER_SPRITE[20800];
  extern const unsigned short DOLBY_COVER_SPRITE[20800];
