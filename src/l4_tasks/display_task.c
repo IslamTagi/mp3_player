@@ -102,11 +102,13 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
 
     Sprite_t* moving_ball_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_BALL_SONG_BAR];
     Sprite_t* idle_bar_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_MOVING_SONG_BAR];
+
     Sprite_t* volume_bar_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_MOVING_BAR];
-    Sprite_t* volume_moving_ball_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_MOVING_BALL];
+    Sprite_t* volume_moving_ball_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_SEMIBALL_VOLUME];
 
     Sprite_t* layer_idle_foreground[] =  {  song_cover_sprite_ptr, 
                                             pause_play_sprite_ptr,
+                                            idle_bar_sprite_ptr,
                                             moving_ball_sprite_ptr,
                                             };
 
@@ -151,7 +153,8 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
         case SYSTEM_STATE_IDLE:
             time_ratio = (float)current_time / (float)total_time;
             moving_ball_sprite_ptr->x_pos = (uint16_t)(SONG_BAR_LENGTH * time_ratio + 20);
-            idle_bar_sprite_ptr->width = (uint16_t)(VOLUME_BAR_WIDTH * time_ratio);
+            idle_bar_sprite_ptr->width = (uint16_t)(SONG_BAR_LENGTH * time_ratio);
+
             
             break;
             
@@ -162,7 +165,7 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
 
         case SYSTEM_STATE_VOLUME:
             volume_bar_sprite_ptr->width = (uint16_t)(VOLUME_BAR_WIDTH * volume_ratio);
-            //volume_moving_ball_sprite_ptr->x_pos = (uint16_t)(160 * volume_ratio + 20);
+            volume_moving_ball_sprite_ptr->x_pos = (uint16_t)(volume_bar_sprite_ptr->width + 37);
             break;
 
         case SYSTEM_STATE_LIBRARY:

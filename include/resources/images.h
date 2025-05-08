@@ -51,5 +51,6 @@
  extern const unsigned short VOLUME_SYMBOL_SPRITE[5120];
  extern const unsigned short VOLUME_MOVING_BAR[6640];
  extern const unsigned short VOLUME_MOVING_BALL[1600];
+ extern const unsigned short SEMIBALL_VOLUME[8000];
 
  #endif /* RESOURCES_IMAGES_H_ */
