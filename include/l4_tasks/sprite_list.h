@@ -22,8 +22,30 @@
 
 #define OPTION_TEXT_Y_OFFSET    35
 #define OPTION_TEXT_Y_START     90
+
 #define SONG_BAR_LENGTH         195
-#define VOLUME_BAR_WIDTH        200
+#define VOLUME_BAR_WIDTH        166
+
+
+#define AUDIO_MODE_WORD_HEIGHT  13
+#define STEREO_WORD_WIDTH       55
+#define MONO_WORD_WIDTH         49
+
+
+#define AUDIO_MODE_SELECTOR_WIDTH   63
+#define AUDIO_MODE_SELECTOR_HEIGHT  32
+
+#define AUDIO_MODE_WORD_X_CENTRE   88
+#define AUDIO_MODE_WORD_Y_CENTRE   181
+#define AUDIO_MODE_WORD_X_OFFSET   65
+
+#define STEREO_WORD_X_POS       AUDIO_MODE_WORD_X_CENTRE-STEREO_WORD_WIDTH/2
+#define STEREO_WORD_Y_POS       AUDIO_MODE_WORD_Y_CENTRE-AUDIO_MODE_WORD_HEIGHT/2
+
+#define MONO_WORD_X_POS       AUDIO_MODE_WORD_X_CENTRE+AUDIO_MODE_WORD_X_OFFSET-STEREO_WORD_WIDTH/2
+#define MONO_WORD_Y_POS       AUDIO_MODE_WORD_Y_CENTRE-AUDIO_MODE_WORD_HEIGHT/2
+
+
 
 // image_name, x_pos, y_pos, width, height
 #define SPRITE_TYPES(X) \
@@ -37,11 +59,13 @@
     X(MODIFY_SPRITE,            44,                                        72,                          116, 60) \
     X(VOLUME_OPTION,            40,                         OPTION_TEXT_Y_START,                        96, 20) \
     X(AUDIO_MODE_OPTION,        40,                         OPTION_TEXT_Y_START+OPTION_TEXT_Y_OFFSET,   140, 20) \
-    X(STEREO_MODE,              55,                         OPTION_TEXT_Y_START+75,                     130, 32) \
-    X(MONO_MODE,                55,                         OPTION_TEXT_Y_START+75,                     130, 32) \
+    X(STEREO_MODE_WORD,         60,                                        174,                          55, 13) \
+    X(MONO_MODE_WORD,           128,                                       174,                          49, 13) \
     X(SONG_LIST_SPRTE,          44,                                         72,                         140, 92) \
     X(VOLUME_SYMBOL_SPRITE,     80,                                       101,                          80, 64) \
-    X(VOLUME_BAR_SPRITE,        20,                                       188,                          VOLUME_BAR_WIDTH, 40) \
+    X(VOLUME_BAR_SPRITE,        20,                                       188,                          200, 40) \
+    X(VOLUME_MOVING_BAR,        37,                                       188,             VOLUME_BAR_WIDTH, 40) \
+    X(VOLUME_MOVING_BALL,       20,                                       188,                          40, 40) \
     X(VOLUME_TITLE_SPRITE,      50,                                       25,                           137, 40) \
     X(MODIFY_TITLE_SPRITE,      10,                                        10,                          180, 40) \
     X(BACK_ARROW_SPRITE,        10,                                       270,                          40, 40) \
@@ -50,7 +74,6 @@
     X(PAUSE_SONG_SPRITE,        95,                                      320-70,                   50, 50) \
     X(FORWARD_10_S_SPRITE,      240-20-50,                            320-40-25,                   50, 40) \
     X(BACK_10_S_SPRITE,         20,                                320-40-25,                   50, 40) \
-    X(AUDIO_MODE_TITLE_SPRITE,  10,                                       25,                  220, 40) \
     X(MARIO_SONG,               40,                      OPTION_TEXT_Y_START+6,                  133, 22) \
     X(DOLBY_ATMOS,              40,    OPTION_TEXT_Y_START+OPTION_TEXT_Y_OFFSET,                  174, 22) \
     X(PINK_FLOYD,               40,    OPTION_TEXT_Y_START+2*OPTION_TEXT_Y_OFFSET,                121, 22) \
