@@ -26,7 +26,7 @@
 #include <string.h>
 #include <stdio.h>
 
-#define EMPTY_PIXEL 0xF
+#define EMPTY_PIXEL 0u
 #define NUM_PARTITIONS 1u
 
 uint16_t framebuffer[SCREEN_WIDTH * SCREEN_HEIGHT];
@@ -72,7 +72,7 @@ static inline void _SpriteManager_mergeSprite(SpriteManager_t* sprite_manager_pt
         for(size_t x = 0; x < +sprite.width; x++)
         {
             uint16_t sprite_pixel = sprite.pixel_ptr[(y*sprite.width) + x];
-            if (sprite_pixel == EMPTY_PIXEL) continue;
+            //if (sprite_pixel == EMPTY_PIXEL) continue;
             size_t index = ((y+sprite.y_pos)*SCREEN_WIDTH) + (x+sprite.x_pos);
             sprite_manager_ptr->screen_buffer[layer][index] = sprite_pixel;
 
@@ -93,9 +93,12 @@ void SpriteManager_clearLayer(SpriteManager_t* sprite_manager_ptr, uint8_t layer
 void _SpriteManager_clearPartitionLayer(SpriteManager_t* sprite_manager_ptr, uint8_t layer,
                                      size_t partition_start, size_t partition_size)
 {
-    if (layer < DEFAULT_MAX_LAYERS)
+    if (layer < sprite_manager_ptr->maximum_layers)
     {
-        memset(&sprite_manager_ptr->screen_buffer[layer][partition_start], 0xF0, partition_size * sizeof(uint16_t));
+        for(size_t i = partition_start; i<partition_start+partition_size;i++)
+        {
+            sprite_manager_ptr->screen_buffer[layer][i] = EMPTY_PIXEL;
+        }
     }
 }
 
@@ -143,9 +146,8 @@ void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr)
             {
                 framebuffer[i] = EMPTY_PIXEL;
             }
+            sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
         }
-        sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
-        
     }
     sprite_manager_ptr->pixel_index =partition_end%(SCREEN_HEIGHT * SCREEN_WIDTH); // running part of while loop
 
@@ -164,22 +166,26 @@ void SpriteManager_forceUpdatePartition(SpriteManager_t* sprite_manager_ptr, Spr
     size_t partition_end = partition_start + partition_size;
 
     _SpriteManager_clearPartitionLayer(sprite_manager_ptr, layer, partition_start, partition_size);
-    SpriteManager_appendLayer(sprite_manager_ptr, &sprite_ptr, 1, layer);
+    //SpriteManager_appendLayer(sprite_manager_ptr, &sprite_ptr, 1, layer);
 
     for (size_t i = partition_start; i < partition_end; i++)
     {
         uint16_t pixel = sprite_manager_ptr->screen_buffer[layer][i];
+        framebuffer[i] = pixel;
+
+        /*
         if (pixel != EMPTY_PIXEL)
         {
-            framebuffer[i] = pixel;
+            
         }
         else if (sprite_manager_ptr->min_layers_shown == layer)
         {
             framebuffer[i] = EMPTY_PIXEL;
-        }
+        } */
         sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
     }
 
-    LT24_copyFrameBuffer(sprite_manager_ptr->lt24_ctx, &framebuffer[partition_start], start_x, start_y, SCREEN_WIDTH, height);
+    LT24_copyFrameBuffer(sprite_manager_ptr->lt24_ctx, &framebuffer[partition_start], 0, start_y, SCREEN_WIDTH, height);
+//    LT24_copyFrameBuffer(sprite_manager_ptr->lt24_ctx, framebuffer, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
 }
 

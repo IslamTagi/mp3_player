@@ -36,7 +36,7 @@ typedef struct
     FPGAPIOCtx_t* gpio_ctx;
     LT24Ctx_t* lt24_ctx;
 
-uint8_t maximum_layers;
+    uint8_t maximum_layers;
     uint8_t max_layers_shown;
     uint8_t min_layers_shown;
     size_t pixel_index;

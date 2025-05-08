@@ -34,7 +34,7 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
     SpriteManager_initialise(sprite_manager_ptr, 
         display_task_ptr->gpio_address_ptr, display_task_ptr->screen_address_ptr,
         data_model_ptr->audio_task_ptr, data_model_ptr, &AudioTask_execute,
-        LAYER_LEVEL_MAX);
+        (SYSTEM_STATE_COUNT-1)*2 + 1);
 
     Sprite_t* layer_idle_background []      =  {&sprite_list.sprite_ptr[SPRITE_TYPES_BACK_10_S_SPRITE],
                                                 &sprite_list.sprite_ptr[SPRITE_TYPES_FORWARD_10_S_SPRITE]};
@@ -55,9 +55,12 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
     SpriteManager_appendLayer(sprite_manager_ptr, layer_modify_background, sizeof(layer_modify_background)/sizeof(layer_modify_background[0]), 2*SYSTEM_STATE_MODIFY);
     SpriteManager_appendLayer(sprite_manager_ptr, layer_volume_background, sizeof(layer_volume_background)/sizeof(layer_volume_background[0]), 2*SYSTEM_STATE_VOLUME);
     SpriteManager_appendLayer(sprite_manager_ptr, layer_library_background, sizeof(layer_library_background)/sizeof(layer_library_background[0]), 2*SYSTEM_STATE_LIBRARY);
+    
 
     // Screen is ready to be updated
     data_model_ptr->display.update_display = true;
+    SpriteManager_setMaxLayersShown(sprite_manager_ptr, (SYSTEM_STATE_COUNT-1)*2);
+    SpriteManager_executeDisplay(sprite_manager_ptr);
 }
 
 void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
@@ -92,14 +95,14 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     uint32_t total_time = DataModel_getTotalSteps(*data_model_ptr);
 
     Sprite_t* moving_ball_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_BALL_SONG_BAR];
+    Sprite_t* song_bar_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_SONG_BAR_SPRITE_2];
+
     Sprite_t* volume_bar_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_BAR_SPRITE];
 
     Sprite_t* layer_idle_foreground[] =  {&sprite_list.sprite_ptr[SPRITE_TYPES_MARIO_COVER_SPRITE], 
                                             pause_play_sprite_ptr,
-                                            moving_ball_sprite_ptr,
-                                            &sprite_list.sprite_ptr[SPRITE_TYPES_SONG_BAR_SPRITE_2]
+                                            song_bar_sprite_ptr
                                         };
-
 
     Sprite_t* layer_modify_foreground[] =  {option_selector_sprite_ptr, 
                                                 stereo_mono_sprite_ptr,
@@ -134,6 +137,7 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     };
 
     size_t song_bar_partition_start = SONG_BAR_X + (SONG_BAR_Y)*(SCREEN_WIDTH);
+    size_t song_bar_partition_end = (song_bar_sprite_ptr->width+song_bar_sprite_ptr->x_pos) + ((song_bar_sprite_ptr->height+song_bar_sprite_ptr->y_pos)*SCREEN_WIDTH);
 
     SpriteManager_setMinLayersShown(sprite_manager_ptr, 2*current_state);
     SpriteManager_setMaxLayersShown(sprite_manager_ptr, 2*current_state + 1);
@@ -143,12 +147,7 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
         case SYSTEM_STATE_IDLE:
             time_ratio = (float)current_time / (float)total_time;
             moving_ball_sprite_ptr->x_pos = (uint16_t)(SONG_BAR_LENGTH * time_ratio);
-            if (true == data_model_ptr->display.priority_update_display)
-            {
-                SpriteManager_forceUpdatePartition(sprite_manager_ptr, moving_ball_sprite_ptr, 2*current_state+1, song_bar_partition_start,
-                    SONG_BAR_HEIGHT*SONG_BAR_WIDTH, SONG_BAR_HEIGHT);
-                data_model_ptr->display.priority_update_display = false;
-            }
+            
             break;
         case SYSTEM_STATE_MODIFY:
             option_selector_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (modify_index*OPTION_TEXT_Y_OFFSET);
@@ -166,19 +165,26 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
             break;
     }
 
-    if (false == data_model_ptr->display.update_display)
+    if (true == data_model_ptr->display.update_display)
     {
-        return;
+        SpriteManager_clearLayer(sprite_manager_ptr, 2*current_state + 1);
+
+        SpriteManager_appendLayer(sprite_manager_ptr, sprite_foreground[current_state], layer_sizes[current_state], 2*current_state + 1);
+
+        SpriteManager_executeDisplay(sprite_manager_ptr);
+
+        // turn off update display flag
+        data_model_ptr->display.update_display = false;
     }
 
-    SpriteManager_clearLayer(sprite_manager_ptr, 2*current_state + 1);
+    if ((true == data_model_ptr->display.priority_update_display) && (current_state == SYSTEM_STATE_IDLE))
+    {
+        SpriteManager_forceUpdatePartition(sprite_manager_ptr, moving_ball_sprite_ptr, 2*current_state+1, song_bar_partition_start,
+            (song_bar_partition_end-song_bar_partition_start), SONG_BAR_HEIGHT);
+        data_model_ptr->display.priority_update_display = false;
+    }
 
-    SpriteManager_appendLayer(sprite_manager_ptr, sprite_foreground[current_state], layer_sizes[current_state], 2*current_state + 1);
-
-    SpriteManager_executeDisplay(sprite_manager_ptr);
-
-    // turn off update display flag
-    data_model_ptr->display.update_display = false;
+    
 
 }
 

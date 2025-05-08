@@ -58,6 +58,8 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
     AudioTask_t* audio_task_ptr = (AudioTask_t*)task_context_ptr; 
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
 
+
+
     status = MP3Player_setCurrentStep(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.current_step);
     status = MP3Player_setStereo(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.stereo);
 
@@ -99,7 +101,10 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
         data_model_ptr->song.selected = audio_task_ptr->mp3_player_ptr->local_song_selected;
 
         // Update display if one second passed or if song finished
-        data_model_ptr->display.update_display = update_display;
+        if (update_display)
+        {
+            data_model_ptr->display.update_display = update_display;
+        }
         data_model_ptr->display.priority_update_display = one_second_passed;
     }
 }
