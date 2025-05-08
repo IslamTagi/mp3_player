@@ -129,6 +129,11 @@ bool DataModel_getSongPlaying(DataModel_t data_model)
     return data_model.song.play;
 }
 
+SongLibrary_t DataModel_getCurrentSong(DataModel_t data_model)
+{
+    return data_model.song.selected;
+}
+
 void DataModel_skipSong(DataModel_t* data_model_ptr)
 {
     data_model_ptr->song.selected = (++data_model_ptr->song.selected)%SONG_LIBRARY_COUNT;

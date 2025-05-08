@@ -37,15 +37,16 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
         LAYER_LEVEL_MAX);
 
     Sprite_t* layer_idle_background []      =  {&sprite_list.sprite_ptr[SPRITE_TYPES_BACK_10_S_SPRITE],
-                                                &sprite_list.sprite_ptr[SPRITE_TYPES_FORWARD_10_S_SPRITE]};
+                                                &sprite_list.sprite_ptr[SPRITE_TYPES_FORWARD_10_S_SPRITE],
+                                                &sprite_list.sprite_ptr[SPRITE_TYPES_STATIONARY_SONG_BAR]};
 
     Sprite_t* layer_modify_background []    =  {&sprite_list.sprite_ptr[SPRITE_TYPES_MODIFY_TITLE_SPRITE],
-                                                &sprite_list.sprite_ptr[SPRITE_TYPES_BACK_ARROW_SPRITE],
-                                                &sprite_list.sprite_ptr[SPRITE_TYPES_MONO_MODE]};
+                                                &sprite_list.sprite_ptr[SPRITE_TYPES_BACK_ARROW_SPRITE]};
 
     Sprite_t* layer_volume_background []    =  {&sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_TITLE_SPRITE],
                                                 &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_SYMBOL_SPRITE],
-                                                &sprite_list.sprite_ptr[SPRITE_TYPES_BACK_ARROW_SPRITE]};
+                                                &sprite_list.sprite_ptr[SPRITE_TYPES_BACK_ARROW_SPRITE],
+                                                &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_BAR_SPRITE]};
 
 
     Sprite_t* layer_library_background []   =  {&sprite_list.sprite_ptr[SPRITE_TYPES_SONG_LIST_TITLE_SPRITE],
@@ -69,7 +70,7 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
 
     if (!data_model_ptr->display.update_display)
     {
-        return;
+        return; 
     }
 
     // reading current and previous state from datamodel
@@ -80,9 +81,13 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     uint8_t song_playing_val = (uint8_t)DataModel_getSongPlaying(*data_model_ptr);
     Sprite_t* pause_play_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_PLAY_SONG_SPRITE + song_playing_val];
 
+    //DISPLAY SONG  sprite logic 
+    uint8_t current_song = (uint8_t)DataModel_getCurrentSong(*data_model_ptr);
+    Sprite_t* song_cover_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_MARIO_COVER_SPRITE + current_song];
+
     //audio mode sprite logic
     uint8_t audio_mode_val = (uint8_t)DataModel_getAudioMode(*data_model_ptr);
-    Sprite_t* stereo_mono_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_STEREO_MODE + audio_mode_val];
+    Sprite_t* mode_selector_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_MODE_SELECTOR];
 
     float time_ratio;
     float volume_ratio = (float)DataModel_getVolume(*data_model_ptr)/(float)DataModel_getMaxVolume(*data_model_ptr);
@@ -92,27 +97,30 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     Sprite_t* option_selector_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_SELECTOR_SPRITE];
     
     //get position in song 
-    //TODO: update with the new functions by karim
     uint32_t current_time = DataModel_getCurrentStep(*data_model_ptr);
     uint32_t total_time = DataModel_getTotalSteps(*data_model_ptr);
 
     Sprite_t* moving_ball_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_BALL_SONG_BAR];
-    Sprite_t* volume_bar_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_BAR_SPRITE];
+    Sprite_t* idle_bar_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_MOVING_SONG_BAR];
 
-    Sprite_t* layer_idle_foreground[] =  {&sprite_list.sprite_ptr[SPRITE_TYPES_MARIO_COVER_SPRITE], 
+    Sprite_t* volume_bar_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_MOVING_BAR];
+    Sprite_t* volume_moving_ball_sprite_ptr = &sprite_list.sprite_ptr[SPRITE_TYPES_SEMIBALL_VOLUME];
+
+    Sprite_t* layer_idle_foreground[] =  {  song_cover_sprite_ptr, 
                                             pause_play_sprite_ptr,
+                                            idle_bar_sprite_ptr,
                                             moving_ball_sprite_ptr,
-                                            &sprite_list.sprite_ptr[SPRITE_TYPES_SONG_BAR_SPRITE_2]
-                                        };
+                                            };
 
 
     Sprite_t* layer_modify_foreground[] =  {option_selector_sprite_ptr, 
-                                                stereo_mono_sprite_ptr,
-                                                &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_OPTION],
-                                                &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_OPTION]
-                                            };
+                                            mode_selector_sprite_ptr,
+                                            &sprite_list.sprite_ptr[SPRITE_TYPES_VOLUME_WORD],
+                                            &sprite_list.sprite_ptr[SPRITE_TYPES_MODE_AUDIO],
+                                            &sprite_list.sprite_ptr[SPRITE_TYPES_STEREO_MONO]};
 
-    Sprite_t* layer_volume_foreground [] =  {volume_bar_sprite_ptr
+    Sprite_t* layer_volume_foreground [] =  {volume_bar_sprite_ptr,
+                                            volume_moving_ball_sprite_ptr
                                             };  
     
     Sprite_t* layer_library_foreground [] =  {option_selector_sprite_ptr,
@@ -144,22 +152,24 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     {
         case SYSTEM_STATE_IDLE:
             time_ratio = (float)current_time / (float)total_time;
-            moving_ball_sprite_ptr->x_pos = (uint16_t)(SONG_BAR_LENGTH * time_ratio);
+            moving_ball_sprite_ptr->x_pos = (uint16_t)(SONG_BAR_LENGTH * time_ratio + 20);
+            idle_bar_sprite_ptr->width = (uint16_t)(SONG_BAR_LENGTH * time_ratio);
+
+            
             break;
             
         case SYSTEM_STATE_MODIFY:
             option_selector_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (modify_index*OPTION_TEXT_Y_OFFSET);
-            // SpriteManager_appendLayer(sprite_manager_ptr, layer_modify_foreground, sizeof(layer_modify_foreground)/sizeof(layer_modify_foreground[0]), 2*current_state + 1);            
+            mode_selector_sprite_ptr->x_pos = OPTION_MODE_TEXT_X_START + OPTION_TEXT_X_OFFSET - (audio_mode_val*OPTION_TEXT_X_OFFSET);
             break;
 
         case SYSTEM_STATE_VOLUME:
             volume_bar_sprite_ptr->width = (uint16_t)(VOLUME_BAR_WIDTH * volume_ratio);
-            // SpriteManager_appendLayer(sprite_manager_ptr, layer_volume_foreground, sizeof(layer_volume_foreground)/sizeof(layer_volume_foreground[0]), 2*current_state + 1);            
+            volume_moving_ball_sprite_ptr->x_pos = (uint16_t)(volume_bar_sprite_ptr->width + 37);
             break;
 
         case SYSTEM_STATE_LIBRARY:
             option_selector_sprite_ptr->y_pos = OPTION_TEXT_Y_START + (library_index*OPTION_TEXT_Y_OFFSET);
-            // SpriteManager_appendLayer(sprite_manager_ptr, layer_library_foreground, sizeof(layer_library_foreground)/sizeof(layer_library_foreground[0]), 2*current_state + 1);            
             break;
         
         default:
@@ -167,7 +177,6 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     }
 
     SpriteManager_appendLayer(sprite_manager_ptr, sprite_foreground[current_state], layer_sizes[current_state], 2*current_state + 1);
-
 
     SpriteManager_setMinLayersShown(sprite_manager_ptr, 2*current_state);
     SpriteManager_setMaxLayersShown(sprite_manager_ptr, 2*current_state + 1);

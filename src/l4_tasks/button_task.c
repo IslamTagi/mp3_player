@@ -45,7 +45,8 @@ HpsErr_t _ButtonTask_nextLibraryOption(ButtonTask_t* button_task_ptr, void* data
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
     uint8_t index = data_model_ptr->system_state.library_options_index;
 
-    data_model_ptr->system_state.library_options_index = (++index)%SONG_LIBRARY_COUNT;
+    DataModel_setLibraryStateIndex(data_model_ptr, (++index)%SONG_LIBRARY_COUNT);
+
     return ERR_SUCCESS;
 }
 
