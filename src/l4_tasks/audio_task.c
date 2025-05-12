@@ -58,13 +58,13 @@ void AudioTask_execute(void* task_context_ptr, void* data_context_ptr)
     AudioTask_t* audio_task_ptr = (AudioTask_t*)task_context_ptr; 
     DataModel_t* data_model_ptr = (DataModel_t*)data_context_ptr;
 
-
-
+    uint32_t fifo_space_available;
+    status = WM8731_getFIFOSpace(audio_task_ptr->mp3_player_ptr->audio_driver, &fifo_space_available);
+    
     status = MP3Player_setCurrentStep(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.current_step);
     status = MP3Player_setStereo(audio_task_ptr->mp3_player_ptr, data_model_ptr->song.stereo);
-
     //  Playing song if data model "play" is true
-    if (data_model_ptr->song.play)
+    if (data_model_ptr->song.play && fifo_space_available > 96)
     {
 
         //  booleans to check if one second passed and if display needs to be updated

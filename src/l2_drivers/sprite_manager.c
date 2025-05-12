@@ -146,8 +146,8 @@ void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr)
             {
                 framebuffer[i] = EMPTY_PIXEL;
             }
-            sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
         }
+        sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
     }
     sprite_manager_ptr->pixel_index =partition_end%(SCREEN_HEIGHT * SCREEN_WIDTH); // running part of while loop
 

@@ -107,7 +107,8 @@ HpsErr_t MP3Player_playSong(MP3Player_t* context_ptr, bool* one_second_passed_pt
             context_ptr->local_current_step += context_ptr->local_step_size;
 
             //  One second passed; if so, set the flag to true
-            if (0 == context_ptr->local_current_step % (UPDATE_PLAY_BAR_INTERVAL * SAMPLING_FREQUENCY)){
+            if (0 == context_ptr->local_current_step % (UPDATE_PLAY_BAR_INTERVAL * SAMPLING_FREQUENCY))
+            {
                 *one_second_passed_ptr = true;
             }
 

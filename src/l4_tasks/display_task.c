@@ -59,7 +59,7 @@ void DisplayTask_start(void* task_context_ptr, void* data_context_ptr)
 
     // Screen is ready to be updated
     data_model_ptr->display.update_display = true;
-    SpriteManager_setMaxLayersShown(sprite_manager_ptr, (SYSTEM_STATE_COUNT-1)*2);
+    SpriteManager_setMaxLayersShown(sprite_manager_ptr, 2*SYSTEM_STATE_IDLE + 1);
     SpriteManager_executeDisplay(sprite_manager_ptr);
 }
 
@@ -165,17 +165,17 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
             break;
     }
 
-    if (true == data_model_ptr->display.update_display)
-    {
-        SpriteManager_clearLayer(sprite_manager_ptr, 2*current_state + 1);
+   if (true == data_model_ptr->display.update_display)
+   {
+       SpriteManager_clearLayer(sprite_manager_ptr, 2*current_state + 1);
 
-        SpriteManager_appendLayer(sprite_manager_ptr, sprite_foreground[current_state], layer_sizes[current_state], 2*current_state + 1);
+       SpriteManager_appendLayer(sprite_manager_ptr, sprite_foreground[current_state], layer_sizes[current_state], 2*current_state + 1);
 
-        SpriteManager_executeDisplay(sprite_manager_ptr);
+       SpriteManager_executeDisplay(sprite_manager_ptr);
 
-        // turn off update display flag
-        data_model_ptr->display.update_display = false;
-    }
+       // turn off update display flag
+       data_model_ptr->display.update_display = false;
+   }
 
     if ((true == data_model_ptr->display.priority_update_display) && (current_state == SYSTEM_STATE_IDLE))
     {
