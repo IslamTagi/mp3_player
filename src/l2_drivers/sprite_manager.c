@@ -123,6 +123,20 @@ void SpriteManager_clearAll(SpriteManager_t* sprite_manager_ptr)
 
 }
 
+
+void _SpriteManager_clearLayerPartition(SpriteManager_t* sprite_manager_ptr, uint8_t layer, uint32_t pixel_start, uint32_t pixel_end)
+{
+    if(layer<sprite_manager_ptr->maximum_layers)
+    {
+        for(uint32_t i = pixel_start; i<pixel_end; i++)
+        {
+            sprite_manager_ptr->screen_buffer[layer][i] = EMPTY_PIXEL;
+        }
+        sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
+    }
+
+}
+
 // adjusts layers before they are shown so that can allow for pre-processing
 void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** sprite_list,
                              size_t number_sprites, uint8_t layer)
@@ -176,8 +190,6 @@ void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr)
             }
         }
         sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
-        // secondary_funcptr(audio_ptr, data_model_ptr);
-        
     }
     sprite_manager_ptr->pixel_index =partition_end%(SCREEN_HEIGHT * SCREEN_WIDTH); // running part of while loop
 
@@ -185,6 +197,38 @@ void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr)
     int start_y = partition_start / SCREEN_WIDTH;
     int height = partition_size / SCREEN_WIDTH;
     LT24_copyFrameBuffer(sprite_manager_ptr->lt24_ctx, &framebuffer[partition_start], start_x, start_y, SCREEN_WIDTH, height);
+}
+
+void SpriteManager_executePartitionDisplay(SpriteManager_t* sprite_manager_ptr, uint8_t current_layer,
+                                        Sprite_t** sprite_list, size_t number_sprites,
+                                        uint32_t partition_start, uint32_t partition_end)
+{
+    uint32_t pixel_start = partition_start*SCREEN_WIDTH;
+    uint32_t pixel_end =  partition_end*SCREEN_WIDTH;
+
+    _SpriteManager_clearLayerPartition(sprite_manager_ptr, current_layer, pixel_start, pixel_end);
+    SpriteManager_appendLayer(sprite_manager_ptr, sprite_list, number_sprites, current_layer);
+
+    for (size_t i = pixel_start; i < pixel_end; i++)
+    {
+        for (int8_t layer = sprite_manager_ptr->max_layers_shown; layer >= sprite_manager_ptr->min_layers_shown; layer--)
+        {
+            uint16_t pixel = sprite_manager_ptr->screen_buffer[layer][i];
+            if (pixel != EMPTY_PIXEL)
+            {
+                framebuffer[i] = pixel;
+                break;  // Topmost non-empty pixel found
+            }
+            else if (sprite_manager_ptr->min_layers_shown == layer)
+            {
+                framebuffer[i] = EMPTY_PIXEL;
+            }
+        }
+    }
+    sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
+
+    uint32_t height = partition_end-partition_start;
+    LT24_copyFrameBuffer(sprite_manager_ptr->lt24_ctx, &framebuffer[pixel_start], 0, partition_start, SCREEN_WIDTH, height);
 }
 
 void LT24Control_clearAll(SpriteManager_t* sprite_manager_ptr) 
