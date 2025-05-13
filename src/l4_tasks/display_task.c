@@ -146,8 +146,14 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
     SpriteManager_setMinLayersShown(sprite_manager_ptr, 2*current_state);
     SpriteManager_setMaxLayersShown(sprite_manager_ptr, 2*current_state + 1);
 
-    uint32_t partition_start = SONG_BAR_BALL_Y;
-    uint32_t partition_end = SONG_BAR_BALL_Y+SONG_BAR_BALL_HEIGHT;
+    uint32_t idle_partition_start = SONG_BAR_BALL_Y;
+    uint32_t idle_partition_end = SONG_BAR_BALL_Y+SONG_BAR_BALL_HEIGHT;
+
+    Sprite_t* idle_priority_update[] =
+    {
+        song_bar_sprite_ptr,
+        moving_ball_sprite_ptr,
+    };
 
     switch (current_state)
     {
@@ -155,9 +161,11 @@ void DisplayTask_execute(void* task_context_ptr, void* data_context_ptr)
             time_ratio = (float)current_time / (float)total_time;
             moving_ball_sprite_ptr->x_pos = (uint16_t)(SONG_BAR_LENGTH * time_ratio + 20);
             song_bar_sprite_ptr->width = (uint16_t)(SONG_BAR_LENGTH * time_ratio);
-            if(true == data_model_ptr->display.priority_update_display)
+            if(true == data_model_ptr->display.priority_update_display && false == data_model_ptr->display.update_display)
             {
-                SpriteManager_executePartitionDisplay(sprite_manager_ptr, 2*current_state + 1, partition_start, partition_end);
+                SpriteManager_executePartitionDisplay(sprite_manager_ptr, 2*current_state + 1, 
+                                                    idle_priority_update, sizeof(idle_priority_update)/sizeof(idle_priority_update[0]),
+                                                    idle_partition_start, idle_partition_end);
             }
             break;
             

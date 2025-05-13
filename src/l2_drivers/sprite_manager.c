@@ -130,9 +130,8 @@ void _SpriteManager_clearLayerPartition(SpriteManager_t* sprite_manager_ptr, uin
     {
         for(uint32_t i = pixel_start; i<pixel_end; i++)
         {
-            sprite_manager_ptr->screen_buffer[layer][i] = 0xFFF0;
+            sprite_manager_ptr->screen_buffer[layer][i] = EMPTY_PIXEL;
         }
-        //TODO (IT): add back into for loop if audio bad
         sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
     }
 
@@ -200,19 +199,31 @@ void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr)
     LT24_copyFrameBuffer(sprite_manager_ptr->lt24_ctx, &framebuffer[partition_start], start_x, start_y, SCREEN_WIDTH, height);
 }
 
-void SpriteManager_executePartitionDisplay(SpriteManager_t* sprite_manager_ptr, uint8_t layer, 
+void SpriteManager_executePartitionDisplay(SpriteManager_t* sprite_manager_ptr, uint8_t current_layer,
+                                        Sprite_t** sprite_list, size_t number_sprites,
                                         uint32_t partition_start, uint32_t partition_end)
 {
     uint32_t pixel_start = partition_start*SCREEN_WIDTH;
     uint32_t pixel_end =  partition_end*SCREEN_WIDTH;
 
-    _SpriteManager_clearLayerPartition(sprite_manager_ptr, layer, pixel_start, pixel_end);
+    _SpriteManager_clearLayerPartition(sprite_manager_ptr, current_layer, pixel_start, pixel_end);
+    SpriteManager_appendLayer(sprite_manager_ptr, sprite_list, number_sprites, current_layer);
 
     for (size_t i = pixel_start; i < pixel_end; i++)
     {
-        // starting at top level as only that sprite needs to be shown
-        uint16_t pixel = sprite_manager_ptr->screen_buffer[layer][i];
-        framebuffer[i] = pixel;
+        for (int8_t layer = sprite_manager_ptr->max_layers_shown; layer >= sprite_manager_ptr->min_layers_shown; layer--)
+        {
+            uint16_t pixel = sprite_manager_ptr->screen_buffer[layer][i];
+            if (pixel != EMPTY_PIXEL)
+            {
+                framebuffer[i] = pixel;
+                break;  // Topmost non-empty pixel found
+            }
+            else if (sprite_manager_ptr->min_layers_shown == layer)
+            {
+                framebuffer[i] = EMPTY_PIXEL;
+            }
+        }
     }
     sprite_manager_ptr->callback_funcptr(sprite_manager_ptr->callback_context_ptr, sprite_manager_ptr->callback_data_ptr);
 
