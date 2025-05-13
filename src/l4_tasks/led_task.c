@@ -53,24 +53,15 @@ void LEDTask_execute(void* task_context_ptr, void* data_context_ptr)
     uint8_t shift_amount;
     uint32_t led_value = *led_task_ptr->led_ptr;
 
-    switch(data_model_ptr->system_state.current_state)
-    {
-        case SYSTEM_STATE_IDLE:
-            shift_amount = _LEDTask_getShift(led_task_ptr->iteration - 1,
-                                                    led_task_ptr->shift_direction);
-            led_value &= ~(1u << shift_amount); // reset previous position
-
-            shift_amount = _LEDTask_getShift(led_task_ptr->iteration,
+    shift_amount = _LEDTask_getShift(led_task_ptr->iteration - 1,
                                             led_task_ptr->shift_direction);
-            led_value |= 1u << shift_amount; // non-interfering method of turning on
+    led_value &= ~(1u << shift_amount); // reset previous position
 
-            led_task_ptr->iteration++;
-            break;
-        default:
-            led_value = (uint32_t)DataModel_getSystemState(*data_model_ptr);
-            break;
-    }
+    shift_amount = _LEDTask_getShift(led_task_ptr->iteration,
+                                    led_task_ptr->shift_direction);
+    led_value |= 1u << shift_amount; // non-interfering method of turning on
 
+    led_task_ptr->iteration++;
 
     *led_task_ptr->led_ptr = led_value;
 }

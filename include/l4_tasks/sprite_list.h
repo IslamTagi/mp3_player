@@ -27,8 +27,9 @@
 
 #define SONG_BAR_X          20
 #define SONG_BAR_Y          230
+#define SONG_BAR_BALL_Y     SONG_BAR_Y-3
+#define SONG_BAR_BALL_HEIGHT     10
 #define SONG_BAR_WIDTH      200
-#define SONG_BAR_HEIGHT     15
 
 #define OPTION_TEXT_Y_OFFSET    35
 #define OPTION_TEXT_Y_START     100
@@ -87,7 +88,7 @@
     X(PINKFLOYD_COVER_SPRITE,   COVER_X_OFFSET,                                COVER_Y_OFFSET,                                 COVER_WIDTH, COVER_HEIGHT) \
     X(STATIONARY_SONG_BAR,      STANDARD_X_OFFSET,                             SONG_BAR_Y,                                     SONG_BAR_WIDTH, 5) \
     X(MOVING_SONG_BAR,          SONG_BAR_X,                                    SONG_BAR_Y,                                     SONG_BAR_WIDTH, 5) \
-    X(BALL_SONG_BAR,            STANDARD_X_OFFSET,                             SCREEN_HEIGHT-40-53,                            10, 10) \
+    X(BALL_SONG_BAR,            STANDARD_X_OFFSET,                             SONG_BAR_BALL_Y,                                10, SONG_BAR_BALL_HEIGHT) \
     X(VOLUME_WORD,              STANDARD_X_OFFSET,                             OPTION_TEXT_Y_START,                            116, 26) \
     X(MODE_AUDIO,               STANDARD_X_OFFSET,                             OPTION_TEXT_Y_START+OPTION_TEXT_Y_OFFSET,       200, 26) \
     X(MODE_SELECTOR,            OPTION_MODE_TEXT_X_START-2,                    OPTION_MODE_TEXT_Y_START,                       130, 40) \

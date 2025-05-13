@@ -85,6 +85,8 @@ void SpriteManager_appendLayer(SpriteManager_t* sprite_manager_ptr, Sprite_t** s
                                 size_t number_sprites, uint8_t layer);
 
 void SpriteManager_executeDisplay(SpriteManager_t* sprite_manager_ptr);
+void SpriteManager_executePartitionDisplay(SpriteManager_t* sprite_manager_ptr, uint8_t layer, 
+                                        uint32_t partition_start, uint32_t partition_end);
 void LT24Control_initialiseImage(const unsigned short* image_ptr, Layer_t image_layer, unsigned int x, unsigned int y, unsigned int width, unsigned int height);
 
 #endif /*L2_DRIVERS__SPRITE_MANAGER_H_*/
