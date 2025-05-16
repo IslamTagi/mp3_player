@@ -92,7 +92,6 @@ void SpriteManager_setMinLayersShown(SpriteManager_t* sprite_manager_ptr, uint8_
 
 static inline void _SpriteManager_mergeSprite(SpriteManager_t* sprite_manager_ptr, Sprite_t sprite, uint8_t layer)
 {
-    //TODO (IT): Add bounds
     for(size_t y = 0; y < sprite.height; y++)
     {
         for(size_t x = 0; x < +sprite.width; x++)

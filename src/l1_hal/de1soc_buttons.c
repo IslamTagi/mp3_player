@@ -185,7 +185,6 @@ HpsErr_t PushButtonContext_initialise(PushButtonContext_t** push_button_context_
 
         _PushButton_configure(&push_button_context_ptr->push_button, button_select);
         
-        //TODO (IT): check errors before confirming initialisation
         DriverContextSetInit(push_button_context_ptr);
     }
 

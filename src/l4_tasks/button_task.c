@@ -249,7 +249,7 @@ ButtonFunctions_t _button_functions_list[] =
 {
     {SYSTEM_STATE_IDLE,
         (ButtonGenericFunction_t)&_void_func,
-        (ButtonGenericFunction_t)&_ButtonTask_togglePausePlayState, // TODO (IT): find out why can't be NULL
+        (ButtonGenericFunction_t)&_ButtonTask_togglePausePlayState,
         (ButtonGenericFunction_t)&_ButtonTask_setSystemStateLibrary
     },
     {SYSTEM_STATE_MODIFY,
@@ -417,10 +417,8 @@ void ButtonTask_execute(void* task_context_ptr, void* data_context_ptr)
 
 void ButtonTask_stop(void* task_context_ptr, void* data_context_ptr)
 {
-    //TODO (IT): Implement 
 }
 
 void ButtonTask_cleanup(void* task_context_ptr, void* data_context_ptr)
 {
-    //TODO (IT): Implement 
 }

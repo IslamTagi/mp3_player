@@ -35,7 +35,6 @@ typedef struct
    void* data_context_ptr;
    uint32_t last_time_updated;
    uint32_t update_period;
-   //TODO (IT): Add task state and priority
 
    // task functions
    TaskFunction_t start_funcptr;

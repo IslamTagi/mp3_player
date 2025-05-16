@@ -1,10 +1,8 @@
 /*
- * Simple Task Scheduler Example
- TODO (IT): REDO SECTION
+ * MP3 Player
  * ------------------------------
  *
- * This program shows how to create a function pointer
- * It also shows how to use an array of pointers to build a simple task scheduler.
+ * This program sets up an MP3 Player with a visual audio display and a built in song library
  */
 #include "DE1SoC_Addresses/DE1SoC_Addresses.h"
 #include "Util/driver_timer.h"

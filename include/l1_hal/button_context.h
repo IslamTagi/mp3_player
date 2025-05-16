@@ -21,7 +21,7 @@
 #include <stdbool.h>
 #include "Util/error.h"
 
-#define HOLD_TIME 100000000u //TODO (IT): Modify 
+#define HOLD_TIME 100000000u 
 
 typedef enum
 {
